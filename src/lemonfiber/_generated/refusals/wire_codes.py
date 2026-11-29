@@ -44,5 +44,10 @@ WIRE: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = {
         409,
         "Raised where a choice names what fills the egress guard while torrents run without a VPN.",
     ),
+    "WIRE-9": ListedRefusal(
+        "MEDIA_SHARED",
+        409,
+        "Raised where a curator is chosen while another curator files one of its media types and a media type it does not.",
+    ),
 }
 """What the contract says of each `WIRE` code."""
