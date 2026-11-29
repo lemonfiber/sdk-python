@@ -231,6 +231,7 @@ type RefusalCode = typing.Literal[
     "WIRE-6",
     "WIRE-7",
     "WIRE-8",
+    "WIRE-9",
     "WISH-1",
     "WISH-10",
     "WISH-11",
