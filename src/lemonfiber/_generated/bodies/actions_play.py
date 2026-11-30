@@ -17,8 +17,8 @@ class PlayAction(ActionRequest):
     ACTION = "play"
 
     device: str | None = None
-    """The id a player keeps for the device it plays on, which a grant opens a session
-    for.
+    """The id a player keeps for the device it plays on, which a grant, a browser's play
+    and a channel opened for a browser open a session for.
     """
     id: str | None = None
     """The thing an action is about, by its id: the title or episode a player's progress

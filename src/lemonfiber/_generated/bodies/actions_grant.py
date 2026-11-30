@@ -19,8 +19,8 @@ class GrantAction(ActionRequest):
     name: str | None = None
     """Who an action addressed to somebody in the household is for, as they sign in."""
     device: str | None = None
-    """The id a player keeps for the device it plays on, which a grant opens a session
-    for.
+    """The id a player keeps for the device it plays on, which a grant, a browser's play
+    and a channel opened for a browser open a session for.
     """
     dry_run: bool = False
     """Whether to rehearse: write nothing, and answer with what the action would do."""
