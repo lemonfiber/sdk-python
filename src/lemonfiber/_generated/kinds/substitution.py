@@ -106,7 +106,9 @@ class SubstitutionReport(typing.TypedDict):
     substitution: Substitution
     """The change itself, and what it would leave with nothing filling it."""
     unran: typing.NotRequired[list[SubstitutionUnran]]
-    """Each part the change was to stop or start and could not, with why."""
+    """Each part the change was to stop or start and could not, and each service it
+    brought up that did not become healthy or answer, with why.
+    """
     unvetted: typing.NotRequired[Unvetted | None]
     """The operator's overlay and every service it changes, where there is one: merged
     over the project this choice would write, and held to nothing lemonfiber vets.
