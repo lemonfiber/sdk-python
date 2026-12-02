@@ -8,6 +8,7 @@ and CI fails on any difference.
 import typing
 
 from ..shared.disposition import Disposition, MusicChoice
+from ..shared.proof import Proof
 from ..shared.stack_edit import StackEdit
 
 
@@ -32,23 +33,6 @@ class PresetChoice(typing.TypedDict):
     """Roughly how much disk an hour of it takes."""
     transcoding: str
     """What playback costs, in plain terms."""
-
-
-class Proof(typing.TypedDict):
-    """Whether an automation works, in the one shape every automation's read carries it."""
-
-    against: str
-    """What it ran against, named."""
-    checked: typing.NotRequired[int | None]
-    """When it last ran, in whole Unix seconds; absent where it never has."""
-    state: ProofState
-    """What the proof came to."""
-    why: typing.NotRequired[str | None]
-    """Why it is not working, in the operator's words; absent where it is."""
-
-
-type ProofState = typing.Literal["working", "unproven", "unknown"]
-"""What a proof came to."""
 
 
 class QualityEnvelope(typing.TypedDict):
@@ -169,8 +153,6 @@ ScoreChange = typing.TypedDict(
 
 __all__ = [
     "PresetChoice",
-    "Proof",
-    "ProofState",
     "QualityEnvelope",
     "QualityOffered",
     "QualityReport",

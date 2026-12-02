@@ -80,6 +80,7 @@ ROUTES: typing.Final[tuple[Route, ...]] = (
     Route("GET", "/api/askable", False, ("askable",)),
     Route("GET", "/api/askable/kinds", False, ("askable-kinds",)),
     Route("GET", "/api/askable/{id}/poster", False, ()),
+    Route("GET", "/api/automations", False, ("automations",)),
     Route("GET", "/api/backups", False, ("archives",)),
     Route("GET", "/api/bandwidth", False, ("bandwidth",)),
     Route("GET", "/api/boot", False, ("boot",)),

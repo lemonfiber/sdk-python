@@ -13,6 +13,7 @@ from . import archives as _archives
 from . import askable as _askable
 from . import askable_kinds as _askable_kinds
 from . import asked as _asked
+from . import automations as _automations
 from . import backup as _backup
 from . import bandwidth as _bandwidth
 from . import beside as _beside
@@ -133,6 +134,7 @@ from .archives import *
 from .askable import *
 from .askable_kinds import *
 from .asked import *
+from .automations import *
 from .backup import *
 from .bandwidth import *
 from .beside import *
@@ -254,6 +256,7 @@ __all__ += _archives.__all__
 __all__ += _askable.__all__
 __all__ += _askable_kinds.__all__
 __all__ += _asked.__all__
+__all__ += _automations.__all__
 __all__ += _backup.__all__
 __all__ += _bandwidth.__all__
 __all__ += _beside.__all__
