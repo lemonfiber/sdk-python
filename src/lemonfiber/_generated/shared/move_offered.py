@@ -7,12 +7,18 @@ and CI fails on any difference.
 
 import typing
 
+from .plugin_shape import PluginTaking
+
 
 class MoveOffered(typing.TypedDict):
     """A move in place the bundle offers: the plugin and the stack's own service of its id it
     would take the place of.
     """
 
+    approvals: typing.NotRequired[list[str]]
+    """Every approval its install's reading lists, each given apart from the offer, where
+    an update read its install.
+    """
     configured_by: typing.NotRequired[str | None]
     """The part's adapter that writes the configuration the service reads, where one does:
     it runs only once the move is taken, so until then the service starts without what
@@ -23,6 +29,10 @@ class MoveOffered(typing.TypedDict):
     service: str
     """The stack's own service it would take the place of, under the same container name,
     configuration directory, data and names.
+    """
+    taking: typing.NotRequired[list[PluginTaking]]
+    """Every service its install has take a privileged shape, with what the shape gives,
+    where an update read its install.
     """
 
 

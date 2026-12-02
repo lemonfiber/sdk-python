@@ -8,6 +8,7 @@ and CI fails on any difference.
 import typing
 
 from .filtered import Filtered, StackProtocol
+from .plugin_shape import PluginTaking
 
 
 class Dropped(typing.TypedDict):
@@ -98,10 +99,14 @@ class UpInstallOffered(typing.TypedDict):
     offer its install reads as.
     """
 
+    approvals: typing.NotRequired[list[str]]
+    """Every approval its install's reading lists, each given apart from the offer."""
     offer: typing.NotRequired[str | None]
     """The name its install's offer goes by, where it could be read."""
     plugin: str
     """The plugin the bundle installs, in place of the stack's own service of its id."""
+    taking: typing.NotRequired[list[PluginTaking]]
+    """Every service its install has take a privileged shape, with what the shape gives."""
     why: typing.NotRequired[str | None]
     """Why its install could not be read, where it could not."""
 

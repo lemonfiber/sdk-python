@@ -153,12 +153,14 @@ ACTIONS: typing.Final[typing.Mapping[ActionName, ActionDescribed]] = types.Mappi
         "space": ActionDescribed(("only", "offer"), ("offer",), True),
         "stop-seeding": ActionDescribed(("offer", "download"), ("offer",), True),
         "support": ActionDescribed(("write", "logs", "filenames", "reveal", "confirm"), ("confirm",), True),
-        "switch": ActionDescribed(("forms", "offer"), ("offer",), True),
+        "switch": ActionDescribed(("forms", "offer", "approved"), ("offer", "approved"), True),
         "tune": ActionDescribed(("device", "id", "stream", "stop"), (), True),
         "undo": ActionDescribed(("at",), (), True),
         "uninstall": ActionDescribed(("wait", "offer", "confirm", "tier"), ("offer", "confirm"), True),
-        "up": ActionDescribed(("forms", "services", "offer"), ("offer",), True),
-        "update": ActionDescribed(("wait", "service", "offer", "confirm"), ("offer", "confirm"), True),
+        "up": ActionDescribed(("forms", "services", "offer", "approved"), ("offer", "approved"), True),
+        "update": ActionDescribed(
+            ("wait", "service", "offer", "confirm", "approved"), ("offer", "confirm", "approved"), True
+        ),
         "walkthrough": ActionDescribed(("item",), (), False),
         "watch": ActionDescribed(("forms",), (), True),
         "watched": ActionDescribed(("name", "id", "position", "ended"), (), True),
