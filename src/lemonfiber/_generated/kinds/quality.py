@@ -34,6 +34,23 @@ class PresetChoice(typing.TypedDict):
     """What playback costs, in plain terms."""
 
 
+class Proof(typing.TypedDict):
+    """Whether an automation works, in the one shape every automation's read carries it."""
+
+    against: str
+    """What it ran against, named."""
+    checked: typing.NotRequired[int | None]
+    """When it last ran, in whole Unix seconds; absent where it never has."""
+    state: ProofState
+    """What the proof came to."""
+    why: typing.NotRequired[str | None]
+    """Why it is not working, in the operator's words; absent where it is."""
+
+
+type ProofState = typing.Literal["working", "unproven", "unknown"]
+"""What a proof came to."""
+
+
 class QualityEnvelope(typing.TypedDict):
     """The envelope carrying `quality`."""
 
@@ -94,11 +111,71 @@ class QualityReport(typing.TypedDict):
     Said in a field of its own so that a rehearsal is never told from the real run by
     its wording alone.
     """
+    sync: typing.NotRequired[list[QualitySync]]
+    """For each curator a quality sync holds to the preset, where the sync stands with it."""
+
+
+class QualitySync(typing.TypedDict):
+    """A quality sync's account of one curator."""
+
+    curator: str
+    """The curator, by name."""
+    diff: SyncDiff
+    """What reconciling it to the preset would do."""
+    differences: list[str]
+    """Each way the curator differs from what the catalogue gives the preset, in the
+    operator's words.
+    """
+    media_type: str
+    """What it files."""
+    proof: Proof
+    """Whether the sync is proved."""
+    state: SyncState
+    """Where the sync stands with it."""
+
+
+class SyncDiff(typing.TypedDict):
+    """What reconciling one curator to the preset creates, changes and removes."""
+
+    formats_created: list[str]
+    """Each custom format to create, by name."""
+    formats_removed: list[str]
+    """Each custom format the preset does not name that pruning removes, by name; empty
+    while pruning is off.
+    """
+    profiles_created: list[str]
+    """Each quality profile to create, by name."""
+    scores_changed: list[ScoreChange]
+    """Each score to change."""
+
+
+type SyncState = typing.Literal[
+    "unconfigured", "in-sync", "drift", "previewed", "waiting", "failed", "conflict", "source-unavailable"
+]
+"""Where a quality sync stands with one curator."""
+
+
+ScoreChange = typing.TypedDict(
+    "ScoreChange",
+    {
+        "format": str,
+        "from": typing.NotRequired[int | None],
+        "profile": str,
+        "to": int,
+    },
+)
+"""One score a diff changes."""
 
 
 __all__ = [
     "PresetChoice",
+    "Proof",
+    "ProofState",
     "QualityEnvelope",
     "QualityOffered",
     "QualityReport",
+    "QualitySync",
+    "ScoreChange",
+    "SyncDiff",
+    "SyncState",
 ]
