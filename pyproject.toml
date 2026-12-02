@@ -110,6 +110,7 @@ minimum-score = 100
 accepted = [
   { symbol = "lemonfiber._generated.kinds.push_endpoint.RegisteredPushEndpoint.endpoint", kind = "object-removed", reason = "The core answers a push endpoint's host and fingerprint, never its whole wake address (ARCH-R282)." },
   { symbol = "lemonfiber._generated.kinds.push_endpoints.ListedPushEndpoint.endpoint", kind = "object-removed", reason = "The core answers a push endpoint's host and fingerprint, never its whole wake address (ARCH-R282)." },
+  { symbol = "lemonfiber._generated.routes.ROUTES", kind = "attribute-changed-value", reason = "The contract at 107f0c5a no longer holds it as it was." },
 ]
 
 [tool.lemonfiber.line-cap]

@@ -73,6 +73,8 @@ class Read(enum.StrEnum):
     """Answers with `trace`; takes `term` and `season`."""
     STUCK = "stuck"
     """Answers with `stuck`."""
+    AUTOMATIONS = "automations"
+    """Answers with `automations`."""
     BOOT = "boot"
     """Answers with `boot`."""
     WATCHER = "watcher"
@@ -217,6 +219,7 @@ READS: typing.Final[typing.Mapping[Read, Readable]] = types.MappingProxyType(
         Read.NEWS: Readable(("news-items",), ()),
         Read.TRACE: Readable(("trace",), (ReadParameter("term", False), ReadParameter("season", False))),
         Read.STUCK: Readable(("stuck",), ()),
+        Read.AUTOMATIONS: Readable(("automations",), ()),
         Read.BOOT: Readable(("boot",), ()),
         Read.WATCHER: Readable(("watcher",), ()),
         Read.COPYING: Readable(("copying",), ()),

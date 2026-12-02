@@ -16,6 +16,7 @@ from .kinds import (
     AskableEnvelope,
     AskableKindsEnvelope,
     AskedEnvelope,
+    AutomationsEnvelope,
     BackupEnvelope,
     BandwidthEnvelope,
     BesideEnvelope,
@@ -141,6 +142,7 @@ type Kind = typing.Literal[
     "askable",
     "askable-kinds",
     "asked",
+    "automations",
     "backup",
     "bandwidth",
     "beside",
@@ -267,6 +269,7 @@ type Envelope = (
     | AskableEnvelope
     | AskableKindsEnvelope
     | AskedEnvelope
+    | AutomationsEnvelope
     | BackupEnvelope
     | BandwidthEnvelope
     | BesideEnvelope
