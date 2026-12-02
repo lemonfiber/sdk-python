@@ -40,6 +40,11 @@ READ: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = {
         400,
         "Raised where a household read named a member and asked for the household's defaults as well.",
     ),
+    "READ-17": ListedRefusal(
+        "NO_RELEASE_TO_EXPLAIN",
+        400,
+        "Raised where a release's score was asked about without both the release and the media type that scores it, or with a media type that is neither tv nor movies.",
+    ),
     "READ-2": ListedRefusal(
         "REPEATED", 400, "Raised where a parameter carrying one value was given more than once."
     ),
