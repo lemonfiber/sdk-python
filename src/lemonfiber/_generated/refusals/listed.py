@@ -173,6 +173,7 @@ type RefusalCode = typing.Literal[
     "READ-14",
     "READ-15",
     "READ-16",
+    "READ-17",
     "READ-2",
     "READ-3",
     "READ-4",

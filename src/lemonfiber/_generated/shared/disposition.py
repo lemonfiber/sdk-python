@@ -8,7 +8,9 @@ and CI fails on any difference.
 import typing
 
 
-type Disposition = typing.Literal["shown", "recorded", "rehearsed", "held", "reapplied", "would-reapply"]
+type Disposition = typing.Literal[
+    "shown", "recorded", "rehearsed", "held", "reapplied", "would-reapply", "synced", "would-sync"
+]
 """What a quality command did to the stored choice."""
 
 
