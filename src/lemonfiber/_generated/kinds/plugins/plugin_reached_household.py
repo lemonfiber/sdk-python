@@ -12,6 +12,7 @@ from .expected import (
     Expect,
     PluginAsking,
     PluginBuiltOn,
+    PluginChangedCheck,
     PluginDeclaration,
     PluginRecipe,
     PluginRequest,
@@ -20,6 +21,7 @@ from .expected import (
 from ...shared.action import PluginGrant
 from ...shared.instant import Instant
 from ...shared.plugin_constraint import PluginVerdict
+from ...shared.plugin_shape import PluginShape
 
 
 class PluginPlaced(typing.TypedDict):
@@ -246,10 +248,6 @@ class PluginRunProof(typing.TypedDict):
     """Why it is worth asserting."""
 
 
-type PluginShape = typing.Literal["egress-guard", "render"]
-"""A privileged shape lemonfiber writes for a service."""
-
-
 class PluginSharing(typing.TypedDict):
     """An adapter that writes the files of the service it fronts, through that service's
     whole configuration directory mounted into it.
@@ -263,21 +261,24 @@ class PluginSharing(typing.TypedDict):
     """The service whose files it writes."""
 
 
-class PluginTaking(typing.TypedDict):
-    """One service taking a privileged shape, as the reading states it."""
+class PluginVerification(typing.TypedDict):
+    """What the stack's own checks made of an install."""
 
-    approval: str
-    """What approving it is written as, apart from the offer."""
-    devices: list[str]
-    """The devices it is given."""
-    grants: list[str]
-    """The kernel capabilities it is given."""
-    grouped: bool
-    """Whether it is added to the group owning those devices on the engine's host."""
-    service: str
-    """The service taking it."""
-    shape: PluginShape
-    """The shape it takes."""
+    broke: list[PluginChangedCheck]
+    """Every check this install made worse.
+
+    Empty is the answer an install needs, and it is the common one. What is here
+    is what takes the install back.
+    """
+    unsettled: list[PluginChangedCheck]
+    """Every check nothing could be concluded about across the two readings.
+
+    Reported and never acted on. *I could not tell* is not *it is still broken*,
+    and an install reversed because a check could not reach a provider it also
+    could not reach an hour ago would be punishing a plugin for the weather. It is
+    said out loud rather than dropped, because the assurance an operator thought
+    they had is the thing that went.
+    """
 
 
 type RecordedWith = str | int | bool
@@ -458,6 +459,19 @@ class SettingChoiceNeeding(typing.TypedDict):
     """The values."""
 
 
+class WiringContest(typing.TypedDict):
+    """An ask several services claim and nothing has chosen between, so it reaches
+    nothing.
+    """
+
+    by: str
+    """The service that asked."""
+    capability: str
+    """What it asked for."""
+    claimants: list[str]
+    """Every claimant, named — a plugin's with the plugin beside it."""
+
+
 PluginInstalled = typing.TypedDict(
     "PluginInstalled",
     {
@@ -507,9 +521,8 @@ __all__ = [
     "PluginRequestProof",
     "PluginRun",
     "PluginRunProof",
-    "PluginShape",
     "PluginSharing",
-    "PluginTaking",
+    "PluginVerification",
     "RecordedWith",
     "Schedule",
     "ServiceCertificate",
@@ -527,4 +540,5 @@ __all__ = [
     "ServiceValue",
     "SettingChoice",
     "SettingChoiceNeeding",
+    "WiringContest",
 ]

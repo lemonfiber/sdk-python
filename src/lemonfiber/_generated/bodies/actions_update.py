@@ -12,7 +12,7 @@ from ..actions import ActionRequest
 
 @dataclasses.dataclass(frozen=True, kw_only=True, slots=True)
 class UpdateAction(ActionRequest):
-    """The action `update`, with the arguments it is posted with. `confirm` and `offer` carry the operator's yes."""
+    """The action `update`, with the arguments it is posted with. `approved`, `confirm` and `offer` carry the operator's yes."""
 
     ACTION = "update"
 
@@ -26,6 +26,11 @@ class UpdateAction(ActionRequest):
     """
     confirm: bool = False
     """Whether a cost the action would incur was agreed to in advance."""
+    approved: list[str] = dataclasses.field(default_factory=lambda: [])
+    """Every value a recipe would carry elsewhere that is approved, as `value@destination`,
+    every privileged shape, as `shape@service`, and every credential granted to a
+    plugin, as `setting@plugin`, exactly as the reading lists them.
+    """
     dry_run: bool = False
     """Whether to rehearse: write nothing, and answer with what the action would do."""
 
