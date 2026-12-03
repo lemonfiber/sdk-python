@@ -111,6 +111,7 @@ from .kinds import (
     StoredEnvelope,
     StuckEnvelope,
     SubstitutionEnvelope,
+    SubtitlesEnvelope,
     TitleEnvelope,
     TraceEnvelope,
     TunedEnvelope,
@@ -237,6 +238,7 @@ type Kind = typing.Literal[
     "stored",
     "stuck",
     "substitution",
+    "subtitles",
     "title",
     "trace",
     "tuned",
@@ -364,6 +366,7 @@ type Envelope = (
     | StoredEnvelope
     | StuckEnvelope
     | SubstitutionEnvelope
+    | SubtitlesEnvelope
     | TitleEnvelope
     | TraceEnvelope
     | TunedEnvelope

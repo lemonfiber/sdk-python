@@ -112,6 +112,7 @@ from .kinds import (
     StoredEnvelope,
     StuckEnvelope,
     SubstitutionEnvelope,
+    SubtitlesEnvelope,
     TitleEnvelope,
     TraceEnvelope,
     TunedEnvelope,
@@ -369,6 +370,8 @@ class KindNarrowing(typing.Protocol):
     def __call__(
         self, envelope: Envelope, kind: typing.Literal["substitution"], /
     ) -> SubstitutionEnvelope: ...
+    @typing.overload
+    def __call__(self, envelope: Envelope, kind: typing.Literal["subtitles"], /) -> SubtitlesEnvelope: ...
     @typing.overload
     def __call__(self, envelope: Envelope, kind: typing.Literal["title"], /) -> TitleEnvelope: ...
     @typing.overload

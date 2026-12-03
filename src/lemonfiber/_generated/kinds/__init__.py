@@ -108,6 +108,7 @@ from . import stop_seeding as _stop_seeding
 from . import stored as _stored
 from . import stuck as _stuck
 from . import substitution as _substitution
+from . import subtitles as _subtitles
 from . import title as _title
 from . import trace as _trace
 from . import tuned as _tuned
@@ -229,6 +230,7 @@ from .stop_seeding import *
 from .stored import *
 from .stuck import *
 from .substitution import *
+from .subtitles import *
 from .title import *
 from .trace import *
 from .tuned import *
@@ -351,6 +353,7 @@ __all__ += _stop_seeding.__all__
 __all__ += _stored.__all__
 __all__ += _stuck.__all__
 __all__ += _substitution.__all__
+__all__ += _subtitles.__all__
 __all__ += _title.__all__
 __all__ += _trace.__all__
 __all__ += _tuned.__all__
