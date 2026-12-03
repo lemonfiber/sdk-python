@@ -19,7 +19,9 @@ class QualitySetAction(ActionRequest):
     preset: str | None = None
     """The quality preset, or the music format, as it is written."""
     media_type: str | None = None
-    """The media type a quality choice applies to."""
+    """The media type a quality choice applies to, or the one item a subtitle fetch is for
+    is filed as.
+    """
     confirm: bool = False
     """Whether a cost the action would incur was agreed to in advance."""
     dry_run: bool = False
