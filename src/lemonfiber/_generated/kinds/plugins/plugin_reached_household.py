@@ -297,7 +297,7 @@ class Schedule(typing.TypedDict):
     `@hourly`, `@daily`, `@weekly` and `@monthly`.
     """
     setting: str
-    """The setting, as `<plugin>:<name>`."""
+    """The setting, as `<namespace>:<name>`: a plugin's id, or a stack service's own id."""
 
 
 class ServiceCertificate(typing.TypedDict):
