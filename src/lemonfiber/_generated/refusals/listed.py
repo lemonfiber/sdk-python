@@ -93,6 +93,8 @@ type RefusalCode = typing.Literal[
     "PLAY-11",
     "PLAY-12",
     "PLAY-2",
+    "PLAY-20",
+    "PLAY-21",
     "PLAY-3",
     "PLAY-4",
     "PLAY-5",
