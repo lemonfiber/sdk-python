@@ -31,6 +31,14 @@ PLAY: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = {
         404,
         "Said where the title is not one this member may watch, or is not there at all.",
     ),
+    "PLAY-20": ListedRefusal(
+        "NOT_A_LANGUAGE",
+        400,
+        "Said where a member names a subtitle's language by something that is not an ISO 639-1 code.",
+    ),
+    "PLAY-21": ListedRefusal(
+        "UNFLAGGED", 409, "Said where a member's flag of a subtitle cannot be acted on."
+    ),
     "PLAY-3": ListedRefusal(
         "NOT_A_DEVICE", 400, "Said where what names a member's device is not a device id."
     ),

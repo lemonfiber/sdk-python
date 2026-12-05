@@ -10,6 +10,15 @@ import typing
 from ..shared.proof import Proof
 
 
+class EpisodeNumbers(typing.TypedDict):
+    """Where one episode falls in its series."""
+
+    number: int
+    """Its number in that season."""
+    season: int
+    """The season it is in."""
+
+
 type FetchOutcome = FetchOutcomeFetched | FetchOutcomeRehearsed | FetchOutcomeUnanswered
 """What a fetch came to."""
 
@@ -124,9 +133,11 @@ class SubtitleProviderStateVariant4Refused(typing.TypedDict):
 
 class SubtitledItem(typing.TypedDict):
     """One title a curator files, named by the kind it files it as and the curator's own id
-    for it.
+    for it, and from minor 2 one episode of it by its season and number.
     """
 
+    episode: typing.NotRequired[EpisodeNumbers | None]
+    """The one episode of it meant, from minor 2; none for the whole title."""
     id: int
     """The curator's own id for it."""
     which: MediaKind
@@ -191,6 +202,7 @@ SubtitleProviderStateVariant2 = typing.TypedDict(
 
 
 __all__ = [
+    "EpisodeNumbers",
     "FetchOutcome",
     "FetchOutcomeFetched",
     "FetchOutcomeRehearsed",
