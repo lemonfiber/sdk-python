@@ -329,6 +329,7 @@ ROUTES: typing.Final[tuple[Route, ...]] = (
     Route("GET", "/api/stored", False, ("stored",)),
     Route("GET", "/api/stuck", False, ("stuck",)),
     Route("GET", "/api/subtitles", False, ("subtitles",)),
+    Route("GET", "/api/subtitles/languages", False, ("subtitle-languages",)),
     Route("GET", "/api/trace", False, ("trace",)),
     Route("GET", "/api/uninstall", False, ("uninstall",)),
     Route("GET", "/api/update", False, ("self-update", "update")),
