@@ -77,6 +77,8 @@ class Read(enum.StrEnum):
     """Answers with `automations`."""
     SUBTITLES = "subtitles"
     """Answers with `subtitles`."""
+    SUBTITLES_LANGUAGES = "subtitles/languages"
+    """Answers with `subtitle-languages`."""
     BOOT = "boot"
     """Answers with `boot`."""
     WATCHER = "watcher"
@@ -223,6 +225,7 @@ READS: typing.Final[typing.Mapping[Read, Readable]] = types.MappingProxyType(
         Read.STUCK: Readable(("stuck",), ()),
         Read.AUTOMATIONS: Readable(("automations",), ()),
         Read.SUBTITLES: Readable(("subtitles",), ()),
+        Read.SUBTITLES_LANGUAGES: Readable(("subtitle-languages",), ()),
         Read.BOOT: Readable(("boot",), ()),
         Read.WATCHER: Readable(("watcher",), ()),
         Read.COPYING: Readable(("copying",), ()),
