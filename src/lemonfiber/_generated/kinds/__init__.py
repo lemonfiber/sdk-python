@@ -109,6 +109,7 @@ from . import stored as _stored
 from . import stuck as _stuck
 from . import substitution as _substitution
 from . import subtitle_flag as _subtitle_flag
+from . import subtitle_languages as _subtitle_languages
 from . import subtitles as _subtitles
 from . import title as _title
 from . import trace as _trace
@@ -232,6 +233,7 @@ from .stored import *
 from .stuck import *
 from .substitution import *
 from .subtitle_flag import *
+from .subtitle_languages import *
 from .subtitles import *
 from .title import *
 from .trace import *
@@ -356,6 +358,7 @@ __all__ += _stored.__all__
 __all__ += _stuck.__all__
 __all__ += _substitution.__all__
 __all__ += _subtitle_flag.__all__
+__all__ += _subtitle_languages.__all__
 __all__ += _subtitles.__all__
 __all__ += _title.__all__
 __all__ += _trace.__all__

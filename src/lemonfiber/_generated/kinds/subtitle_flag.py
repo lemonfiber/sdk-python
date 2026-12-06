@@ -26,7 +26,9 @@ class SubtitleFlagReport(typing.TypedDict):
     id: str
     """The title or episode, by the identifier the shelf lists it under."""
     language: str
-    """The subtitle's language, as an ISO 639-1 code."""
+    """The subtitle's language as the flag named it: an ISO 639-1 code, or the name of one
+    of the household's subtitle languages.
+    """
     rehearsed: bool
     """Whether this was a rehearsal: what would have happened, with none of it done."""
 
