@@ -142,11 +142,11 @@ jobs:
         run: uv sync --locked --no-build
       - name: Mutate, and hold the score to its minimum
         run: uv run --locked --no-build just mutation
-      - name: The mutants that survived, each as the change it made
+      - name: The mutants that survived or were suspicious, each as the change it made
         if: ${{ !cancelled() }}
         run: |
           set -euo pipefail
-          survived="$(uv run --locked --no-build mutmut results | awk -F: '/: survived$/ { gsub(/^[ \t]+/, "", $1); print $1 }')"
+          survived="$(uv run --locked --no-build mutmut results | awk -F: '/: (survived|suspicious)$/ { gsub(/^[ \t]+/, "", $1); print $1 }')"
           for mutant in ${survived}; do
             uv run --locked --no-build mutmut show "${mutant}"
           done
