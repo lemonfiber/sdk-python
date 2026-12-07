@@ -19,6 +19,7 @@ from .expected import (
     ServiceConstant,
 )
 from ...shared.action import PluginGrant
+from ...shared.based import Vouch
 from ...shared.instant import Instant
 from ...shared.plugin_constraint import PluginVerdict
 from ...shared.plugin_shape import PluginShape
@@ -481,6 +482,7 @@ PluginInstalled = typing.TypedDict(
         "forms": typing.NotRequired[list[str]],
         "from": typing.NotRequired[str],
         "granted": typing.NotRequired[list[PluginGrant]],
+        "images": typing.NotRequired[list[Vouch]],
         "installed_at": typing.NotRequired[Instant | None],
         "manifest": typing.NotRequired[str],
         "name": typing.NotRequired[str | None],

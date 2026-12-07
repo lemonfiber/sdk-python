@@ -8,7 +8,7 @@ and CI fails on any difference.
 import typing
 
 from ..shared.candidate import Candidate
-from ..shared.instant import Instant
+from ..shared.freshness import Level, Volume
 
 
 class Consumption(typing.TypedDict):
@@ -22,10 +22,6 @@ class Consumption(typing.TypedDict):
     """What it occupies, counted both ways."""
 
 
-type Freshness = FreshnessLive | FreshnessAsOf
-"""How much a reading can be relied on."""
-
-
 class Interrupted(typing.TypedDict):
     """An import that stopped part-way, in the words of whatever stopped it."""
 
@@ -35,10 +31,6 @@ class Interrupted(typing.TypedDict):
     """What is on disk for it already, where the walk could find it."""
     said: str
     """What the service said, verbatim."""
-
-
-type Level = typing.Literal["unknown", "ample", "advisory", "warning", "critical", "exhausted"]
-"""Where a volume stands."""
 
 
 class Outsized(typing.TypedDict):
@@ -122,10 +114,6 @@ class Reclaimed(typing.TypedDict):
     """Whether this was a rehearsal. Rehearsed, `gone` and `bytes` are what would have
     been taken and nothing was: no room was freed.
     """
-
-
-type Role = typing.Literal["data", "services"]
-"""Which of the two volumes a reading is about."""
 
 
 type SpaceCategory = (
@@ -222,65 +210,13 @@ class Tally(typing.TypedDict):
     """How many of those names pointed at a file already counted."""
 
 
-class Volume(typing.TypedDict):
-    """One volume, as one run measured it."""
-
-    at: str
-    """The path that was measured."""
-    committed: int
-    """The bytes already committed to landing here."""
-    free: typing.NotRequired[int | None]
-    """Bytes free, or nothing where the volume could not be read."""
-    level: Level
-    """Where it stands."""
-    limit: typing.NotRequired[int | None]
-    """The effective limit — the mount's own size, which on a dataset given a
-    quota is the quota rather than the device beneath it.
-    """
-    point: str
-    """Where the volume holding it is mounted, which is what the limit belongs to."""
-    projected: typing.NotRequired[int | None]
-    """What would be free once the committed content has landed."""
-    reading: Freshness
-    """What the reading is worth."""
-    role: Role
-    """Which of the two this is."""
-
-
-FreshnessAsOf = typing.TypedDict(
-    "FreshnessAsOf",
-    {
-        "as": typing.Literal["as_of"],
-        "at": Instant,
-    },
-)
-"""Read across a network share, which answers with what it was last told —
-carrying the moment it was taken, so a figure nobody can refresh is at least
-dated.
-"""
-
-
-FreshnessLive = typing.TypedDict(
-    "FreshnessLive",
-    {
-        "as": typing.Literal["live"],
-    },
-)
-"""Read off a local disk, so it is true as of now."""
-
-
 __all__ = [
     "Consumption",
-    "Freshness",
-    "FreshnessAsOf",
-    "FreshnessLive",
     "Interrupted",
-    "Level",
     "Outsized",
     "Reckoning",
     "Reclaim",
     "Reclaimed",
-    "Role",
     "SpaceCategory",
     "SpaceCategoryExtracted",
     "SpaceCategoryLanding",
@@ -292,5 +228,4 @@ __all__ = [
     "SpaceEnvelope",
     "SpaceLeft",
     "Tally",
-    "Volume",
 ]
