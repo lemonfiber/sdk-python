@@ -33,6 +33,7 @@ ROUTES: typing.Final[tuple[Route, ...]] = (
         True,
         (
             "adoption",
+            "approval",
             "asked",
             "backup",
             "bandwidth",
@@ -138,6 +139,7 @@ ROUTES: typing.Final[tuple[Route, ...]] = (
         False,
         (
             "adoption",
+            "approval",
             "asked",
             "backup",
             "bandwidth",
@@ -190,6 +192,7 @@ ROUTES: typing.Final[tuple[Route, ...]] = (
         False,
         (
             "adoption",
+            "approval",
             "asked",
             "backup",
             "bandwidth",
@@ -242,6 +245,7 @@ ROUTES: typing.Final[tuple[Route, ...]] = (
         False,
         (
             "adoption",
+            "approval",
             "asked",
             "backup",
             "bandwidth",

@@ -13,6 +13,7 @@ from .kinds import (
     AdoptionEnvelope,
     AlertEnvelope,
     AlertsEnvelope,
+    ApprovalEnvelope,
     ArchivesEnvelope,
     AskableEnvelope,
     AskableKindsEnvelope,
@@ -146,6 +147,8 @@ class KindNarrowing(typing.Protocol):
     def __call__(self, envelope: Envelope, kind: typing.Literal["alert"], /) -> AlertEnvelope: ...
     @typing.overload
     def __call__(self, envelope: Envelope, kind: typing.Literal["alerts"], /) -> AlertsEnvelope: ...
+    @typing.overload
+    def __call__(self, envelope: Envelope, kind: typing.Literal["approval"], /) -> ApprovalEnvelope: ...
     @typing.overload
     def __call__(self, envelope: Envelope, kind: typing.Literal["archives"], /) -> ArchivesEnvelope: ...
     @typing.overload

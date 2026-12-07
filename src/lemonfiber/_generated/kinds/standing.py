@@ -23,6 +23,10 @@ class StackStanding(typing.TypedDict):
     """The origin a browser plays a title from, which the page's policy allows, where
     the core knows one: built from the stack's front door, never from a request.
     """
+    reaches: list[str]
+    """Each operation a command asks that its contract gained after its first minor and
+    the service asked for it declares, as `capability@major/operation`.
+    """
     stack: typing.NotRequired[str | None]
     """The stack's own identifier, the one pairing material carries; absent where this
     machine has nowhere to keep one.
