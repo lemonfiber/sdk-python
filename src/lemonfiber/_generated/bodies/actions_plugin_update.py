@@ -8,6 +8,7 @@ and CI fails on any difference.
 import dataclasses
 
 from ..actions import ActionRequest
+from ..shared.signer import Signer
 
 
 @dataclasses.dataclass(frozen=True, kw_only=True, slots=True)
@@ -28,6 +29,12 @@ class PluginUpdateAction(ActionRequest):
     """Where a plugin comes from: its name in the catalogue, its directory on this
     machine or the `plugin.toml` inside it, or a git repository, at a branch, tag or
     commit named after its last `@`.
+    """
+    signers: list[Signer] = dataclasses.field(default_factory=lambda: [])
+    """Who the operator names as signing a plugin's images: each a P-256 public key as
+    `{\"pem\": …}`, or a keyless identity as `{\"issuer\": …, \"subject\": …}`. Checked for a
+    source the operator names, and never applied to a plugin named from the catalogue
+    or the bundle.
     """
     approved: list[str] = dataclasses.field(default_factory=lambda: [])
     """Every value a recipe would carry elsewhere that is approved, as `value@destination`,

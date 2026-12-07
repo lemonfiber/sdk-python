@@ -126,7 +126,7 @@ ACTIONS: typing.Final[typing.Mapping[ActionName, ActionDescribed]] = types.Mappi
         "notify-choose": ActionDescribed(("backends",), (), True),
         "play": ActionDescribed(("device", "id", "pass"), (), True),
         "plugin-install": ActionDescribed(
-            ("offer", "source", "approved", "inputs"), ("offer", "approved"), True
+            ("offer", "source", "signers", "approved", "inputs"), ("offer", "approved"), True
         ),
         "plugin-prove": ActionDescribed(("offer", "plugin"), ("offer",), True),
         "plugin-remove": ActionDescribed(("offer", "plugin"), ("offer",), True),
@@ -134,7 +134,7 @@ ACTIONS: typing.Final[typing.Mapping[ActionName, ActionDescribed]] = types.Mappi
             ("offer", "plugin", "recipe", "approved", "inputs"), ("offer", "approved"), True
         ),
         "plugin-update": ActionDescribed(
-            ("offer", "plugin", "source", "approved", "inputs"), ("offer", "approved"), True
+            ("offer", "plugin", "source", "signers", "approved", "inputs"), ("offer", "approved"), True
         ),
         "pull": ActionDescribed(("forms",), (), True),
         "push-woken": ActionDescribed(("name", "id"), (), True),
