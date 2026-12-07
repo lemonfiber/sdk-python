@@ -90,6 +90,11 @@ also_copy = ["contract/", "scripts/", "ruff.toml"]
 # The architecture tests read the tree as files, and under mutation the tree is
 # mutmut's rewrite of it; they kill no mutant and are run by `ci` instead.
 pytest_add_cli_args_test_selection = ["tests/", "--ignore=tests/test_architecture.py"]
+# A mutant judged by its tests' verdicts alone: with `filterwarnings = ["error"]`,
+# pytest raises the resources a failed test left open as an ExceptionGroup at
+# exit instead of returning its exit code, and mutmut reads that as suspicious.
+# The `tests` job still fails on anything left open.
+pytest_add_cli_args = ["-p", "no:unraisableexception"]
 # `typing.cast` has no effect at run time, so a mutant of its type argument is one
 # no test could tell apart. A line holding a cast holds nothing else to mutate.
 #
