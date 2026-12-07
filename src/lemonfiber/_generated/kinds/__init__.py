@@ -9,6 +9,7 @@ from . import admission as _admission
 from . import adoption as _adoption
 from . import alert as _alert
 from . import alerts as _alerts
+from . import approval as _approval
 from . import archives as _archives
 from . import askable as _askable
 from . import askable_kinds as _askable_kinds
@@ -133,6 +134,7 @@ from .admission import *
 from .adoption import *
 from .alert import *
 from .alerts import *
+from .approval import *
 from .archives import *
 from .askable import *
 from .askable_kinds import *
@@ -258,6 +260,7 @@ __all__ += _admission.__all__
 __all__ += _adoption.__all__
 __all__ += _alert.__all__
 __all__ += _alerts.__all__
+__all__ += _approval.__all__
 __all__ += _archives.__all__
 __all__ += _askable.__all__
 __all__ += _askable_kinds.__all__

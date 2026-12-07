@@ -100,7 +100,9 @@ class PluginPlaced(typing.TypedDict):
     shape: typing.NotRequired[PluginShape | None]
     """The privileged shape lemonfiber writes for it, where it took one."""
     speaks: typing.NotRequired[list[str]]
-    """Each capability contract it answers as an adapter, as `capability@major`."""
+    """Each capability contract it answers as an adapter, as its manifest names it:
+    `capability@major`, or `capability@major.minor` where it declares a minor.
+    """
     starting: typing.NotRequired[str | None]
     """The digest of the starting files kept for its run proofs, where it has any."""
     tag: str

@@ -12,6 +12,7 @@ from .kinds import (
     AdoptionEnvelope,
     AlertEnvelope,
     AlertsEnvelope,
+    ApprovalEnvelope,
     ArchivesEnvelope,
     AskableEnvelope,
     AskableKindsEnvelope,
@@ -141,6 +142,7 @@ type Kind = typing.Literal[
     "adoption",
     "alert",
     "alerts",
+    "approval",
     "archives",
     "askable",
     "askable-kinds",
@@ -271,6 +273,7 @@ type Envelope = (
     | AdoptionEnvelope
     | AlertEnvelope
     | AlertsEnvelope
+    | ApprovalEnvelope
     | ArchivesEnvelope
     | AskableEnvelope
     | AskableKindsEnvelope

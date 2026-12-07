@@ -27,6 +27,7 @@ type Action = (
     | ActionRevokeDevice
     | ActionReinstateDevice
     | ActionPushEndpoint
+    | ActionLetIn
     | ActionResettle
     | ActionRegrab
     | ActionUnask
@@ -75,6 +76,18 @@ class ActionLeave(typing.TypedDict):
     does: typing.Literal["leave"]
     path: str
     """The overlay."""
+
+
+class ActionLetIn(typing.TypedDict):
+    """Leave a device a member let in as it stands.
+
+    Worked out so the record of an approval has a reversal to name, and never carried
+    out: the device holds its own session at the media server.
+    """
+
+    does: typing.Literal["let-in"]
+    member: str
+    """The member, by the name they are known by."""
 
 
 class ActionPushEndpoint(typing.TypedDict):
@@ -480,6 +493,7 @@ __all__ = [
     "ActionDelete",
     "ActionKeepCopy",
     "ActionLeave",
+    "ActionLetIn",
     "ActionMoveBack",
     "ActionPushEndpoint",
     "ActionReconfigure",

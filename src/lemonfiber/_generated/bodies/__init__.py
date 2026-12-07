@@ -13,6 +13,7 @@ from . import actions_bandwidth as _actions_bandwidth
 from . import actions_companion_pair as _actions_companion_pair
 from . import actions_config_set as _actions_config_set
 from . import actions_credentials_revoke as _actions_credentials_revoke
+from . import actions_device_approve as _actions_device_approve
 from . import actions_diagnose as _actions_diagnose
 from . import actions_down as _actions_down
 from . import actions_downloads_pause as _actions_downloads_pause
@@ -80,6 +81,7 @@ from .actions_bandwidth import *
 from .actions_companion_pair import *
 from .actions_config_set import *
 from .actions_credentials_revoke import *
+from .actions_device_approve import *
 from .actions_diagnose import *
 from .actions_down import *
 from .actions_downloads_pause import *
@@ -148,6 +150,7 @@ __all__ += _actions_bandwidth.__all__
 __all__ += _actions_companion_pair.__all__
 __all__ += _actions_config_set.__all__
 __all__ += _actions_credentials_revoke.__all__
+__all__ += _actions_device_approve.__all__
 __all__ += _actions_diagnose.__all__
 __all__ += _actions_down.__all__
 __all__ += _actions_downloads_pause.__all__

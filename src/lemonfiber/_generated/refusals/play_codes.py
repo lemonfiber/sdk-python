@@ -39,6 +39,15 @@ PLAY: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = {
     "PLAY-21": ListedRefusal(
         "UNFLAGGED", 409, "Said where a member's flag of a subtitle cannot be acted on."
     ),
+    "PLAY-22": ListedRefusal(
+        "CODE_NOT_APPROVED", 409, "Said where the code a member typed approved no device."
+    ),
+    "PLAY-23": ListedRefusal(
+        "CANNOT_APPROVE", 503, "Said where the media server cannot approve a code another device shows."
+    ),
+    "PLAY-24": ListedRefusal(
+        "TOO_MANY_APPROVALS", 429, "Said where a member has typed as many codes as they may for now."
+    ),
     "PLAY-3": ListedRefusal(
         "NOT_A_DEVICE", 400, "Said where what names a member's device is not a device id."
     ),
