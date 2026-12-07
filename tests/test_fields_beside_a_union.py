@@ -5,7 +5,8 @@ import typing
 
 import pytest
 
-from lemonfiber._generated.kinds import copying, plugin_provenance
+from lemonfiber._generated.kinds import copying
+from lemonfiber._generated.shared import based
 from tests.generating import CODE, artefact, generated, keys, kind, refusal, source
 
 if typing.TYPE_CHECKING:
@@ -27,7 +28,7 @@ if typing.TYPE_CHECKING:
             },
         ),
         (
-            plugin_provenance,
+            based,
             "Vouch",
             {"digest", "image", "service"},
             {
@@ -37,7 +38,7 @@ if typing.TYPE_CHECKING:
             },
         ),
         (
-            plugin_provenance,
+            based,
             "Based",
             {"image", "release"},
             {

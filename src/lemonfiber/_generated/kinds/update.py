@@ -8,6 +8,7 @@ and CI fails on any difference.
 import typing
 
 from ..shared.changelog_state import Notes
+from ..shared.freshness import Volume
 from ..shared.move_offered import MoveOffered
 from ..shared.stack_edit import StackEdit
 from ..shared.stack_move_taken import StackMoveTaken
@@ -26,6 +27,28 @@ that is the fact an operator weighs: a first-number change is where a project pu
 the work that breaks configurations, and the two behind it are where it puts the
 work that does not.
 """
+
+
+type Room = RoomMeasured | RoomUnverified
+"""Where the container engine keeps what an update pulls, as read before it pulls."""
+
+
+class RoomMeasured(typing.TypedDict):
+    """Measured on the volume the engine named as its own, with room to pull into."""
+
+    found: typing.Literal["measured"]
+    volume: Volume
+    """The volume, as measured."""
+
+
+class RoomUnverified(typing.TypedDict):
+    """The engine could not say how much room it has, so nothing establishes there is
+    enough.
+    """
+
+    found: typing.Literal["unverified"]
+    reason: str
+    """Why it could not be measured."""
 
 
 class StackUpdateReport(typing.TypedDict):
@@ -76,6 +99,10 @@ class StackUpdateReport(typing.TypedDict):
     """The offer this answers: every step, from the release each service stands on to
     the one it would move to, named so that an update carrying it back takes those
     steps or is refused.
+    """
+    pulled_into: typing.NotRequired[Room | None]
+    """Where the container engine keeps what the run pulled, as read before the pull:
+    nothing for a run that pulled nothing.
     """
     rehearsed: bool
     """Whether this was a rehearsal: what would have happened, with none of it done.
@@ -160,6 +187,9 @@ UpdateApplied = typing.TypedDict(
 __all__ = [
     "Ending",
     "Jump",
+    "Room",
+    "RoomMeasured",
+    "RoomUnverified",
     "StackUpdateReport",
     "UpdateApplied",
     "UpdateChange",
