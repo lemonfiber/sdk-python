@@ -203,6 +203,16 @@ PLUGIN: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = {
         400,
         "Raised when a recipe runs on claim in a plugin none of whose services speaks `owner.claim@1`; the manifest's every other fault is listed beside it.",
     ),
+    "PLUGIN-54": ListedRefusal(
+        "UNSIGNED_AS_NAMED",
+        400,
+        "Raised when an image a plugin pins carries a signature that verifies against none of the keys named for the plugin.",
+    ),
+    "PLUGIN-55": ListedRefusal(
+        "NAMED_KEY_UNREADABLE",
+        400,
+        "Raised when a key named for a plugin's images is not one lemonfiber reads.",
+    ),
     "PLUGIN-6": ListedRefusal(
         "NOWHERE", 500, "There is no stack on this machine to put a plugin's container in."
     ),

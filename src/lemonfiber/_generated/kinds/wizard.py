@@ -176,7 +176,9 @@ class WizardReport(typing.TypedDict):
 
     Setup tests an indexer key and a Usenet login against their live services as
     they are entered, and this is what the service answered — never what was
-    entered. Absent for every other answer, and for a step that gave none.
+    entered. One the service refused, or that nothing answered for, is refused
+    rather than kept, so a kept one was accepted. Absent for every other answer, and
+    for a step that gave none.
     """
     ready_for_review: bool
     """Whether every applicable question is answered, so the plan can be applied."""
