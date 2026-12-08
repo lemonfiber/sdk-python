@@ -152,6 +152,10 @@ class LifecycleReport(typing.TypedDict):
     other action, which is what tells a reader that nothing was left running
     on purpose.
     """
+    unegressed: typing.NotRequired[list[str]]
+    """Each service declaring egress a start holds back because no egress can be written
+    for it, in words naming it and why. Empty for every other action.
+    """
     unfenced: typing.NotRequired[list[str]]
     """Each fenced service a start holds back because no fence can be written for it, in
     words naming it and why. Empty for every other action.

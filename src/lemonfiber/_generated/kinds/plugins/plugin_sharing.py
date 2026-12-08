@@ -9,19 +9,14 @@ import typing
 
 from .expected import (
     PluginChange,
+    PluginChangedCheck,
     PluginDemand,
     PluginGranting,
     PluginOverriding,
     PluginPlaceholder,
     PluginRecipeRan,
 )
-from .plugin_reached_household import (
-    PluginInstalled,
-    PluginProving,
-    PluginSharing,
-    PluginVerification,
-    WiringContest,
-)
+from .plugin_reached_household import PluginInstalled, PluginProving
 from ...shared.action import UndoReversal
 from ...shared.instant import Instant
 from ...shared.plugin_constraint import PluginEvidence
@@ -326,6 +321,19 @@ class PluginRestored(typing.TypedDict):
     """The version put back, which is the one the record still names."""
 
 
+class PluginSharing(typing.TypedDict):
+    """An adapter that writes the files of the service it fronts, through that service's
+    whole configuration directory mounted into it.
+    """
+
+    adapter: str
+    """The adapter."""
+    at: str
+    """Where that service's configuration directory lands inside the adapter."""
+    upstream: str
+    """The service whose files it writes."""
+
+
 type PluginSourceStanding = (
     PluginSourceStandingReachable | PluginSourceStandingUnreachable | PluginSourceStandingUnasked
 )
@@ -391,6 +399,26 @@ class PluginUnfilled(typing.TypedDict):
     """
 
 
+class PluginVerification(typing.TypedDict):
+    """What the stack's own checks made of an install."""
+
+    broke: list[PluginChangedCheck]
+    """Every check this install made worse.
+
+    Empty is the answer an install needs, and it is the common one. What is here
+    is what takes the install back.
+    """
+    unsettled: list[PluginChangedCheck]
+    """Every check nothing could be concluded about across the two readings.
+
+    Reported and never acted on. *I could not tell* is not *it is still broken*,
+    and an install reversed because a check could not reach a provider it also
+    could not reach an hour ago would be punishing a plugin for the weather. It is
+    said out loud rather than dropped, because the assurance an operator thought
+    they had is the thing that went.
+    """
+
+
 class PluginsEnvelope(typing.TypedDict):
     """The envelope carrying `plugins`."""
 
@@ -399,6 +427,19 @@ class PluginsEnvelope(typing.TypedDict):
     host: typing.NotRequired[str | None]
     job: typing.NotRequired[str | None]
     kind: typing.Literal["plugins"]
+
+
+class WiringContest(typing.TypedDict):
+    """An ask several services claim and nothing has chosen between, so it reaches
+    nothing.
+    """
+
+    by: str
+    """The service that asked."""
+    capability: str
+    """What it asked for."""
+    claimants: list[str]
+    """Every claimant, named — a plugin's with the plugin beside it."""
 
 
 PluginSource = typing.TypedDict(
@@ -446,6 +487,7 @@ __all__ = [
     "PluginReproof",
     "PluginReshipped",
     "PluginRestored",
+    "PluginSharing",
     "PluginSource",
     "PluginSourceStanding",
     "PluginSourceStandingReachable",
@@ -454,5 +496,7 @@ __all__ = [
     "PluginSubstituted",
     "PluginUnfilled",
     "PluginUpdate",
+    "PluginVerification",
     "PluginsEnvelope",
+    "WiringContest",
 ]

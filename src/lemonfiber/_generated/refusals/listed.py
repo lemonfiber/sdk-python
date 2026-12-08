@@ -223,6 +223,7 @@ type RefusalCode = typing.Literal[
     "STACK-11",
     "STACK-13",
     "STACK-15",
+    "STACK-18",
     "STACK-2",
     "STACK-4",
     "STACK-5",

@@ -12,7 +12,6 @@ from .expected import (
     Expect,
     PluginAsking,
     PluginBuiltOn,
-    PluginChangedCheck,
     PluginDeclaration,
     PluginRecipe,
     PluginRequest,
@@ -251,39 +250,6 @@ class PluginRunProof(typing.TypedDict):
     """Why it is worth asserting."""
 
 
-class PluginSharing(typing.TypedDict):
-    """An adapter that writes the files of the service it fronts, through that service's
-    whole configuration directory mounted into it.
-    """
-
-    adapter: str
-    """The adapter."""
-    at: str
-    """Where that service's configuration directory lands inside the adapter."""
-    upstream: str
-    """The service whose files it writes."""
-
-
-class PluginVerification(typing.TypedDict):
-    """What the stack's own checks made of an install."""
-
-    broke: list[PluginChangedCheck]
-    """Every check this install made worse.
-
-    Empty is the answer an install needs, and it is the common one. What is here
-    is what takes the install back.
-    """
-    unsettled: list[PluginChangedCheck]
-    """Every check nothing could be concluded about across the two readings.
-
-    Reported and never acted on. *I could not tell* is not *it is still broken*,
-    and an install reversed because a check could not reach a provider it also
-    could not reach an hour ago would be punishing a plugin for the weather. It is
-    said out loud rather than dropped, because the assurance an operator thought
-    they had is the thing that went.
-    """
-
-
 type RecordedWith = str | int | bool
 """What a recording gives a service in the operator's place: a constant reaching no third
 party, or, written `\"minted\"`, a value made for that run alone.
@@ -314,6 +280,39 @@ class ServiceCertificate(typing.TypedDict):
     """The host names it is made out to."""
 
 
+class ServiceEgress(typing.TypedDict):
+    """The hosts outside the machine a service reaches, and the only ones."""
+
+    hosts: list[ServiceEgressHost]
+    """The hosts it reaches whenever it runs."""
+    opens: typing.NotRequired[list[ServiceEgressOpens]]
+    """Each set of hosts it reaches only while one setting or the Plex link's mode opens it."""
+    read_at: typing.NotRequired[str | None]
+    """The version of the service whose source the hosts were read from."""
+
+
+class ServiceEgressHost(typing.TypedDict):
+    """One host outside the machine, and where in the service's source it is reached."""
+
+    host: str
+    """The host, a lowercase DNS name of at least two labels."""
+    read_from: list[str]
+    """Each `path:line` in the service's source where it is reached."""
+
+
+class ServiceEgressOpens(typing.TypedDict):
+    """Hosts reached only while one condition holds."""
+
+    hosts: list[ServiceEgressHost]
+    """The hosts it opens."""
+    name: str
+    """The feature, in the terms the operator reads."""
+    plex_link: typing.NotRequired[str | None]
+    """The Plex link mode it is open in."""
+    settings: typing.NotRequired[list[str]]
+    """The settings of the plugin's own, open where every one is `on`."""
+
+
 class ServiceFields(typing.TypedDict):
     """The container fields an install record keeps for a service, beyond those every
     record already holds.
@@ -327,6 +326,10 @@ class ServiceFields(typing.TypedDict):
     """Whether its configuration directory is read-only."""
     container_hostname: typing.NotRequired[str | None]
     """The name its container knows itself by, where it declares one."""
+    egress: typing.NotRequired[ServiceEgress | None]
+    """The hosts outside the machine it reaches through the egress lemonfiber writes beside
+    it, where it declares them.
+    """
     env: typing.NotRequired[dict[str, ServiceValue]]
     """Its environment."""
     mem_limit_mib: typing.NotRequired[int | None]
@@ -462,19 +465,6 @@ class SettingChoiceNeeding(typing.TypedDict):
     """The values."""
 
 
-class WiringContest(typing.TypedDict):
-    """An ask several services claim and nothing has chosen between, so it reaches
-    nothing.
-    """
-
-    by: str
-    """The service that asked."""
-    capability: str
-    """What it asked for."""
-    claimants: list[str]
-    """Every claimant, named — a plugin's with the plugin beside it."""
-
-
 PluginInstalled = typing.TypedDict(
     "PluginInstalled",
     {
@@ -525,11 +515,12 @@ __all__ = [
     "PluginRequestProof",
     "PluginRun",
     "PluginRunProof",
-    "PluginSharing",
-    "PluginVerification",
     "RecordedWith",
     "Schedule",
     "ServiceCertificate",
+    "ServiceEgress",
+    "ServiceEgressHost",
+    "ServiceEgressOpens",
     "ServiceFields",
     "ServiceIdVariables",
     "ServiceMount",
@@ -544,5 +535,4 @@ __all__ = [
     "ServiceValue",
     "SettingChoice",
     "SettingChoiceNeeding",
-    "WiringContest",
 ]
