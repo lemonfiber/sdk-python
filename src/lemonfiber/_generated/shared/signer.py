@@ -9,9 +9,7 @@ import typing
 
 
 type Signer = SignerVariant1 | SignerVariant2
-"""Who a plugin's images are named as signed by, as a catalogue entry or a bundle pin
-carries it.
-"""
+"""Who a plugin's images are named as signed by: a key or a keyless identity."""
 
 
 class SignerVariant1(typing.TypedDict):
@@ -22,12 +20,14 @@ class SignerVariant1(typing.TypedDict):
 
 
 class SignerVariant2(typing.TypedDict):
-    """A Sigstore keyless identity: the OIDC issuer and the certificate subject it
-    issued to.
+    """A Sigstore keyless identity: the OIDC issuer, the certificate subject it issued
+    to, and the source repository the certificate names the build as running in.
     """
 
     issuer: str
     """The OIDC issuer."""
+    repository: str
+    """The source repository the certificate names, as it writes it."""
     subject: str
     """The subject the certificate names."""
 
