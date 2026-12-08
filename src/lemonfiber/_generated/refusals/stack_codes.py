@@ -27,6 +27,11 @@ STACK: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = {
     "STACK-15": ListedRefusal(
         "SERVICE_UNFENCED", 409, "Raised where a start names a fenced service no fence can be written for."
     ),
+    "STACK-18": ListedRefusal(
+        "SERVICE_UNEGRESSED",
+        409,
+        "Raised where a start names a service declaring egress no egress can be written for.",
+    ),
     "STACK-2": ListedRefusal(
         "STACK_UNUSABLE", 500, "Raised when a manifest is readable and this build cannot use it."
     ),
