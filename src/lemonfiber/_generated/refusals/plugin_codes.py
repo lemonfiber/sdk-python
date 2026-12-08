@@ -206,12 +206,15 @@ PLUGIN: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = {
     "PLUGIN-54": ListedRefusal(
         "UNSIGNED_AS_NAMED",
         400,
-        "Raised when an image a plugin pins carries a signature that verifies against none of the keys named for the plugin.",
+        "Raised when an image a plugin pins carries a signature that verifies against none of the keys named for that image.",
     ),
     "PLUGIN-55": ListedRefusal(
         "NAMED_KEY_UNREADABLE",
         400,
         "Raised when a key named for a plugin's images is not one lemonfiber reads.",
+    ),
+    "PLUGIN-56": ListedRefusal(
+        "KEY_FOR_UNDECLARED", 400, "Raised when a key is named for a service the plugin does not declare."
     ),
     "PLUGIN-6": ListedRefusal(
         "NOWHERE", 500, "There is no stack on this machine to put a plugin's container in."

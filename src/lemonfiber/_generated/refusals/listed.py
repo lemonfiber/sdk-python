@@ -154,6 +154,7 @@ type RefusalCode = typing.Literal[
     "PLUGIN-53",
     "PLUGIN-54",
     "PLUGIN-55",
+    "PLUGIN-56",
     "PLUGIN-6",
     "PLUGIN-7",
     "PLUGIN-8",
