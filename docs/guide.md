@@ -331,7 +331,7 @@ and by the HTTP status where there is none:
 Each refusal carries the HTTP status, the code and the problem document.
 `REFUSAL_CODES` lists what the contract says about each code, and
 `is_refusal_code` tells a listed code from any other string. The codes are listed
-in [every error by code](https://docs.lemonfiber.app/fixing/every-error-by-code/).
+in [every error by code](https://lemonfiber.app/docs/fixing/every-error-by-code).
 The other errors are exported from `lemonfiber` with a docstring each. The ones
 you will meet most are `UnreachableError` (nothing answered, or what answered was
 not lemonfiber), `CertificateRefusedError` (the stack presented a different
