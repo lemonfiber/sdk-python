@@ -1,11 +1,11 @@
-# Tell Home Assistant when the client it vendors has moved.
+# Tell each integration that vendors this client when it has moved.
 #
-# `integration-home-assistant` reaches a stack through this package and nothing
-# else, copied into `custom_components/lemonfiber/_vendor/lemonfiber/` at the
-# commit its `REVISION` names. Its `sdk-drift` compares that copy with this
-# main on every pull request there. This asks it to take this main instead of
-# leaving the next pull request there to find out: `sdk-bump` there vendors
-# it on a pull request of its own, and stops when nothing it copies moved.
+# `integration-home-assistant` and `integration-mcp` reach a stack through this
+# package and nothing else, each holding a copy of it at the commit it names.
+# Each one's `sdk-drift` compares that copy with this main on every pull request
+# there. This asks each to take this main instead of leaving the next pull
+# request there to find out: `sdk-bump` there vendors it on a pull request of
+# its own, and stops when nothing it copies moved.
 #
 # Every push to main asks. What the copy holds is `src/lemonfiber/`, and
 # `sdk-bump` decides whether that moved, so this is not filtered by path.
@@ -26,7 +26,7 @@ jobs:
       contents: read
     uses: lemonfiber/spec/.github/workflows/tell.yml@059588568abd1b5e72b35f6ddd1274a3928cd0a9 # v1.0.193
     with:
-      repos: integration-home-assistant
+      repos: integration-home-assistant integration-mcp
       workflow: sdk-bump.yml
     secrets:
       RELEASE_APP_KEY: ${{ secrets.RELEASE_APP_KEY }}
