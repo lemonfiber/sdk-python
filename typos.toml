@@ -12,10 +12,19 @@
 # Ignore hotkey mockup notation like [e]rror, [s]ervice in TUI examples.
 # A commit hash is hexadecimal, and its letters are not words: `8fa05ba718f7`
 # read as prose has `ba` in it.
-extend-ignore-re = ["\\[[a-z]\\][a-zA-Z]+", "\\b[0-9a-f]*[0-9][0-9a-f]*\\b"]
+# A public key in JSON is base64url, whose letters are not words: `"public_key": "BH_…"`.
+extend-ignore-re = [
+    "\\[[a-z]\\][a-zA-Z]+",
+    "\\b[0-9a-f]*[0-9][0-9a-f]*\\b",
+    "\"public_key\": \"[A-Za-z0-9_-]+\"",
+]
 
 [default.extend-words]
 ratatui = "ratatui"
 Ratatui = "Ratatui"
 lemonfiber = "lemonfiber"
 Servarr = "Servarr"
+# CBOR Object Signing and Encryption, the format a WebAuthn authenticator writes its key in.
+COSE = "COSE"
+Cose = "Cose"
+cose = "cose"
