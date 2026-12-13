@@ -155,10 +155,12 @@ jobs:
           uv run --locked --no-build just types
           uv run --locked --no-build just test
 
-      # What the regenerated tree breaks of what a consumer vendors and nothing
-      # accepts yet, by the comparison the backward-compatibility check makes
-      # (OPS-R95). Its own step, so a comparison that did not finish is told
-      # apart from one that found nothing.
+      # What the regenerated tree breaks of what a consumer vendors that its
+      # commit must mark: a break nothing accepts yet, and an accepted one where
+      # no commit since that consumer's pin is marked breaking, by the
+      # comparison the backward-compatibility check makes (OPS-R95). Its own
+      # step, so a comparison that did not finish is told apart from one that
+      # found nothing.
       - name: What the regenerated tree breaks
         id: breaks
         if: steps.behind.outputs.moved == 'yes'
@@ -202,10 +204,11 @@ jobs:
           git status --porcelain=v1 -z --untracked-files=all > "${RUNNER_TEMP}/status"
           changed="$(uv run --locked --no-build python -m scripts.what_the_bump_takes < "${RUNNER_TEMP}/status")"
 
-          # A break the comparison kept is written into the list of accepted
-          # breaks, in the commit that makes it: the one change outside
-          # `contract/` and the generated package a bump may carry, made here,
-          # after the refusal above has read the tree the build left.
+          # A break the comparison kept marks the commit breaking, and one the
+          # list lacks is written into the list of accepted breaks, in the commit
+          # that makes it: the one change outside `contract/` and the generated
+          # package a bump may carry, made here, after the refusal above has
+          # read the tree the build left.
           bang=""
           if [ "$MEASURED" = "success" ] && [ -n "$BREAKS" ]; then
             printf '%s\n' "$BREAKS" | uv run --locked --no-build python scripts/backward_compat.py --accept

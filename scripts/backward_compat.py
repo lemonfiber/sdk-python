@@ -23,9 +23,11 @@ pin is marked breaking, which is what puts it in the changelog. An entry that
 no longer matches a break is said so, to be removed.
 
 A contract bump asks the same comparison what it would break. `--kept` says each
-break of a consumer's pin the tree makes that nothing accepts yet, one line each,
-and exits 2 where the comparison cannot finish. `--accept` reads such lines and
-writes each into the list, with the contract's move as its reason.
+break of a consumer's pin the tree makes that nothing accepts yet, and each
+accepted one where no commit since that pin is marked breaking, one line each,
+and exits 2 where the comparison cannot finish. Either is a break the bump's own
+commit marks. `--accept` reads such lines and writes each not yet listed into
+the list, with the contract's move as its reason.
 
     uv run python scripts/backward_compat.py --spec ../spec
     uv run python scripts/backward_compat.py --spec ../spec --kept
@@ -171,12 +173,17 @@ def accepted(repo: pathlib.Path) -> set[tuple[str, str]]:
 
 def marked_breaking(repo: pathlib.Path, since: str) -> bool:
     """Tell whether a commit after `since` is marked breaking, so the changelog names the break."""
+    if not COMMIT.fullmatch(since):
+        msg = f"{since!r} is not a full commit hash, and the commits since a consumer's pin are read from one alone."
+        raise ValueError(msg)
     git = shutil.which("git")
     if git is None:
         msg = "git is not on the path, and the commits since a consumer's pin are read with it."
         raise FileNotFoundError(msg)
     log = subprocess.run(
-        [git, "-C", str(repo), "log", "--format=%B%x00", f"{since}..HEAD"],
+        [git, "log", "--format=%B%x00", "--stdin"],
+        cwd=repo,
+        input=f"^{since}\nHEAD\n",
         capture_output=True,
         text=True,
         check=True,
@@ -337,7 +344,11 @@ def run(spec: pathlib.Path, repo: pathlib.Path, fetch: Fetch = github) -> int:
 
 
 def kept(spec: pathlib.Path, repo: pathlib.Path, fetch: Fetch = github) -> int:
-    """Say each break of a consumer's pin the tree makes that nothing accepts, each once, sorted."""
+    """Say each break of a consumer's pin the tree makes that its commit must mark, each once, sorted.
+
+    That is a break nothing accepts, and an accepted one where no commit since the pin is
+    marked breaking: the check fails both until a commit since the pin says so.
+    """
     try:
         listed = accepted(repo)
     except AcceptedRefusedError as refused:
@@ -349,19 +360,38 @@ def kept(spec: pathlib.Path, repo: pathlib.Path, fetch: Fetch = github) -> int:
             if not COMMIT.fullmatch(pin):
                 sys.stderr.write(f"{name} records {pin!r} in {RECORD}, which is not a full commit hash.\n")
                 return UNFINISHED
-            found.update(one.kept() for one in breakages(pin, repo) if (one.symbol, one.kind) not in listed)
+            found.update(one.kept() for one in unmarked(repo, pin, breakages(pin, repo), listed))
     for line in sorted(found):
         sys.stdout.write(f"{line}\n")
     return 0
 
 
+def unmarked(
+    repo: pathlib.Path,
+    pin: str,
+    found: list[Break],
+    listed: set[tuple[str, str]],
+) -> list[Break]:
+    """Return the breaks of `pin` a commit since it must mark: every one where any is accepted and none is marked."""
+    fresh = [one for one in found if (one.symbol, one.kind) not in listed]
+    if len(fresh) < len(found) and not marked_breaking(repo, pin):
+        return found
+    return fresh
+
+
 def accept(repo: pathlib.Path, lines: str) -> int:
-    """Write each break these lines say into the list of accepted breaks, with the contract's move as its reason."""
+    """Write each break these lines say that the list of accepted breaks lacks into it, with the contract's move as its reason."""
     breaks = [KEPT.fullmatch(line) for line in lines.splitlines() if line]
     named = [found for found in breaks if found is not None]
     if len(named) != len(breaks):
         sys.stderr.write(f"{lines!r} holds a line --kept does not write.\n")
         return UNFINISHED
+    try:
+        listed = accepted(repo)
+    except AcceptedRefusedError as refused:
+        sys.stderr.write(f"{refused}\n")
+        return UNFINISHED
+    named = [found for found in named if (found["symbol"], found["kind"]) not in listed]
     if not named:
         return 0
     project = repo / "pyproject.toml"
@@ -373,7 +403,8 @@ def accept(repo: pathlib.Path, lines: str) -> int:
     revision = (repo / STAMP).read_text(encoding="utf-8").strip()[:8]
     reason = f"The contract at {revision} no longer holds it as it was."
     entries = "".join(f"  {Break(found['symbol'], found['kind'], '').entry(reason)},\n" for found in named)
-    held = listing["held"] or "\n"
+    held = listing["held"].rstrip().removesuffix(",")
+    held = f"{held},\n" if held else "\n"
     project.write_text(
         f"{text[: listing.start()]}accepted = [{held}{entries}]{text[listing.end() :]}",
         encoding="utf-8",
@@ -419,7 +450,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--spec", type=pathlib.Path, default=pathlib.Path(".spec-canonical"))
     parser.add_argument("--repo", type=pathlib.Path, default=ROOT)
-    parser.add_argument("--kept", action="store_true", help="say each break nothing accepts yet")
+    parser.add_argument("--kept", action="store_true", help="say each break a bump's commit must mark")
     parser.add_argument(
         "--accept",
         action="store_true",
