@@ -123,6 +123,15 @@ def breaking(*found: backward_compat.Break) -> Callable[[str, pathlib.Path], lis
     return compare
 
 
+def marking(*, marked: bool) -> Callable[[pathlib.Path, str], bool]:
+    """Return a reading of the history that finds a commit marked breaking since any pin, or none."""
+
+    def read(_repo: pathlib.Path, _since: str) -> bool:
+        return marked
+
+    return read
+
+
 def checked(
     tmp_path: pathlib.Path,
     monkeypatch: pytest.MonkeyPatch,
@@ -133,11 +142,7 @@ def checked(
 ) -> int:
     """Run the check against one consumer's pin, finding these breaks, with these accepted."""
     monkeypatch.setattr(backward_compat, "breakages", breaking(*found))
-
-    def marking(_repo: pathlib.Path, _since: str) -> bool:
-        return marked
-
-    monkeypatch.setattr(backward_compat, "marked_breaking", marking)
+    monkeypatch.setattr(backward_compat, "marked_breaking", marking(marked=marked))
     return backward_compat.run(
         spec_with(tmp_path / "spec", MAP),
         project(tmp_path / "repo", accepted),
@@ -259,12 +264,12 @@ class Logged:
         self.stdout = stdout
 
 
-def logging(monkeypatch: pytest.MonkeyPatch, messages: list[str]) -> list[list[str]]:
-    """Answer `git log` with these commit messages, recording each command it is asked."""
-    asked: list[list[str]] = []
+def logging(monkeypatch: pytest.MonkeyPatch, messages: list[str]) -> list[tuple[list[str], object]]:
+    """Answer `git log` with these commit messages, recording each command it is asked, where, and what it reads."""
+    asked: list[tuple[list[str], object]] = []
 
-    def run(command: list[str], **_options: object) -> Logged:
-        asked.append(command)
+    def run(command: list[str], **options: object) -> Logged:
+        asked.append((command, (options.get("cwd"), options.get("input"))))
         return Logged("".join(f"{message}\n\x00\n" for message in messages))
 
     monkeypatch.setattr(backward_compat.subprocess, "run", run)
@@ -287,8 +292,9 @@ def test_a_commit_is_marked_breaking_as_the_changelog_reads_one(
 ) -> None:
     asked = logging(monkeypatch, messages)
     assert backward_compat.marked_breaking(tmp_path, REVISION)
-    [command] = asked
-    assert command[1:] == ["-C", str(tmp_path), "log", "--format=%B%x00", f"{REVISION}..HEAD"]
+    [(command, read)] = asked
+    assert command[1:] == ["log", "--format=%B%x00", "--stdin"]
+    assert read == (tmp_path, f"^{REVISION}\nHEAD\n")
 
 
 @pytest.mark.parametrize(
@@ -307,6 +313,18 @@ def test_a_commit_not_marked_breaking_is_not_read_as_one(
 ) -> None:
     logging(monkeypatch, messages)
     assert not backward_compat.marked_breaking(tmp_path, REVISION)
+
+
+@pytest.mark.parametrize("since", ["main", "--output=/tmp/x", f"{REVISION}..HEAD"])
+def test_the_commits_are_read_since_a_full_commit_hash_alone(
+    tmp_path: pathlib.Path,
+    monkeypatch: pytest.MonkeyPatch,
+    since: str,
+) -> None:
+    asked = logging(monkeypatch, [])
+    with pytest.raises(ValueError, match="is not a full commit hash"):
+        backward_compat.marked_breaking(tmp_path, since)
+    assert asked == []
 
 
 def test_the_commits_cannot_be_read_without_git(
@@ -481,9 +499,12 @@ def kept_by(
     monkeypatch: pytest.MonkeyPatch,
     found: tuple[backward_compat.Break, ...],
     accepted: str = "[]",
+    *,
+    marked: bool = True,
 ) -> int:
     """Ask what a bump keeps against one consumer's pin, finding these breaks, with these accepted."""
     monkeypatch.setattr(backward_compat, "breakages", breaking(*found))
+    monkeypatch.setattr(backward_compat, "marked_breaking", marking(marked=marked))
     return backward_compat.kept(
         spec_with(tmp_path / "spec", MAP),
         project(tmp_path / "repo", accepted),
@@ -502,13 +523,22 @@ def test_a_bump_keeps_each_break_nothing_accepts_once_and_sorted(
     )
 
 
-def test_a_bump_keeps_no_break_already_accepted(
+def test_a_bump_keeps_no_break_already_accepted_where_a_commit_since_the_pin_marks_it(
     tmp_path: pathlib.Path,
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     assert kept_by(tmp_path, monkeypatch, (GONE,), ACCEPTING_GONE) == 0
     assert capsys.readouterr().out == ""
+
+
+def test_a_bump_keeps_every_break_of_a_pin_no_commit_since_marks_once_one_is_accepted(
+    tmp_path: pathlib.Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    assert kept_by(tmp_path, monkeypatch, (GONE, ASK), ACCEPTING_GONE, marked=False) == 0
+    assert capsys.readouterr().out == f"{GONE.kept()}\n{ASK.kept()}\n"
 
 
 def test_a_bump_finds_nothing_kept_where_nothing_breaks_or_no_consumer_records_a_pin(
@@ -571,11 +601,37 @@ def test_a_kept_break_is_accepted_with_the_contract_as_its_reason(
     assert written.endswith("},\n]\n")
 
 
-def test_accepting_nothing_changes_nothing(tmp_path: pathlib.Path) -> None:
-    repo = stamped(tmp_path, "[]")
+@pytest.mark.parametrize(("listed", "lines"), [("[]", ""), (ACCEPTING_GONE, f"{GONE.kept()}\n")])
+def test_accepting_nothing_or_only_what_is_listed_changes_nothing(
+    tmp_path: pathlib.Path,
+    listed: str,
+    lines: str,
+) -> None:
+    repo = stamped(tmp_path, listed)
     before = (repo / "pyproject.toml").read_text(encoding="utf-8")
-    assert backward_compat.accept(repo, "") == 0
+    assert backward_compat.accept(repo, lines) == 0
     assert (repo / "pyproject.toml").read_text(encoding="utf-8") == before
+
+
+def test_accepting_writes_only_what_the_list_lacks(tmp_path: pathlib.Path) -> None:
+    repo = stamped(tmp_path, ACCEPTING_GONE)
+    assert backward_compat.accept(repo, f"{GONE.kept()}\n{ASK.kept()}\n") == 0
+    written = (repo / "pyproject.toml").read_text(encoding="utf-8")
+    assert written.count("lemonfiber.Gone") == 1
+    assert written.count(REASON) == 1
+    assert backward_compat.accepted(repo) == {
+        ("lemonfiber.Gone", "object-removed"),
+        ("lemonfiber.ask(query)", "parameter-removed"),
+    }
+
+
+def test_accepting_into_a_list_it_cannot_read_is_unfinished(
+    tmp_path: pathlib.Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    repo = stamped(tmp_path, '[{ symbol = "lemonfiber.Gone" }]')
+    assert backward_compat.accept(repo, GONE.kept()) == backward_compat.UNFINISHED
+    assert "names its symbol, its kind and its reason" in capsys.readouterr().err
 
 
 def test_accepting_refuses_a_line_kept_never_writes_and_a_project_with_no_list(
