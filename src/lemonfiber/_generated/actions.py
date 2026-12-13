@@ -15,6 +15,7 @@ type ActionName = typing.Literal[
     "ask",
     "backup",
     "bandwidth",
+    "companion-certificate",
     "companion-pair",
     "config-set",
     "credentials-revoke",
@@ -33,6 +34,7 @@ type ActionName = typing.Literal[
     "household-handoff",
     "internal-certificate-replace",
     "invite",
+    "logs-export",
     "migrate-adopt",
     "migrate-beside",
     "migrate-import",
@@ -101,6 +103,7 @@ ACTIONS: typing.Final[typing.Mapping[ActionName, ActionDescribed]] = types.Mappi
         "bandwidth": ActionDescribed(
             ("down", "up", "active", "line", "cap", "exceeded", "unrestricted_for"), (), True
         ),
+        "companion-certificate": ActionDescribed(("password", "offer"), ("offer",), True),
         "companion-pair": ActionDescribed((), (), False),
         "config-set": ActionDescribed(("wait", "key", "value", "confirm"), ("confirm",), True),
         "credentials-revoke": ActionDescribed(("offer", "plugin", "credential"), ("offer",), True),
@@ -121,6 +124,7 @@ ACTIONS: typing.Final[typing.Mapping[ActionName, ActionDescribed]] = types.Mappi
         "invite": ActionDescribed(
             ("name", "libraries", "age_limit", "unrated", "confirm"), ("confirm",), True
         ),
+        "logs-export": ActionDescribed(("forms", "services", "tail", "severity", "text"), (), True),
         "migrate-adopt": ActionDescribed(("confirm",), ("confirm",), True),
         "migrate-beside": ActionDescribed(("confirm",), ("confirm",), True),
         "migrate-import": ActionDescribed(("confirm",), ("confirm",), True),

@@ -7,7 +7,16 @@ and CI fails on any difference.
 
 import typing
 
-from .action_delete import Undo, UndoLeft, UndoNoted
+from .action_delete import Undo, UndoLeft
+
+
+class UndoNoted(typing.TypedDict):
+    """What putting one change back means beyond the change itself."""
+
+    because: str
+    """What goes back, what does not go with it, and what to do instead."""
+    target: str
+    """What the change was against."""
 
 
 class UndoReversal(typing.TypedDict):
@@ -56,5 +65,6 @@ class UndoReversal(typing.TypedDict):
 
 
 __all__ = [
+    "UndoNoted",
     "UndoReversal",
 ]

@@ -12,7 +12,9 @@ class LogsExported(typing.TypedDict):
     """Where an export went, or would have gone."""
 
     path: str
-    """The file, named relative to the directory the viewer was run in."""
+    """The file: named relative to the directory the viewer was run in for what a viewer
+    showed, and beneath the stack's directory for the lines the core read.
+    """
     rehearsed: bool
     """Whether it only said where it would have written."""
 

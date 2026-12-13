@@ -16,10 +16,23 @@ class DeviceKeyListing(typing.TypedDict):
 
     keys: list[ListedDeviceKey]
     """In the order they were registered."""
+    metadata: typing.NotRequired[DeviceKeyMetadata | None]
+    """The authenticator metadata kept, left out where none is."""
     rehearsed: bool
     """Whether this was a rehearsal: what revoking would come to, with nothing revoked."""
     revoked: typing.NotRequired[str | None]
     """The device key this request revoked, where it revoked one."""
+
+
+class DeviceKeyMetadata(typing.TypedDict):
+    """The authenticator metadata kept, as the listing names it."""
+
+    imported: Instant
+    """When it was imported."""
+    next_update: Instant
+    """When the file says the next one is published."""
+    serial: int
+    """The serial number the file gives itself."""
 
 
 class DeviceKeysEnvelope(typing.TypedDict):
@@ -36,9 +49,15 @@ class ListedDeviceKey(typing.TypedDict):
     """One device key as the listing shows it."""
 
     app: str
-    """The app that made it."""
+    """What made it: the app, or the authenticator model as `authenticator:` and its
+    AAGUID.
+    """
     backing: DeviceKeyBacking
     """Where it lives, as its attestation said."""
+    credential: typing.NotRequired[str | None]
+    """The credential id a browser asks its authenticator for it by, in base64url, where
+    a browser registered it.
+    """
     fingerprint: str
     """The SHA-256 of its public half's `SubjectPublicKeyInfo`, in lower-case hex."""
     name: str
@@ -53,6 +72,7 @@ class ListedDeviceKey(typing.TypedDict):
 
 __all__ = [
     "DeviceKeyListing",
+    "DeviceKeyMetadata",
     "DeviceKeysEnvelope",
     "ListedDeviceKey",
 ]

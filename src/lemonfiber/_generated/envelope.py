@@ -35,6 +35,7 @@ from .kinds import (
     DashboardEnvelope,
     DeviceChallengeEnvelope,
     DeviceKeyEnvelope,
+    DeviceKeyMetadataEnvelope,
     DeviceKeysEnvelope,
     DoctorEnvelope,
     EndedEnvelope,
@@ -85,6 +86,7 @@ from .kinds import (
     PullEnvelope,
     PushEndpointEnvelope,
     PushEndpointsEnvelope,
+    PushKeyEnvelope,
     QualityEnvelope,
     QueueEnvelope,
     RanEnvelope,
@@ -124,6 +126,7 @@ from .kinds import (
     UpdateEnvelope,
     UpgradeEnvelope,
     VersionEnvelope,
+    WakeEnvelope,
     WalkthroughEnvelope,
     WalkthroughOfferEnvelope,
     WatchEnvelope,
@@ -165,6 +168,7 @@ type Kind = typing.Literal[
     "dashboard",
     "device-challenge",
     "device-key",
+    "device-key-metadata",
     "device-keys",
     "doctor",
     "ended",
@@ -215,6 +219,7 @@ type Kind = typing.Literal[
     "pull",
     "push-endpoint",
     "push-endpoints",
+    "push-key",
     "quality",
     "queue",
     "ran",
@@ -254,6 +259,7 @@ type Kind = typing.Literal[
     "update",
     "upgrade",
     "version",
+    "wake",
     "walkthrough",
     "walkthrough-offer",
     "watch",
@@ -296,6 +302,7 @@ type Envelope = (
     | DashboardEnvelope
     | DeviceChallengeEnvelope
     | DeviceKeyEnvelope
+    | DeviceKeyMetadataEnvelope
     | DeviceKeysEnvelope
     | DoctorEnvelope
     | EndedEnvelope
@@ -346,6 +353,7 @@ type Envelope = (
     | PullEnvelope
     | PushEndpointEnvelope
     | PushEndpointsEnvelope
+    | PushKeyEnvelope
     | QualityEnvelope
     | QueueEnvelope
     | RanEnvelope
@@ -385,6 +393,7 @@ type Envelope = (
     | UpdateEnvelope
     | UpgradeEnvelope
     | VersionEnvelope
+    | WakeEnvelope
     | WalkthroughEnvelope
     | WalkthroughOfferEnvelope
     | WatchEnvelope

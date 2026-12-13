@@ -269,6 +269,12 @@
         "why": "The public half of each key a phone registered to stand in for your password when a key is minted, with what attested where it lives. Nothing here could sign anything."
       },
       {
+        "at": "/srv/lemonfiber/device-key-metadata.json",
+        "secret": false,
+        "what": "the authenticator metadata you imported",
+        "why": "The file the FIDO Alliance's Metadata Service publishes, as you downloaded it: which security keys and platform authenticators there are, where each keeps its keys, and the roots that vouch for them. A browser's key is read against it, and nothing is fetched to refresh it."
+      },
+      {
         "at": "/srv/lemonfiber/push-endpoints.json",
         "secret": true,
         "what": "the phones that asked to be woken",
@@ -375,6 +381,12 @@
         "secret": false,
         "what": "the support bundles kept for a browser",
         "why": "A bundle asked for from the web surface is written here so it can be handed back to the browser that asked for it. Every value in one is replaced by a stand-in before it is written, and nothing sends one anywhere either."
+      },
+      {
+        "at": "/srv/lemonfiber/exports",
+        "secret": false,
+        "what": "the log lines exported from the web surface",
+        "why": "An export of the services' log lines asked for from the web surface is written here, one text file each, so the operator can open it. Every value in one is replaced by a stand-in before it is written, and nothing sends one anywhere either."
       },
       {
         "at": "/srv/lemonfiber/hosted",

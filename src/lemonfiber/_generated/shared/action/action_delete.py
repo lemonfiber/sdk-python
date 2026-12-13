@@ -27,6 +27,7 @@ type Action = (
     | ActionRevokeDevice
     | ActionReinstateDevice
     | ActionPushEndpoint
+    | ActionKeepMetadata
     | ActionLetIn
     | ActionResettle
     | ActionRegrab
@@ -34,6 +35,7 @@ type Action = (
     | ActionRegrant
     | ActionRehold
     | ActionUnreplaced
+    | ActionUnrepinned
     | ActionUnmoved
     | ActionRun
     | ActionUnsynced
@@ -64,6 +66,18 @@ class ActionKeepCopy(typing.TypedDict):
     """Where the copy is."""
     volume: str
     """The volume it was copied from."""
+
+
+class ActionKeepMetadata(typing.TypedDict):
+    """Leave the authenticator metadata imported as it stands.
+
+    Worked out so the record of an import has a reversal to name, and never carried
+    out: an older file would bring back what the newer one changed.
+    """
+
+    does: typing.Literal["keep-metadata"]
+    serial: int
+    """The serial number of the file imported."""
 
 
 class ActionLeave(typing.TypedDict):
@@ -340,6 +354,16 @@ class ActionUnmoved(typing.TypedDict):
     """The stack's own service the guard's plugin took the place of."""
 
 
+class ActionUnrepinned(typing.TypedDict):
+    """Leave the certificate paired phones pin as it is.
+
+    Worked out so the record of a replacement has a reversal to name, and never carried
+    out: a phone paired against the one it replaced is paired again instead.
+    """
+
+    does: typing.Literal["unrepinned"]
+
+
 class ActionUnreplaced(typing.TypedDict):
     """Leave the media server's internal certificate as it is.
 
@@ -410,15 +434,6 @@ class UndoLeft(typing.TypedDict):
     """Why it is still standing, in the operator's terms."""
     target: str
     """What the change was against — a service, or lemonfiber's own environment file."""
-
-
-class UndoNoted(typing.TypedDict):
-    """What putting one change back means beyond the change itself."""
-
-    because: str
-    """What goes back, what does not go with it, and what to do instead."""
-    target: str
-    """What the change was against."""
 
 
 type Unit = UnitMusic | UnitBooks
@@ -492,6 +507,7 @@ __all__ = [
     "Action",
     "ActionDelete",
     "ActionKeepCopy",
+    "ActionKeepMetadata",
     "ActionLeave",
     "ActionLetIn",
     "ActionMoveBack",
@@ -514,6 +530,7 @@ __all__ = [
     "ActionRun",
     "ActionUnask",
     "ActionUnmoved",
+    "ActionUnrepinned",
     "ActionUnreplaced",
     "ActionUnsynced",
     "ActionWithdraw",
@@ -522,7 +539,6 @@ __all__ = [
     "PluginGrant",
     "Undo",
     "UndoLeft",
-    "UndoNoted",
     "Unit",
     "UnitBooks",
     "UnitMusic",

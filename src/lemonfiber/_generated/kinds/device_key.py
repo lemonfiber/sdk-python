@@ -25,7 +25,9 @@ class RegisteredDeviceKey(typing.TypedDict):
     """A device key registered."""
 
     app: str
-    """The app that made it, as `LEMONFIBER_DEVICE_KEY_APPS` spells an identity."""
+    """What made it: the app, as `LEMONFIBER_DEVICE_KEY_APPS` spells an identity, or the
+    authenticator model, as `authenticator:` and its AAGUID.
+    """
     backing: DeviceKeyBacking
     """Where it lives, as its attestation says."""
     fingerprint: str

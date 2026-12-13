@@ -21,6 +21,7 @@ from .life_codes import LIFE
 from .listed import ListedRefusal, RefusalCode
 from .migrate_codes import MIGRATE
 from .notify_codes import NOTIFY
+from .pair_codes import PAIR
 from .play_codes import PLAY
 from .plugin_codes import PLUGIN
 from .push_codes import PUSH
@@ -57,6 +58,7 @@ REFUSAL_CODES: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = types.
         **LIFE,
         **MIGRATE,
         **NOTIFY,
+        **PAIR,
         **PLAY,
         **PLUGIN,
         **PUSH,
