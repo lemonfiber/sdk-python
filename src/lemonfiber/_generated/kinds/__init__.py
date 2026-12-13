@@ -32,6 +32,7 @@ from . import credentials as _credentials
 from . import dashboard as _dashboard
 from . import device_challenge as _device_challenge
 from . import device_key as _device_key
+from . import device_key_metadata as _device_key_metadata
 from . import device_keys as _device_keys
 from . import doctor as _doctor
 from . import ended as _ended
@@ -82,6 +83,7 @@ from . import provenance as _provenance
 from . import pull as _pull
 from . import push_endpoint as _push_endpoint
 from . import push_endpoints as _push_endpoints
+from . import push_key as _push_key
 from . import quality as _quality
 from . import queue as _queue
 from . import ran as _ran
@@ -121,6 +123,7 @@ from . import untuned as _untuned
 from . import update as _update
 from . import upgrade as _upgrade
 from . import version as _version
+from . import wake as _wake
 from . import walkthrough as _walkthrough
 from . import walkthrough_offer as _walkthrough_offer
 from . import watch as _watch
@@ -157,6 +160,7 @@ from .credentials import *
 from .dashboard import *
 from .device_challenge import *
 from .device_key import *
+from .device_key_metadata import *
 from .device_keys import *
 from .doctor import *
 from .ended import *
@@ -207,6 +211,7 @@ from .provenance import *
 from .pull import *
 from .push_endpoint import *
 from .push_endpoints import *
+from .push_key import *
 from .quality import *
 from .queue import *
 from .ran import *
@@ -246,6 +251,7 @@ from .untuned import *
 from .update import *
 from .upgrade import *
 from .version import *
+from .wake import *
 from .walkthrough import *
 from .walkthrough_offer import *
 from .watch import *
@@ -283,6 +289,7 @@ __all__ += _credentials.__all__
 __all__ += _dashboard.__all__
 __all__ += _device_challenge.__all__
 __all__ += _device_key.__all__
+__all__ += _device_key_metadata.__all__
 __all__ += _device_keys.__all__
 __all__ += _doctor.__all__
 __all__ += _ended.__all__
@@ -333,6 +340,7 @@ __all__ += _provenance.__all__
 __all__ += _pull.__all__
 __all__ += _push_endpoint.__all__
 __all__ += _push_endpoints.__all__
+__all__ += _push_key.__all__
 __all__ += _quality.__all__
 __all__ += _queue.__all__
 __all__ += _ran.__all__
@@ -372,6 +380,7 @@ __all__ += _untuned.__all__
 __all__ += _update.__all__
 __all__ += _upgrade.__all__
 __all__ += _version.__all__
+__all__ += _wake.__all__
 __all__ += _walkthrough.__all__
 __all__ += _walkthrough_offer.__all__
 __all__ += _watch.__all__

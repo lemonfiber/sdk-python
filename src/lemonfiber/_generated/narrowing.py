@@ -36,6 +36,7 @@ from .kinds import (
     DashboardEnvelope,
     DeviceChallengeEnvelope,
     DeviceKeyEnvelope,
+    DeviceKeyMetadataEnvelope,
     DeviceKeysEnvelope,
     DoctorEnvelope,
     EndedEnvelope,
@@ -86,6 +87,7 @@ from .kinds import (
     PullEnvelope,
     PushEndpointEnvelope,
     PushEndpointsEnvelope,
+    PushKeyEnvelope,
     QualityEnvelope,
     QueueEnvelope,
     RanEnvelope,
@@ -125,6 +127,7 @@ from .kinds import (
     UpdateEnvelope,
     UpgradeEnvelope,
     VersionEnvelope,
+    WakeEnvelope,
     WalkthroughEnvelope,
     WalkthroughOfferEnvelope,
     WatchEnvelope,
@@ -199,6 +202,10 @@ class KindNarrowing(typing.Protocol):
     ) -> DeviceChallengeEnvelope: ...
     @typing.overload
     def __call__(self, envelope: Envelope, kind: typing.Literal["device-key"], /) -> DeviceKeyEnvelope: ...
+    @typing.overload
+    def __call__(
+        self, envelope: Envelope, kind: typing.Literal["device-key-metadata"], /
+    ) -> DeviceKeyMetadataEnvelope: ...
     @typing.overload
     def __call__(self, envelope: Envelope, kind: typing.Literal["device-keys"], /) -> DeviceKeysEnvelope: ...
     @typing.overload
@@ -318,6 +325,8 @@ class KindNarrowing(typing.Protocol):
         self, envelope: Envelope, kind: typing.Literal["push-endpoints"], /
     ) -> PushEndpointsEnvelope: ...
     @typing.overload
+    def __call__(self, envelope: Envelope, kind: typing.Literal["push-key"], /) -> PushKeyEnvelope: ...
+    @typing.overload
     def __call__(self, envelope: Envelope, kind: typing.Literal["quality"], /) -> QualityEnvelope: ...
     @typing.overload
     def __call__(self, envelope: Envelope, kind: typing.Literal["queue"], /) -> QueueEnvelope: ...
@@ -403,6 +412,8 @@ class KindNarrowing(typing.Protocol):
     def __call__(self, envelope: Envelope, kind: typing.Literal["upgrade"], /) -> UpgradeEnvelope: ...
     @typing.overload
     def __call__(self, envelope: Envelope, kind: typing.Literal["version"], /) -> VersionEnvelope: ...
+    @typing.overload
+    def __call__(self, envelope: Envelope, kind: typing.Literal["wake"], /) -> WakeEnvelope: ...
     @typing.overload
     def __call__(self, envelope: Envelope, kind: typing.Literal["walkthrough"], /) -> WalkthroughEnvelope: ...
     @typing.overload

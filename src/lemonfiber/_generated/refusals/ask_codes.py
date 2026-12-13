@@ -19,7 +19,7 @@ ASK: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = {
     "ASK-11": ListedRefusal(
         "NOT_A_KEY_REQUEST",
         400,
-        "Raised where the body of a mint is not a key's name, scope, purpose and the password, or the body of a collection is not a claim alone.",
+        "Raised where the body of a request that carries a key or the password is not what its route reads: a mint, a collection, a device key's or a push endpoint's registration, or an import of authenticator metadata.",
     ),
     "ASK-12": ListedRefusal(
         "NOT_AN_IDEMPOTENCY_KEY",

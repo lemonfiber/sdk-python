@@ -27,10 +27,66 @@ DEVICE: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = {
         403,
         "Raised when an attestation's chain carries a certificate Google lists as revoked or suspended.",
     ),
+    "DEVICE-14": ListedRefusal(
+        "NO_BROWSER_ATTESTATION",
+        400,
+        "Raised when a browser's registration carries no attestation, or one the authenticator made of itself.",
+    ),
+    "DEVICE-15": ListedRefusal(
+        "BROWSER_ATTESTATION_UNVERIFIED",
+        400,
+        "Raised when a browser's attestation does not verify, or chains to no root the imported metadata lists for its model.",
+    ),
+    "DEVICE-16": ListedRefusal(
+        "NO_METADATA", 409, "Raised when a browser registers a key and no authenticator metadata is imported."
+    ),
+    "DEVICE-17": ListedRefusal(
+        "MODEL_UNLISTED",
+        403,
+        "Raised when the imported metadata does not list a browser's authenticator model.",
+    ),
+    "DEVICE-18": ListedRefusal(
+        "NO_ATTACHMENT", 403, "Raised when the imported metadata gives a model neither attachment hint."
+    ),
+    "DEVICE-19": ListedRefusal(
+        "MODEL_COMPROMISED",
+        403,
+        "Raised when the imported metadata gives a model a compromised latest status.",
+    ),
     "DEVICE-2": ListedRefusal(
         "DEVICE_NAME_TAKEN",
         409,
         "Raised when a device key is registered under a name another device key holds.",
+    ),
+    "DEVICE-20": ListedRefusal(
+        "SYNCED_PASSKEY", 400, "Raised when a browser's key is a passkey that may sync to other devices."
+    ),
+    "DEVICE-21": ListedRefusal(
+        "USER_NOT_VERIFIED", 400, "Raised when a browser's authenticator did not verify the user."
+    ),
+    "DEVICE-22": ListedRefusal(
+        "NOT_THE_CONSOLE", 400, "Raised when a browser's registration or assertion was made for another site."
+    ),
+    "DEVICE-23": ListedRefusal(
+        "UNTRUSTED_MODEL", 403, "Raised when a browser's authenticator model is not on the trusted list."
+    ),
+    "DEVICE-24": ListedRefusal("NOT_ES256", 400, "Raised when a browser's key is not an ES256 P-256 key."),
+    "DEVICE-25": ListedRefusal(
+        "NOT_METADATA",
+        400,
+        "Raised when a file imported as authenticator metadata is not a signed metadata file.",
+    ),
+    "DEVICE-26": ListedRefusal(
+        "METADATA_UNVERIFIED", 400, "Raised when authenticator metadata's signature or chain does not verify."
+    ),
+    "DEVICE-27": ListedRefusal(
+        "METADATA_DATED", 400, "Raised when authenticator metadata's chain is outside its dates."
+    ),
+    "DEVICE-28": ListedRefusal(
+        "METADATA_OLDER", 409, "Raised when authenticator metadata is older than the file kept."
+    ),
+    "DEVICE-29": ListedRefusal(
+        "COUNT_DID_NOT_RISE", 401, "Raised when a browser's assertion carries a sign count that did not rise."
     ),
     "DEVICE-3": ListedRefusal(
         "PUBLIC_HALF_TAKEN",

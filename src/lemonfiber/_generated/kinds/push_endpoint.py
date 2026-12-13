@@ -29,6 +29,10 @@ class RegisteredPushEndpoint(typing.TypedDict):
     """The host the address its distributor gave reaches."""
     name: str
     """The name it was registered under."""
+    note: typing.NotRequired[str | None]
+    """What waking it costs, where it is reached through a push service a browser vendor
+    runs.
+    """
     registered: Instant
     """When it was registered."""
     rehearsed: bool

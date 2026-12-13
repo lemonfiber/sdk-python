@@ -7,6 +7,8 @@ and CI fails on any difference.
 
 import typing
 
+from ..shared.pairing import Pairing
+
 
 class CertificateEnvelope(typing.TypedDict):
     """The envelope carrying `certificate`."""
@@ -19,13 +21,34 @@ class CertificateEnvelope(typing.TypedDict):
 
 
 class CertificateReport(typing.TypedDict):
-    """What asking for the certificate to be replaced came to."""
+    """What reading or answering a replacement of the certificate came to."""
 
+    browsers: str
+    """What replacing it means for a browser reaching a surface over it."""
+    compare: typing.NotRequired[str | None]
+    """That fingerprint in the short form a person compares with what a phone shows."""
     consequence: str
     """What replacing it means for every phone already paired."""
+    device_keys: typing.NotRequired[list[str] | None]
+    """The device keys standing, by name: phones that prove the operator, each of which
+    is paired again. Nothing where they could not be read.
+    """
     fingerprint: typing.NotRequired[str | None]
-    """What a phone would pin now: the new certificate where it was replaced, the one
-    kept where it was not, and nothing where none has been made.
+    """The certificate a phone pins: the new one where it was replaced, the one presented
+    now where it was not, and nothing where none is kept or what is kept cannot be
+    read. SHA-256 over its DER encoding, in lower-case hex.
+    """
+    offer: typing.NotRequired[str | None]
+    """What answering this reading carries, with the operator password, to replace it.
+    Nothing once it was replaced.
+    """
+    pairing: typing.NotRequired[Pairing | None]
+    """The pairing material for the new certificate, which a phone is paired again
+    with. Nothing until it was replaced, or where none can be made.
+    """
+    push_endpoints: typing.NotRequired[list[str] | None]
+    """The push endpoints registered, by name, each on a phone that is paired again.
+    Nothing where they could not be read.
     """
     rehearsed: bool
     """Whether this was a rehearsal: what would have happened, with none of it done.
@@ -34,9 +57,11 @@ class CertificateReport(typing.TypedDict):
     its wording alone.
     """
     replaced: bool
-    """Whether it was replaced. Unconfirmed, it is not, and what replacing it costs is
-    what is said.
+    """Whether it was replaced. Read without an offer, it is not, and what replacing it
+    costs is what is said.
     """
+    unpaired: typing.NotRequired[str | None]
+    """Why no pairing material could be made for the new certificate, where none could."""
 
 
 __all__ = [

@@ -8,7 +8,7 @@ and CI fails on any difference.
 import typing
 
 
-type DeviceKeyBacking = typing.Literal["strongbox", "enclave", "tee"]
+type DeviceKeyBacking = typing.Literal["strongbox", "enclave", "tee", "security-key", "platform"]
 """Where a device key lives, as its attestation says."""
 
 

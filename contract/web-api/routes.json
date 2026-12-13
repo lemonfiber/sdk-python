@@ -10,6 +10,7 @@
       "backup",
       "bandwidth",
       "beside",
+      "certificate",
       "config",
       "credentials",
       "doctor",
@@ -21,6 +22,7 @@
       "invitation",
       "job",
       "lifecycle",
+      "logs-exported",
       "notify-mine",
       "pausing",
       "play",
@@ -200,6 +202,22 @@
     ]
   },
   {
+    "method": "POST",
+    "path": "/api/device-keys/challenge",
+    "body": false,
+    "kinds": [
+      "device-challenge"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/device-keys/metadata",
+    "body": true,
+    "kinds": [
+      "device-key-metadata"
+    ]
+  },
+  {
     "method": "DELETE",
     "path": "/api/device-keys/{name}",
     "body": true,
@@ -334,6 +352,7 @@
       "backup",
       "bandwidth",
       "beside",
+      "certificate",
       "config",
       "credentials",
       "doctor",
@@ -346,6 +365,7 @@
       "invitation",
       "job",
       "lifecycle",
+      "logs-exported",
       "notify-mine",
       "pausing",
       "play",
@@ -387,6 +407,7 @@
       "backup",
       "bandwidth",
       "beside",
+      "certificate",
       "config",
       "credentials",
       "doctor",
@@ -399,6 +420,7 @@
       "invitation",
       "job",
       "lifecycle",
+      "logs-exported",
       "notify-mine",
       "pausing",
       "play",
@@ -440,6 +462,7 @@
       "backup",
       "bandwidth",
       "beside",
+      "certificate",
       "config",
       "credentials",
       "doctor",
@@ -452,6 +475,7 @@
       "invitation",
       "job",
       "lifecycle",
+      "logs-exported",
       "notify-mine",
       "pausing",
       "play",
@@ -617,6 +641,14 @@
     "body": true,
     "kinds": [
       "push-endpoint"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/push-endpoints/key",
+    "body": false,
+    "kinds": [
+      "push-key"
     ]
   },
   {
@@ -849,6 +881,22 @@
     "body": false,
     "kinds": [
       "version"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/wakes/{id}",
+    "body": false,
+    "kinds": [
+      "wake"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/walkthrough/offer",
+    "body": false,
+    "kinds": [
+      "walkthrough-offer"
     ]
   },
   {

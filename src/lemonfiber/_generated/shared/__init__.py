@@ -37,6 +37,7 @@ from . import moved_report as _moved_report
 from . import news_kind as _news_kind
 from . import notification_kind as _notification_kind
 from . import obstacle as _obstacle
+from . import pairing as _pairing
 from . import pinned as _pinned
 from . import plugin_constraint as _plugin_constraint
 from . import plugin_shape as _plugin_shape
@@ -104,6 +105,7 @@ from .moved_report import *
 from .news_kind import *
 from .notification_kind import *
 from .obstacle import *
+from .pairing import *
 from .pinned import *
 from .plugin_constraint import *
 from .plugin_shape import *
@@ -172,6 +174,7 @@ __all__ += _moved_report.__all__
 __all__ += _news_kind.__all__
 __all__ += _notification_kind.__all__
 __all__ += _obstacle.__all__
+__all__ += _pairing.__all__
 __all__ += _pinned.__all__
 __all__ += _plugin_constraint.__all__
 __all__ += _plugin_shape.__all__

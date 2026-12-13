@@ -10,6 +10,7 @@ from . import actions_adopt as _actions_adopt
 from . import actions_ask as _actions_ask
 from . import actions_backup as _actions_backup
 from . import actions_bandwidth as _actions_bandwidth
+from . import actions_companion_certificate as _actions_companion_certificate
 from . import actions_companion_pair as _actions_companion_pair
 from . import actions_config_set as _actions_config_set
 from . import actions_credentials_revoke as _actions_credentials_revoke
@@ -28,6 +29,7 @@ from . import actions_household_decline as _actions_household_decline
 from . import actions_household_handoff as _actions_household_handoff
 from . import actions_internal_certificate_replace as _actions_internal_certificate_replace
 from . import actions_invite as _actions_invite
+from . import actions_logs_export as _actions_logs_export
 from . import actions_migrate_adopt as _actions_migrate_adopt
 from . import actions_migrate_beside as _actions_migrate_beside
 from . import actions_migrate_import as _actions_migrate_import
@@ -78,6 +80,7 @@ from .actions_adopt import *
 from .actions_ask import *
 from .actions_backup import *
 from .actions_bandwidth import *
+from .actions_companion_certificate import *
 from .actions_companion_pair import *
 from .actions_config_set import *
 from .actions_credentials_revoke import *
@@ -96,6 +99,7 @@ from .actions_household_decline import *
 from .actions_household_handoff import *
 from .actions_internal_certificate_replace import *
 from .actions_invite import *
+from .actions_logs_export import *
 from .actions_migrate_adopt import *
 from .actions_migrate_beside import *
 from .actions_migrate_import import *
@@ -147,6 +151,7 @@ __all__ += _actions_adopt.__all__
 __all__ += _actions_ask.__all__
 __all__ += _actions_backup.__all__
 __all__ += _actions_bandwidth.__all__
+__all__ += _actions_companion_certificate.__all__
 __all__ += _actions_companion_pair.__all__
 __all__ += _actions_config_set.__all__
 __all__ += _actions_credentials_revoke.__all__
@@ -165,6 +170,7 @@ __all__ += _actions_household_decline.__all__
 __all__ += _actions_household_handoff.__all__
 __all__ += _actions_internal_certificate_replace.__all__
 __all__ += _actions_invite.__all__
+__all__ += _actions_logs_export.__all__
 __all__ += _actions_migrate_adopt.__all__
 __all__ += _actions_migrate_beside.__all__
 __all__ += _actions_migrate_import.__all__
