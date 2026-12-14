@@ -327,6 +327,7 @@ ROUTES: typing.Final[tuple[Route, ...]] = (
     Route("GET", "/api/requests/{reference}/poster", False, ()),
     Route("GET", "/api/served", False, ("served",)),
     Route("GET", "/api/services", False, ("status",)),
+    Route("DELETE", "/api/session", False, ("signed-out",)),
     Route("POST", "/api/session", True, ("admission",)),
     Route("POST", "/api/session/code", True, ("admission", "sign-in-code")),
     Route("GET", "/api/settings", False, ("settings",)),
