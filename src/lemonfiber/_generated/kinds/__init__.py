@@ -9,6 +9,7 @@ from . import admission as _admission
 from . import adoption as _adoption
 from . import alert as _alert
 from . import alerts as _alerts
+from . import announce as _announce
 from . import approval as _approval
 from . import archives as _archives
 from . import askable as _askable
@@ -29,6 +30,7 @@ from . import clients as _clients
 from . import config as _config
 from . import copying as _copying
 from . import credentials as _credentials
+from . import cross_seed as _cross_seed
 from . import dashboard as _dashboard
 from . import device_challenge as _device_challenge
 from . import device_key as _device_key
@@ -138,6 +140,7 @@ from .admission import *
 from .adoption import *
 from .alert import *
 from .alerts import *
+from .announce import *
 from .approval import *
 from .archives import *
 from .askable import *
@@ -158,6 +161,7 @@ from .clients import *
 from .config import *
 from .copying import *
 from .credentials import *
+from .cross_seed import *
 from .dashboard import *
 from .device_challenge import *
 from .device_key import *
@@ -268,6 +272,7 @@ __all__ += _admission.__all__
 __all__ += _adoption.__all__
 __all__ += _alert.__all__
 __all__ += _alerts.__all__
+__all__ += _announce.__all__
 __all__ += _approval.__all__
 __all__ += _archives.__all__
 __all__ += _askable.__all__
@@ -288,6 +293,7 @@ __all__ += _clients.__all__
 __all__ += _config.__all__
 __all__ += _copying.__all__
 __all__ += _credentials.__all__
+__all__ += _cross_seed.__all__
 __all__ += _dashboard.__all__
 __all__ += _device_challenge.__all__
 __all__ += _device_key.__all__

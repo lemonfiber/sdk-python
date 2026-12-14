@@ -7,6 +7,9 @@ and CI fails on any difference.
 
 from . import actions_accept as _actions_accept
 from . import actions_adopt as _actions_adopt
+from . import actions_announce_prove as _actions_announce_prove
+from . import actions_announce_reload as _actions_announce_reload
+from . import actions_announce_replay as _actions_announce_replay
 from . import actions_ask as _actions_ask
 from . import actions_backup as _actions_backup
 from . import actions_bandwidth as _actions_bandwidth
@@ -14,6 +17,8 @@ from . import actions_companion_certificate as _actions_companion_certificate
 from . import actions_companion_pair as _actions_companion_pair
 from . import actions_config_set as _actions_config_set
 from . import actions_credentials_revoke as _actions_credentials_revoke
+from . import actions_cross_seed_prove as _actions_cross_seed_prove
+from . import actions_cross_seed_search as _actions_cross_seed_search
 from . import actions_device_approve as _actions_device_approve
 from . import actions_diagnose as _actions_diagnose
 from . import actions_down as _actions_down
@@ -77,6 +82,9 @@ from . import actions_wiring_fill as _actions_wiring_fill
 
 from .actions_accept import *
 from .actions_adopt import *
+from .actions_announce_prove import *
+from .actions_announce_reload import *
+from .actions_announce_replay import *
 from .actions_ask import *
 from .actions_backup import *
 from .actions_bandwidth import *
@@ -84,6 +92,8 @@ from .actions_companion_certificate import *
 from .actions_companion_pair import *
 from .actions_config_set import *
 from .actions_credentials_revoke import *
+from .actions_cross_seed_prove import *
+from .actions_cross_seed_search import *
 from .actions_device_approve import *
 from .actions_diagnose import *
 from .actions_down import *
@@ -148,6 +158,9 @@ from .actions_wiring_fill import *
 __all__: list[str] = []
 __all__ += _actions_accept.__all__
 __all__ += _actions_adopt.__all__
+__all__ += _actions_announce_prove.__all__
+__all__ += _actions_announce_reload.__all__
+__all__ += _actions_announce_replay.__all__
 __all__ += _actions_ask.__all__
 __all__ += _actions_backup.__all__
 __all__ += _actions_bandwidth.__all__
@@ -155,6 +168,8 @@ __all__ += _actions_companion_certificate.__all__
 __all__ += _actions_companion_pair.__all__
 __all__ += _actions_config_set.__all__
 __all__ += _actions_credentials_revoke.__all__
+__all__ += _actions_cross_seed_prove.__all__
+__all__ += _actions_cross_seed_search.__all__
 __all__ += _actions_device_approve.__all__
 __all__ += _actions_diagnose.__all__
 __all__ += _actions_down.__all__

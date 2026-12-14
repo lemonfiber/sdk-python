@@ -16,10 +16,10 @@ from .expected import (
     PluginPlaceholder,
     PluginRecipeRan,
 )
-from .plugin_reached_household import PluginInstalled, PluginProving
+from .plugin_reached_household import PluginInstalled
 from ...shared.action import UndoReversal
 from ...shared.instant import Instant
-from ...shared.plugin_constraint import PluginEvidence
+from ...shared.plugin_constraint import PluginEvidence, PluginVerdict
 from ...shared.plugin_shape import PluginTaking
 from ...shared.reaches import Wired
 from ...shared.stack_move_taken import StackMoveTaken
@@ -237,6 +237,35 @@ class PluginNonconforming(typing.TypedDict):
     """What was outside the contract."""
 
 
+class PluginProving(typing.TypedDict):
+    """One proof that has to hold before a plugin is reported installed."""
+
+    asks: str
+    """What it asks, as the method and the path it is asked at."""
+    came_to: typing.NotRequired[PluginVerdict | None]
+    """What asking it came to, or nothing where it was not asked.
+
+    Absent on a rehearsal, which asks nothing. That is a different fact from a
+    proof that was asked and established nothing, and the two must not read alike:
+    one is an account of what would happen, the other is a service that did not
+    answer.
+    """
+    establishes: str
+    """What it establishes, in one line."""
+    of: typing.NotRequired[str | None]
+    """Which of the plugin's services it asks, where the manifest settles that.
+
+    Nothing where it does not, which is a manifest the reader has already refused
+    — carried as an absence rather than as a guess, so that a report built from a
+    manifest nobody held to the reader says *this was not settled* instead of
+    naming whichever service came first.
+    """
+    proof: str
+    """The proof's id, which its verdict is reported against."""
+    why: str
+    """Why it is worth asserting."""
+
+
 class PluginRemoval(typing.TypedDict):
     """What taking a plugin off the machine came to, or would come to."""
 
@@ -322,8 +351,9 @@ class PluginRestored(typing.TypedDict):
 
 
 class PluginSharing(typing.TypedDict):
-    """An adapter that writes the files of the service it fronts, through that service's
-    whole configuration directory mounted into it.
+    """An adapter that writes the files of another service of its plugin, the one it fronts or
+    that one's rehearsal sibling, through that service's whole configuration directory
+    mounted into it.
     """
 
     adapter: str
@@ -483,6 +513,7 @@ __all__ = [
     "PluginInstall",
     "PluginInstalls",
     "PluginNonconforming",
+    "PluginProving",
     "PluginRemoval",
     "PluginReproof",
     "PluginReshipped",

@@ -18,6 +18,7 @@ from . import choosable as _choosable
 from . import code as _code
 from . import condition as _condition
 from . import conflict_report as _conflict_report
+from . import credential_taken as _credential_taken
 from . import criticality as _criticality
 from . import dashboard_protocol as _dashboard_protocol
 from . import device_key_backing as _device_key_backing
@@ -86,6 +87,7 @@ from .choosable import *
 from .code import *
 from .condition import *
 from .conflict_report import *
+from .credential_taken import *
 from .criticality import *
 from .dashboard_protocol import *
 from .device_key_backing import *
@@ -155,6 +157,7 @@ __all__ += _choosable.__all__
 __all__ += _code.__all__
 __all__ += _condition.__all__
 __all__ += _conflict_report.__all__
+__all__ += _credential_taken.__all__
 __all__ += _criticality.__all__
 __all__ += _dashboard_protocol.__all__
 __all__ += _device_key_backing.__all__

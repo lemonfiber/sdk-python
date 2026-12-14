@@ -30,7 +30,9 @@ class BandwidthAction(ActionRequest):
     active: str | None = None
     """The hours the household is awake, as `HH:MM-HH:MM` on the wall clock."""
     line: str | None = None
-    """What the line carries, as `<down>/<up>`, where the operator knows."""
+    """What the household's line carries, as `<down>/<up>`, where the operator knows; or the
+    announce line a replay decides, as the channel delivered it.
+    """
     cap: str | None = None
     """A monthly allowance for what the stack itself moves."""
     exceeded: str | None = None

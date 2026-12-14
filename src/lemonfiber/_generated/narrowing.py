@@ -13,6 +13,7 @@ from .kinds import (
     AdoptionEnvelope,
     AlertEnvelope,
     AlertsEnvelope,
+    AnnounceEnvelope,
     ApprovalEnvelope,
     ArchivesEnvelope,
     AskableEnvelope,
@@ -33,6 +34,7 @@ from .kinds import (
     ConfigEnvelope,
     CopyingEnvelope,
     CredentialsEnvelope,
+    CrossSeedEnvelope,
     DashboardEnvelope,
     DeviceChallengeEnvelope,
     DeviceKeyEnvelope,
@@ -152,6 +154,8 @@ class KindNarrowing(typing.Protocol):
     @typing.overload
     def __call__(self, envelope: Envelope, kind: typing.Literal["alerts"], /) -> AlertsEnvelope: ...
     @typing.overload
+    def __call__(self, envelope: Envelope, kind: typing.Literal["announce"], /) -> AnnounceEnvelope: ...
+    @typing.overload
     def __call__(self, envelope: Envelope, kind: typing.Literal["approval"], /) -> ApprovalEnvelope: ...
     @typing.overload
     def __call__(self, envelope: Envelope, kind: typing.Literal["archives"], /) -> ArchivesEnvelope: ...
@@ -195,6 +199,8 @@ class KindNarrowing(typing.Protocol):
     def __call__(self, envelope: Envelope, kind: typing.Literal["copying"], /) -> CopyingEnvelope: ...
     @typing.overload
     def __call__(self, envelope: Envelope, kind: typing.Literal["credentials"], /) -> CredentialsEnvelope: ...
+    @typing.overload
+    def __call__(self, envelope: Envelope, kind: typing.Literal["cross-seed"], /) -> CrossSeedEnvelope: ...
     @typing.overload
     def __call__(self, envelope: Envelope, kind: typing.Literal["dashboard"], /) -> DashboardEnvelope: ...
     @typing.overload

@@ -9,7 +9,9 @@ import types
 import typing
 
 from .admit_codes import ADMIT
+from .announce_codes import ANNOUNCE
 from .ask_codes import ASK
+from .automation_codes import AUTOMATION
 from .bundle_codes import BUNDLE
 from .cred_codes import CRED
 from .device_codes import DEVICE
@@ -43,11 +45,14 @@ from .update_codes import UPDATE
 from .wire_codes import WIRE
 from .wish_codes import WISH
 from .word_codes import WORD
+from .xseed_codes import XSEED
 
 REFUSAL_CODES: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = types.MappingProxyType(
     {
         **ADMIT,
+        **ANNOUNCE,
         **ASK,
+        **AUTOMATION,
         **BUNDLE,
         **CRED,
         **DEVICE,
@@ -80,6 +85,7 @@ REFUSAL_CODES: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = types.
         **WIRE,
         **WISH,
         **WORD,
+        **XSEED,
     },
 )
 """What the contract says of each refusal code."""
