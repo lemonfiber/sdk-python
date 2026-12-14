@@ -50,6 +50,11 @@ ADMIT: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = {
         500,
         "Raised when this machine would not supply the bytes a session's secret is made of.",
     ),
+    "ADMIT-20": ListedRefusal(
+        "WAKE_UNASKED",
+        403,
+        "Raised when a wake is confirmed by the wake cookie without the surface's own header.",
+    ),
     "ADMIT-4": ListedRefusal(
         "NOT_ADMITTED", 403, "Raised when a request carried no token, session or key this run admits."
     ),

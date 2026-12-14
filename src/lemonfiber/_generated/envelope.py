@@ -104,6 +104,7 @@ from .kinds import (
     SettledEnvelope,
     SetupEnvelope,
     SignInCodeEnvelope,
+    SignedOutEnvelope,
     SpaceEnvelope,
     StackEnvelope,
     StandingEnvelope,
@@ -237,6 +238,7 @@ type Kind = typing.Literal[
     "settled",
     "setup",
     "sign-in-code",
+    "signed-out",
     "space",
     "stack",
     "standing",
@@ -371,6 +373,7 @@ type Envelope = (
     | SettledEnvelope
     | SetupEnvelope
     | SignInCodeEnvelope
+    | SignedOutEnvelope
     | SpaceEnvelope
     | StackEnvelope
     | StandingEnvelope
