@@ -12,6 +12,9 @@ import typing
 type ActionName = typing.Literal[
     "accept",
     "adopt",
+    "announce-prove",
+    "announce-reload",
+    "announce-replay",
     "ask",
     "backup",
     "bandwidth",
@@ -19,6 +22,8 @@ type ActionName = typing.Literal[
     "companion-pair",
     "config-set",
     "credentials-revoke",
+    "cross-seed-prove",
+    "cross-seed-search",
     "device-approve",
     "diagnose",
     "down",
@@ -98,6 +103,9 @@ ACTIONS: typing.Final[typing.Mapping[ActionName, ActionDescribed]] = types.Mappi
     {
         "accept": ActionDescribed(("check", "disruptive"), (), False),
         "adopt": ActionDescribed((), (), True),
+        "announce-prove": ActionDescribed((), (), True),
+        "announce-reload": ActionDescribed((), (), True),
+        "announce-replay": ActionDescribed(("line", "tracker", "filter"), (), True),
         "ask": ActionDescribed(("name", "id", "kind", "seasons", "unit", "found"), (), True),
         "backup": ActionDescribed(("service",), (), True),
         "bandwidth": ActionDescribed(
@@ -107,6 +115,8 @@ ACTIONS: typing.Final[typing.Mapping[ActionName, ActionDescribed]] = types.Mappi
         "companion-pair": ActionDescribed((), (), False),
         "config-set": ActionDescribed(("wait", "key", "value", "confirm"), ("confirm",), True),
         "credentials-revoke": ActionDescribed(("offer", "plugin", "credential"), ("offer",), True),
+        "cross-seed-prove": ActionDescribed((), (), True),
+        "cross-seed-search": ActionDescribed((), (), True),
         "device-approve": ActionDescribed(("code",), (), True),
         "diagnose": ActionDescribed(("only", "disruptive"), (), False),
         "down": ActionDescribed(("forms", "services", "wait"), (), True),

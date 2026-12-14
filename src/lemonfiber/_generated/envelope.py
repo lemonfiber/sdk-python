@@ -12,6 +12,7 @@ from .kinds import (
     AdoptionEnvelope,
     AlertEnvelope,
     AlertsEnvelope,
+    AnnounceEnvelope,
     ApprovalEnvelope,
     ArchivesEnvelope,
     AskableEnvelope,
@@ -32,6 +33,7 @@ from .kinds import (
     ConfigEnvelope,
     CopyingEnvelope,
     CredentialsEnvelope,
+    CrossSeedEnvelope,
     DashboardEnvelope,
     DeviceChallengeEnvelope,
     DeviceKeyEnvelope,
@@ -146,6 +148,7 @@ type Kind = typing.Literal[
     "adoption",
     "alert",
     "alerts",
+    "announce",
     "approval",
     "archives",
     "askable",
@@ -166,6 +169,7 @@ type Kind = typing.Literal[
     "config",
     "copying",
     "credentials",
+    "cross-seed",
     "dashboard",
     "device-challenge",
     "device-key",
@@ -281,6 +285,7 @@ type Envelope = (
     | AdoptionEnvelope
     | AlertEnvelope
     | AlertsEnvelope
+    | AnnounceEnvelope
     | ApprovalEnvelope
     | ArchivesEnvelope
     | AskableEnvelope
@@ -301,6 +306,7 @@ type Envelope = (
     | ConfigEnvelope
     | CopyingEnvelope
     | CredentialsEnvelope
+    | CrossSeedEnvelope
     | DashboardEnvelope
     | DeviceChallengeEnvelope
     | DeviceKeyEnvelope

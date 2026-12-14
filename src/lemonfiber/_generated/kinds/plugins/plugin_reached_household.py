@@ -20,7 +20,6 @@ from .expected import (
 from ...shared.action import PluginGrant
 from ...shared.based import Vouch
 from ...shared.instant import Instant
-from ...shared.plugin_constraint import PluginVerdict
 from ...shared.plugin_shape import PluginShape
 
 
@@ -112,35 +111,6 @@ class PluginPlaced(typing.TypedDict):
     """Each field of the `upstream.json` lemonfiber writes for it as an adapter, to the
     id of the plugin's secret that field holds.
     """
-
-
-class PluginProving(typing.TypedDict):
-    """One proof that has to hold before a plugin is reported installed."""
-
-    asks: str
-    """What it asks, as the method and the path it is asked at."""
-    came_to: typing.NotRequired[PluginVerdict | None]
-    """What asking it came to, or nothing where it was not asked.
-
-    Absent on a rehearsal, which asks nothing. That is a different fact from a
-    proof that was asked and established nothing, and the two must not read alike:
-    one is an account of what would happen, the other is a service that did not
-    answer.
-    """
-    establishes: str
-    """What it establishes, in one line."""
-    of: typing.NotRequired[str | None]
-    """Which of the plugin's services it asks, where the manifest settles that.
-
-    Nothing where it does not, which is a manifest the reader has already refused
-    — carried as an absence rather than as a guess, so that a report built from a
-    manifest nobody held to the reader says *this was not settled* instead of
-    naming whichever service came first.
-    """
-    proof: str
-    """The proof's id, which its verdict is reported against."""
-    why: str
-    """Why it is worth asserting."""
 
 
 type PluginReached = PluginReachedLoopback | PluginReachedProxied | PluginReachedHousehold
@@ -326,6 +296,8 @@ class ServiceFields(typing.TypedDict):
     """Whether its configuration directory is read-only."""
     container_hostname: typing.NotRequired[str | None]
     """The name its container knows itself by, where it declares one."""
+    data_ro: typing.NotRequired[bool]
+    """Whether its data mount is read-only."""
     egress: typing.NotRequired[ServiceEgress | None]
     """The hosts outside the machine it reaches through the egress lemonfiber writes beside
     it, where it declares them.
@@ -344,6 +316,10 @@ class ServiceFields(typing.TypedDict):
     """Its further published ports."""
     rebuilt: typing.NotRequired[list[str]]
     """The paths beneath its configuration directory it rebuilds when they are missing."""
+    rehearsal: typing.NotRequired[ServiceRehearsal | None]
+    """The sibling it configures as its upstream's rehearsal instance, and where that
+    sibling's configuration directory lands in it.
+    """
     schedule: typing.NotRequired[Schedule | None]
     """When it runs, where it runs to completion on a schedule rather than for good."""
     shares_config: typing.NotRequired[str | None]
@@ -395,6 +371,17 @@ class ServicePublish(typing.TypedDict):
     """Where it answers inside the container, `port` where absent."""
     port: int
     """Where it is published on the host."""
+
+
+class ServiceRehearsal(typing.TypedDict):
+    """A sibling of an adapter's plugin standing in as its upstream's rehearsal instance, and
+    where the adapter finds its whole configuration directory.
+    """
+
+    at: str
+    """The absolute path inside the adapter its configuration directory lands at."""
+    service: str
+    """The sibling service, by id."""
 
 
 class ServiceSecretOf(typing.TypedDict):
@@ -507,7 +494,6 @@ ServiceMount = typing.TypedDict(
 __all__ = [
     "PluginInstalled",
     "PluginPlaced",
-    "PluginProving",
     "PluginReached",
     "PluginReachedHousehold",
     "PluginReachedLoopback",
@@ -527,6 +513,7 @@ __all__ = [
     "ServiceNetwork",
     "ServicePosture",
     "ServicePublish",
+    "ServiceRehearsal",
     "ServiceSecretOf",
     "ServiceSetting",
     "ServiceUrlOf",

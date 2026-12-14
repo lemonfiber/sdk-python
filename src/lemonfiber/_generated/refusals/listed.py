@@ -25,6 +25,8 @@ type RefusalCode = typing.Literal[
     "ADMIT-7",
     "ADMIT-8",
     "ADMIT-9",
+    "ANNOUNCE-1",
+    "ANNOUNCE-2",
     "ASK-1",
     "ASK-10",
     "ASK-11",
@@ -39,6 +41,7 @@ type RefusalCode = typing.Literal[
     "ASK-7",
     "ASK-8",
     "ASK-9",
+    "AUTOMATION-1",
     "BUNDLE-8",
     "CRED-4",
     "CRED-6",
@@ -279,6 +282,8 @@ type RefusalCode = typing.Literal[
     "WISH-8",
     "WISH-9",
     "WORD-1",
+    "XSEED-1",
+    "XSEED-2",
 ]
 """Every code a refusal may carry."""
 
