@@ -14,6 +14,11 @@ from ..shared.title_kind import TitleKind, TitleUnit
 class Askable(typing.TypedDict):
     """One title a member's search found."""
 
+    approximate: typing.NotRequired[bool]
+    """Whether its curator put it together from what the search found rather than holding
+    it as itself, so what it is called and where it stands are only as complete as the
+    search; left out where not.
+    """
     by: typing.NotRequired[str | None]
     """Its artist or author, where it is music or books and one is known."""
     cover: typing.NotRequired[str | None]
