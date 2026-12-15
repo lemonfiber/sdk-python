@@ -125,6 +125,7 @@ from . import uninstall as _uninstall
 from . import untuned as _untuned
 from . import update as _update
 from . import upgrade as _upgrade
+from . import upkeep as _upkeep
 from . import version as _version
 from . import wake as _wake
 from . import walkthrough as _walkthrough
@@ -256,6 +257,7 @@ from .uninstall import *
 from .untuned import *
 from .update import *
 from .upgrade import *
+from .upkeep import *
 from .version import *
 from .wake import *
 from .walkthrough import *
@@ -388,6 +390,7 @@ __all__ += _uninstall.__all__
 __all__ += _untuned.__all__
 __all__ += _update.__all__
 __all__ += _upgrade.__all__
+__all__ += _upkeep.__all__
 __all__ += _version.__all__
 __all__ += _wake.__all__
 __all__ += _walkthrough.__all__

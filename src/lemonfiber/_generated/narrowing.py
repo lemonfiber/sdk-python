@@ -129,6 +129,7 @@ from .kinds import (
     UntunedEnvelope,
     UpdateEnvelope,
     UpgradeEnvelope,
+    UpkeepEnvelope,
     VersionEnvelope,
     WakeEnvelope,
     WalkthroughEnvelope,
@@ -419,6 +420,8 @@ class KindNarrowing(typing.Protocol):
     def __call__(self, envelope: Envelope, kind: typing.Literal["update"], /) -> UpdateEnvelope: ...
     @typing.overload
     def __call__(self, envelope: Envelope, kind: typing.Literal["upgrade"], /) -> UpgradeEnvelope: ...
+    @typing.overload
+    def __call__(self, envelope: Envelope, kind: typing.Literal["upkeep"], /) -> UpkeepEnvelope: ...
     @typing.overload
     def __call__(self, envelope: Envelope, kind: typing.Literal["version"], /) -> VersionEnvelope: ...
     @typing.overload

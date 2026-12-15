@@ -128,6 +128,7 @@ from .kinds import (
     UntunedEnvelope,
     UpdateEnvelope,
     UpgradeEnvelope,
+    UpkeepEnvelope,
     VersionEnvelope,
     WakeEnvelope,
     WalkthroughEnvelope,
@@ -264,6 +265,7 @@ type Kind = typing.Literal[
     "untuned",
     "update",
     "upgrade",
+    "upkeep",
     "version",
     "wake",
     "walkthrough",
@@ -401,6 +403,7 @@ type Envelope = (
     | UntunedEnvelope
     | UpdateEnvelope
     | UpgradeEnvelope
+    | UpkeepEnvelope
     | VersionEnvelope
     | WakeEnvelope
     | WalkthroughEnvelope

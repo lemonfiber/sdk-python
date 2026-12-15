@@ -8,6 +8,7 @@ and CI fails on any difference.
 from . import action as _action
 from . import address as _address
 from . import alert as _alert
+from . import answer as _answer
 from . import apis as _apis
 from . import asking_standing as _asking_standing
 from . import based as _based
@@ -29,6 +30,7 @@ from . import estimate as _estimate
 from . import filtered as _filtered
 from . import forwarded as _forwarded
 from . import freshness as _freshness
+from . import installed as _installed
 from . import instant as _instant
 from . import key_purpose as _key_purpose
 from . import line as _line
@@ -77,6 +79,7 @@ from . import waiting as _waiting
 from .action import *
 from .address import *
 from .alert import *
+from .answer import *
 from .apis import *
 from .asking_standing import *
 from .based import *
@@ -98,6 +101,7 @@ from .estimate import *
 from .filtered import *
 from .forwarded import *
 from .freshness import *
+from .installed import *
 from .instant import *
 from .key_purpose import *
 from .line import *
@@ -147,6 +151,7 @@ __all__: list[str] = []
 __all__ += _action.__all__
 __all__ += _address.__all__
 __all__ += _alert.__all__
+__all__ += _answer.__all__
 __all__ += _apis.__all__
 __all__ += _asking_standing.__all__
 __all__ += _based.__all__
@@ -168,6 +173,7 @@ __all__ += _estimate.__all__
 __all__ += _filtered.__all__
 __all__ += _forwarded.__all__
 __all__ += _freshness.__all__
+__all__ += _installed.__all__
 __all__ += _instant.__all__
 __all__ += _key_purpose.__all__
 __all__ += _line.__all__
