@@ -8,6 +8,7 @@ and CI fails on any difference.
 import typing
 
 from ..shared.credential_taken import CredentialTaken
+from ..shared.instant import Instant
 from ..shared.proof import Proof
 
 
@@ -66,12 +67,12 @@ class CrossSeedPass(typing.TypedDict):
 
     dry_run: bool
     """Whether it was a dry run."""
-    ended: typing.NotRequired[int | None]
-    """When it ended, in whole Unix seconds, or none while it runs."""
+    ended: typing.NotRequired[Instant | None]
+    """When it ended, or none while it runs."""
     indexers: list[CrossSeedIndexer]
     """Each indexer it asked."""
-    started: int
-    """When it started, in whole Unix seconds."""
+    started: Instant
+    """When it started."""
 
 
 type CrossSeedState = typing.Literal["unproven", "ready", "searching", "seeding", "degraded", "no-match"]

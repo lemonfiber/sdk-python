@@ -8,14 +8,15 @@ and CI fails on any difference.
 import typing
 
 from ..shared.credential_taken import CredentialTaken
+from ..shared.instant import Instant
 from ..shared.proof import Proof
 
 
 class AnnounceChannel(typing.TypedDict):
     """One announce channel."""
 
-    last_line: typing.NotRequired[int | None]
-    """When it last delivered a line, in whole Unix seconds, or none."""
+    last_line: typing.NotRequired[Instant | None]
+    """When it last delivered a line, or none."""
     name: str
     """Its name."""
     network: str
@@ -102,8 +103,8 @@ class FilterRead(typing.TypedDict):
     """Whether it is enabled."""
     grabs: int
     """The grabs inside the window now."""
-    last_matched: typing.NotRequired[int | None]
-    """When it last matched, in whole Unix seconds, or none."""
+    last_matched: typing.NotRequired[Instant | None]
+    """When it last matched, or none."""
     name: str
     """Its name."""
     silent: bool
