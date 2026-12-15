@@ -38,6 +38,7 @@ type Action = (
     | ActionUnrepinned
     | ActionUnmoved
     | ActionRun
+    | ActionUnrouted
     | ActionUnsynced
     | ActionLeave
 )
@@ -376,6 +377,18 @@ class ActionUnreplaced(typing.TypedDict):
     """The media server's service."""
 
 
+class ActionUnrouted(typing.TypedDict):
+    """Leave a service's way out of the machine as an apply handed it.
+
+    Worked out so the record of handing it has a reversal to name, and never carried
+    out: the next apply hands it the route the stack comes to.
+    """
+
+    does: typing.Literal["unrouted"]
+    service: str
+    """The service."""
+
+
 class ActionUnsynced(typing.TypedDict):
     """Leave a curator as a quality sync left it.
 
@@ -425,15 +438,6 @@ class Undo(typing.TypedDict):
     """What reversing it does."""
     target: str
     """The service or file to reverse it against."""
-
-
-class UndoLeft(typing.TypedDict):
-    """One change a reversal did not put back, and why it did not."""
-
-    because: str
-    """Why it is still standing, in the operator's terms."""
-    target: str
-    """What the change was against — a service, or lemonfiber's own environment file."""
 
 
 type Unit = UnitMusic | UnitBooks
@@ -532,13 +536,13 @@ __all__ = [
     "ActionUnmoved",
     "ActionUnrepinned",
     "ActionUnreplaced",
+    "ActionUnrouted",
     "ActionUnsynced",
     "ActionWithdraw",
     "BookUnit",
     "MusicUnit",
     "PluginGrant",
     "Undo",
-    "UndoLeft",
     "Unit",
     "UnitBooks",
     "UnitMusic",
