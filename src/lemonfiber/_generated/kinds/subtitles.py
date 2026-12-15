@@ -7,6 +7,7 @@ and CI fails on any difference.
 
 import typing
 
+from ..shared.instant import Instant
 from ..shared.proof import Proof
 
 
@@ -105,8 +106,8 @@ type SubtitleProviderState = (
 
 
 class SubtitleProviderStateVariant2RateLimited(typing.TypedDict):
-    until: int
-    """When it may be asked again, in whole Unix seconds."""
+    until: Instant
+    """When it may be asked again."""
 
 
 class SubtitleProviderStateVariant3(typing.TypedDict):
