@@ -83,6 +83,10 @@ class Read(enum.StrEnum):
     """Answers with `cross-seed`."""
     ANNOUNCE = "announce"
     """Answers with `announce`."""
+    PLAYBACK_STATS = "playback-stats"
+    """Answers with `playback-stats`."""
+    WATCHED = "watched"
+    """Answers with `viewing-history`; takes `member`."""
     BOOT = "boot"
     """Answers with `boot`."""
     WALKTHROUGH_OFFER = "walkthrough/offer"
@@ -234,6 +238,8 @@ READS: typing.Final[typing.Mapping[Read, Readable]] = types.MappingProxyType(
         Read.SUBTITLES_LANGUAGES: Readable(("subtitle-languages",), ()),
         Read.CROSS_SEED: Readable(("cross-seed",), ()),
         Read.ANNOUNCE: Readable(("announce",), ()),
+        Read.PLAYBACK_STATS: Readable(("playback-stats",), ()),
+        Read.WATCHED: Readable(("viewing-history",), (ReadParameter("member", False),)),
         Read.BOOT: Readable(("boot",), ()),
         Read.WALKTHROUGH_OFFER: Readable(("walkthrough-offer",), ()),
         Read.WATCHER: Readable(("watcher",), ()),

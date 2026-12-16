@@ -41,6 +41,8 @@ from . import actions_migrate_import as _actions_migrate_import
 from . import actions_migrate_replace as _actions_migrate_replace
 from . import actions_notify_choose as _actions_notify_choose
 from . import actions_play as _actions_play
+from . import actions_playback_stats_backfill as _actions_playback_stats_backfill
+from . import actions_playback_stats_prove as _actions_playback_stats_prove
 from . import actions_plugin_install as _actions_plugin_install
 from . import actions_plugin_prove as _actions_plugin_prove
 from . import actions_plugin_remove as _actions_plugin_remove
@@ -79,6 +81,7 @@ from . import actions_update as _actions_update
 from . import actions_walkthrough as _actions_walkthrough
 from . import actions_watch as _actions_watch
 from . import actions_watched as _actions_watched
+from . import actions_watched_hide as _actions_watched_hide
 from . import actions_wiring_fill as _actions_wiring_fill
 
 from .actions_accept import *
@@ -117,6 +120,8 @@ from .actions_migrate_import import *
 from .actions_migrate_replace import *
 from .actions_notify_choose import *
 from .actions_play import *
+from .actions_playback_stats_backfill import *
+from .actions_playback_stats_prove import *
 from .actions_plugin_install import *
 from .actions_plugin_prove import *
 from .actions_plugin_remove import *
@@ -155,6 +160,7 @@ from .actions_update import *
 from .actions_walkthrough import *
 from .actions_watch import *
 from .actions_watched import *
+from .actions_watched_hide import *
 from .actions_wiring_fill import *
 
 __all__: list[str] = []
@@ -194,6 +200,8 @@ __all__ += _actions_migrate_import.__all__
 __all__ += _actions_migrate_replace.__all__
 __all__ += _actions_notify_choose.__all__
 __all__ += _actions_play.__all__
+__all__ += _actions_playback_stats_backfill.__all__
+__all__ += _actions_playback_stats_prove.__all__
 __all__ += _actions_plugin_install.__all__
 __all__ += _actions_plugin_prove.__all__
 __all__ += _actions_plugin_remove.__all__
@@ -232,4 +240,5 @@ __all__ += _actions_update.__all__
 __all__ += _actions_walkthrough.__all__
 __all__ += _actions_watch.__all__
 __all__ += _actions_watched.__all__
+__all__ += _actions_watched_hide.__all__
 __all__ += _actions_wiring_fill.__all__

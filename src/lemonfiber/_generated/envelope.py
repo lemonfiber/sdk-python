@@ -76,6 +76,7 @@ from .kinds import (
     PasswordEnvelope,
     PausingEnvelope,
     PlayEnvelope,
+    PlaybackStatsEnvelope,
     PlayingEnvelope,
     PluginCatalogueEnvelope,
     PluginClaimsEnvelope,
@@ -130,6 +131,7 @@ from .kinds import (
     UpgradeEnvelope,
     UpkeepEnvelope,
     VersionEnvelope,
+    ViewingHistoryEnvelope,
     WakeEnvelope,
     WalkthroughEnvelope,
     WalkthroughOfferEnvelope,
@@ -213,6 +215,7 @@ type Kind = typing.Literal[
     "password",
     "pausing",
     "play",
+    "playback-stats",
     "playing",
     "plugin-catalogue",
     "plugin-claims",
@@ -267,6 +270,7 @@ type Kind = typing.Literal[
     "upgrade",
     "upkeep",
     "version",
+    "viewing-history",
     "wake",
     "walkthrough",
     "walkthrough-offer",
@@ -351,6 +355,7 @@ type Envelope = (
     | PasswordEnvelope
     | PausingEnvelope
     | PlayEnvelope
+    | PlaybackStatsEnvelope
     | PlayingEnvelope
     | PluginCatalogueEnvelope
     | PluginClaimsEnvelope
@@ -405,6 +410,7 @@ type Envelope = (
     | UpgradeEnvelope
     | UpkeepEnvelope
     | VersionEnvelope
+    | ViewingHistoryEnvelope
     | WakeEnvelope
     | WalkthroughEnvelope
     | WalkthroughOfferEnvelope

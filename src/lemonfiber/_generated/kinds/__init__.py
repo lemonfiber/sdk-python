@@ -73,6 +73,7 @@ from . import part_way as _part_way
 from . import password as _password
 from . import pausing as _pausing
 from . import play as _play
+from . import playback_stats as _playback_stats
 from . import playing as _playing
 from . import plugin_catalogue as _plugin_catalogue
 from . import plugin_claims as _plugin_claims
@@ -127,6 +128,7 @@ from . import update as _update
 from . import upgrade as _upgrade
 from . import upkeep as _upkeep
 from . import version as _version
+from . import viewing_history as _viewing_history
 from . import wake as _wake
 from . import walkthrough as _walkthrough
 from . import walkthrough_offer as _walkthrough_offer
@@ -205,6 +207,7 @@ from .part_way import *
 from .password import *
 from .pausing import *
 from .play import *
+from .playback_stats import *
 from .playing import *
 from .plugin_catalogue import *
 from .plugin_claims import *
@@ -259,6 +262,7 @@ from .update import *
 from .upgrade import *
 from .upkeep import *
 from .version import *
+from .viewing_history import *
 from .wake import *
 from .walkthrough import *
 from .walkthrough_offer import *
@@ -338,6 +342,7 @@ __all__ += _part_way.__all__
 __all__ += _password.__all__
 __all__ += _pausing.__all__
 __all__ += _play.__all__
+__all__ += _playback_stats.__all__
 __all__ += _playing.__all__
 __all__ += _plugin_catalogue.__all__
 __all__ += _plugin_claims.__all__
@@ -392,6 +397,7 @@ __all__ += _update.__all__
 __all__ += _upgrade.__all__
 __all__ += _upkeep.__all__
 __all__ += _version.__all__
+__all__ += _viewing_history.__all__
 __all__ += _wake.__all__
 __all__ += _walkthrough.__all__
 __all__ += _walkthrough_offer.__all__
