@@ -306,6 +306,8 @@ class ServiceFields(typing.TypedDict):
     """Its environment."""
     mem_limit_mib: typing.NotRequired[int | None]
     """Its memory ceiling."""
+    metrics: typing.NotRequired[ServiceMetrics | None]
+    """The exporter it is scraped through, where it declares one."""
     mount: typing.NotRequired[list[ServiceMount]]
     """Its further mounts."""
     network: typing.NotRequired[ServiceNetwork | None]
@@ -337,6 +339,17 @@ class ServiceIdVariables(typing.TypedDict):
     """The variable it reads the operator's gid from."""
     uid_env: str
     """The variable it reads the operator's uid from."""
+
+
+class ServiceMetrics(typing.TypedDict):
+    """The exporter a service is scraped through."""
+
+    path: str
+    """The path its exporter answers at, from `/`."""
+    port: int
+    """The port its exporter answers on inside the stack."""
+    series: list[str]
+    """Each series it is expected to emit."""
 
 
 class ServiceNetwork(typing.TypedDict):
@@ -509,6 +522,7 @@ __all__ = [
     "ServiceEgressOpens",
     "ServiceFields",
     "ServiceIdVariables",
+    "ServiceMetrics",
     "ServiceMount",
     "ServiceNetwork",
     "ServicePosture",
