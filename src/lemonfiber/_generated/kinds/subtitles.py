@@ -7,17 +7,9 @@ and CI fails on any difference.
 
 import typing
 
+from ..shared.episode_numbers import EpisodeNumbers
 from ..shared.instant import Instant
 from ..shared.proof import Proof
-
-
-class EpisodeNumbers(typing.TypedDict):
-    """Where one episode falls in its series."""
-
-    number: int
-    """Its number in that season."""
-    season: int
-    """The season it is in."""
 
 
 type FetchOutcome = FetchOutcomeFetched | FetchOutcomeRehearsed | FetchOutcomeUnanswered
@@ -203,7 +195,6 @@ SubtitleProviderStateVariant2 = typing.TypedDict(
 
 
 __all__ = [
-    "EpisodeNumbers",
     "FetchOutcome",
     "FetchOutcomeFetched",
     "FetchOutcomeRehearsed",

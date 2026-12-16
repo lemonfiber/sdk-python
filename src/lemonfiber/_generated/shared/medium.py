@@ -1,5 +1,5 @@
 # Copyright (c) 2026 NightWorksIO
-"""The shapes `held`, `part-way`, `playing` and `title` all carry.
+"""The shapes `held`, `part-way`, `playing`, `title` and `viewing-history` all carry.
 
 Generated from the contract vendored in `contract/`. Do not edit: `just generate` rewrites it,
 and CI fails on any difference.

@@ -77,6 +77,7 @@ from .kinds import (
     PasswordEnvelope,
     PausingEnvelope,
     PlayEnvelope,
+    PlaybackStatsEnvelope,
     PlayingEnvelope,
     PluginCatalogueEnvelope,
     PluginClaimsEnvelope,
@@ -131,6 +132,7 @@ from .kinds import (
     UpgradeEnvelope,
     UpkeepEnvelope,
     VersionEnvelope,
+    ViewingHistoryEnvelope,
     WakeEnvelope,
     WalkthroughEnvelope,
     WalkthroughOfferEnvelope,
@@ -295,6 +297,10 @@ class KindNarrowing(typing.Protocol):
     @typing.overload
     def __call__(self, envelope: Envelope, kind: typing.Literal["play"], /) -> PlayEnvelope: ...
     @typing.overload
+    def __call__(
+        self, envelope: Envelope, kind: typing.Literal["playback-stats"], /
+    ) -> PlaybackStatsEnvelope: ...
+    @typing.overload
     def __call__(self, envelope: Envelope, kind: typing.Literal["playing"], /) -> PlayingEnvelope: ...
     @typing.overload
     def __call__(
@@ -424,6 +430,10 @@ class KindNarrowing(typing.Protocol):
     def __call__(self, envelope: Envelope, kind: typing.Literal["upkeep"], /) -> UpkeepEnvelope: ...
     @typing.overload
     def __call__(self, envelope: Envelope, kind: typing.Literal["version"], /) -> VersionEnvelope: ...
+    @typing.overload
+    def __call__(
+        self, envelope: Envelope, kind: typing.Literal["viewing-history"], /
+    ) -> ViewingHistoryEnvelope: ...
     @typing.overload
     def __call__(self, envelope: Envelope, kind: typing.Literal["wake"], /) -> WakeEnvelope: ...
     @typing.overload

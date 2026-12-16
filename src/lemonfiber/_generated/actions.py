@@ -46,6 +46,8 @@ type ActionName = typing.Literal[
     "migrate-replace",
     "notify-choose",
     "play",
+    "playback-stats-backfill",
+    "playback-stats-prove",
     "plugin-install",
     "plugin-prove",
     "plugin-remove",
@@ -84,6 +86,7 @@ type ActionName = typing.Literal[
     "walkthrough",
     "watch",
     "watched",
+    "watched-hide",
     "wiring-fill",
 ]
 """Every action the web API takes, by the name it is posted to under `/api/actions/`."""
@@ -142,6 +145,8 @@ ACTIONS: typing.Final[typing.Mapping[ActionName, ActionDescribed]] = types.Mappi
         "migrate-replace": ActionDescribed(("offer",), ("offer",), True),
         "notify-choose": ActionDescribed(("backends",), (), True),
         "play": ActionDescribed(("device", "id", "pass"), (), True),
+        "playback-stats-backfill": ActionDescribed((), (), True),
+        "playback-stats-prove": ActionDescribed((), (), True),
         "plugin-install": ActionDescribed(
             ("offer", "source", "signers", "approved", "inputs"), ("offer", "approved"), True
         ),
@@ -190,6 +195,7 @@ ACTIONS: typing.Final[typing.Mapping[ActionName, ActionDescribed]] = types.Mappi
         "walkthrough": ActionDescribed(("item",), (), False),
         "watch": ActionDescribed(("forms",), (), True),
         "watched": ActionDescribed(("name", "id", "position", "ended"), (), True),
+        "watched-hide": ActionDescribed(("hidden",), (), True),
         "wiring-fill": ActionDescribed(("service", "offer", "reason", "capability"), ("offer",), True),
     }
 )
