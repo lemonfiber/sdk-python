@@ -13,6 +13,9 @@ from . import actions_announce_replay as _actions_announce_replay
 from . import actions_ask as _actions_ask
 from . import actions_backup as _actions_backup
 from . import actions_bandwidth as _actions_bandwidth
+from . import actions_cleanup_apply as _actions_cleanup_apply
+from . import actions_cleanup_plan as _actions_cleanup_plan
+from . import actions_cleanup_prove as _actions_cleanup_prove
 from . import actions_companion_certificate as _actions_companion_certificate
 from . import actions_companion_pair as _actions_companion_pair
 from . import actions_config_set as _actions_config_set
@@ -92,6 +95,9 @@ from .actions_announce_replay import *
 from .actions_ask import *
 from .actions_backup import *
 from .actions_bandwidth import *
+from .actions_cleanup_apply import *
+from .actions_cleanup_plan import *
+from .actions_cleanup_prove import *
 from .actions_companion_certificate import *
 from .actions_companion_pair import *
 from .actions_config_set import *
@@ -172,6 +178,9 @@ __all__ += _actions_announce_replay.__all__
 __all__ += _actions_ask.__all__
 __all__ += _actions_backup.__all__
 __all__ += _actions_bandwidth.__all__
+__all__ += _actions_cleanup_apply.__all__
+__all__ += _actions_cleanup_plan.__all__
+__all__ += _actions_cleanup_prove.__all__
 __all__ += _actions_companion_certificate.__all__
 __all__ += _actions_companion_pair.__all__
 __all__ += _actions_config_set.__all__

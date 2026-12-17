@@ -1,5 +1,5 @@
 # Copyright (c) 2026 NightWorksIO
-"""The shapes `subtitles` and `viewing-history` both carry.
+"""The shapes `cleanup`, `subtitles` and `viewing-history` all carry.
 
 Generated from the contract vendored in `contract/`. Do not edit: `just generate` rewrites it,
 and CI fails on any difference.

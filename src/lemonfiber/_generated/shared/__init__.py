@@ -35,6 +35,7 @@ from . import installed as _installed
 from . import instant as _instant
 from . import key_purpose as _key_purpose
 from . import line as _line
+from . import media_kind as _media_kind
 from . import medium as _medium
 from . import move_offered as _move_offered
 from . import moved_report as _moved_report
@@ -107,6 +108,7 @@ from .installed import *
 from .instant import *
 from .key_purpose import *
 from .line import *
+from .media_kind import *
 from .medium import *
 from .move_offered import *
 from .moved_report import *
@@ -180,6 +182,7 @@ __all__ += _installed.__all__
 __all__ += _instant.__all__
 __all__ += _key_purpose.__all__
 __all__ += _line.__all__
+__all__ += _media_kind.__all__
 __all__ += _medium.__all__
 __all__ += _move_offered.__all__
 __all__ += _moved_report.__all__

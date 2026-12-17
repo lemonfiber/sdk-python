@@ -6,11 +6,11 @@ and CI fails on any difference.
 """
 
 from . import action_delete as _action_delete
-from . import undo_left as _undo_left
+from . import action as _action
 
 from .action_delete import *
-from .undo_left import *
+from .action import *
 
 __all__: list[str] = []
 __all__ += _action_delete.__all__
-__all__ += _undo_left.__all__
+__all__ += _action.__all__

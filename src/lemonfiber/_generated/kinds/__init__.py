@@ -26,6 +26,7 @@ from . import capabilities as _capabilities
 from . import catalogue as _catalogue
 from . import certificate as _certificate
 from . import channels as _channels
+from . import cleanup as _cleanup
 from . import clients as _clients
 from . import config as _config
 from . import copying as _copying
@@ -161,6 +162,7 @@ from .capabilities import *
 from .catalogue import *
 from .certificate import *
 from .channels import *
+from .cleanup import *
 from .clients import *
 from .config import *
 from .copying import *
@@ -297,6 +299,7 @@ __all__ += _capabilities.__all__
 __all__ += _catalogue.__all__
 __all__ += _certificate.__all__
 __all__ += _channels.__all__
+__all__ += _cleanup.__all__
 __all__ += _clients.__all__
 __all__ += _config.__all__
 __all__ += _copying.__all__

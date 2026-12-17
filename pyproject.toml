@@ -113,7 +113,7 @@ minimum-score = 100
 # that symbol and that kind alone, where a commit since the consumer's pin is
 # marked breaking; every other break fails.
 accepted = [
-  { symbol = "lemonfiber._generated.routes.ROUTES", kind = "attribute-changed-value", reason = "The contract at 076f900f no longer holds it as it was." },
+  { symbol = "lemonfiber._generated.routes.ROUTES", kind = "attribute-changed-value", reason = "The contract at 22e85311 no longer holds it as it was." },
 ]
 
 [tool.lemonfiber.line-cap]

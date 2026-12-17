@@ -10,45 +10,6 @@ import typing
 from ..instant import Instant
 
 
-type Action = (
-    ActionRemove
-    | ActionRestore
-    | ActionDelete
-    | ActionWithdraw
-    | ActionRewind
-    | ActionReseed
-    | ActionMoveBack
-    | ActionRenameBack
-    | ActionKeepCopy
-    | ActionRepin
-    | ActionReconfigure
-    | ActionRevoke
-    | ActionReinstate
-    | ActionRevokeDevice
-    | ActionReinstateDevice
-    | ActionPushEndpoint
-    | ActionKeepMetadata
-    | ActionLetIn
-    | ActionResettle
-    | ActionRegrab
-    | ActionUnask
-    | ActionRegrant
-    | ActionRehold
-    | ActionUnreplaced
-    | ActionUnrepinned
-    | ActionUnmoved
-    | ActionRun
-    | ActionUnrouted
-    | ActionUnsynced
-    | ActionLeave
-)
-"""What an undo does.
-
-Tagged by what it does rather than by the field it sits in, so a reader parsing
-one branches on a word rather than on which keys are present.
-"""
-
-
 class ActionDelete(typing.TypedDict):
     """Remove a path that was created."""
 
@@ -91,6 +52,18 @@ class ActionLeave(typing.TypedDict):
     does: typing.Literal["leave"]
     path: str
     """The overlay."""
+
+
+class ActionLeaveCleaned(typing.TypedDict):
+    """Leave a file library cleanup deleted as it stands.
+
+    Worked out so the record of a cleanup has a reversal to name, and never carried out:
+    a fresh request fetches the title again.
+    """
+
+    does: typing.Literal["leave-cleaned"]
+    path: str
+    """Where the file was."""
 
 
 class ActionLetIn(typing.TypedDict):
@@ -431,15 +404,6 @@ type MusicUnit = typing.Literal["album", "artist"]
 """What a member asks a curator of music for."""
 
 
-class Undo(typing.TypedDict):
-    """A single reversal, for the surface to carry out."""
-
-    action: Action
-    """What reversing it does."""
-    target: str
-    """The service or file to reverse it against."""
-
-
 type Unit = UnitMusic | UnitBooks
 """What one ask is for, within its medium."""
 
@@ -508,11 +472,11 @@ the setting it is held under and never by its value.
 
 
 __all__ = [
-    "Action",
     "ActionDelete",
     "ActionKeepCopy",
     "ActionKeepMetadata",
     "ActionLeave",
+    "ActionLeaveCleaned",
     "ActionLetIn",
     "ActionMoveBack",
     "ActionPushEndpoint",
@@ -542,7 +506,6 @@ __all__ = [
     "BookUnit",
     "MusicUnit",
     "PluginGrant",
-    "Undo",
     "Unit",
     "UnitBooks",
     "UnitMusic",
