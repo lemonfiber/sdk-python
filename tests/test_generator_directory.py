@@ -86,7 +86,7 @@ ROUTES: list[dict[str, object]] = [
 """Two methods served at one path, and a route at another."""
 
 
-def test_the_routes_in_a_file_for_each_path_are_gathered_into_the_one_list_in_the_indexs_order(
+def test_the_routes_in_a_file_for_each_path_are_gathered_into_the_one_list_in_the_order_the_index_names_them(
     tmp_path: pathlib.Path,
 ) -> None:
     write_directory(tmp_path, {**WHOLE, "routes": ROUTES})
