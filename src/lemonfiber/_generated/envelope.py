@@ -62,6 +62,7 @@ from .kinds import (
     LogEnvelope,
     LogsEnvelope,
     LogsExportedEnvelope,
+    MetricsEnvelope,
     MigrationEnvelope,
     MintedKeyEnvelope,
     MusicEnvelope,
@@ -201,6 +202,7 @@ type Kind = typing.Literal[
     "log",
     "logs",
     "logs-exported",
+    "metrics",
     "migration",
     "minted-key",
     "music",
@@ -341,6 +343,7 @@ type Envelope = (
     | LogEnvelope
     | LogsEnvelope
     | LogsExportedEnvelope
+    | MetricsEnvelope
     | MigrationEnvelope
     | MintedKeyEnvelope
     | MusicEnvelope
