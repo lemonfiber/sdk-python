@@ -29,6 +29,7 @@ from .kinds import (
     CatalogueEnvelope,
     CertificateEnvelope,
     ChannelsEnvelope,
+    CleanupEnvelope,
     ClientsEnvelope,
     ConfigEnvelope,
     CopyingEnvelope,
@@ -169,6 +170,7 @@ type Kind = typing.Literal[
     "catalogue",
     "certificate",
     "channels",
+    "cleanup",
     "clients",
     "config",
     "copying",
@@ -310,6 +312,7 @@ type Envelope = (
     | CatalogueEnvelope
     | CertificateEnvelope
     | ChannelsEnvelope
+    | CleanupEnvelope
     | ClientsEnvelope
     | ConfigEnvelope
     | CopyingEnvelope

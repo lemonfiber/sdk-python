@@ -30,6 +30,7 @@ from .kinds import (
     CatalogueEnvelope,
     CertificateEnvelope,
     ChannelsEnvelope,
+    CleanupEnvelope,
     ClientsEnvelope,
     ConfigEnvelope,
     CopyingEnvelope,
@@ -195,6 +196,8 @@ class KindNarrowing(typing.Protocol):
     def __call__(self, envelope: Envelope, kind: typing.Literal["certificate"], /) -> CertificateEnvelope: ...
     @typing.overload
     def __call__(self, envelope: Envelope, kind: typing.Literal["channels"], /) -> ChannelsEnvelope: ...
+    @typing.overload
+    def __call__(self, envelope: Envelope, kind: typing.Literal["cleanup"], /) -> CleanupEnvelope: ...
     @typing.overload
     def __call__(self, envelope: Envelope, kind: typing.Literal["clients"], /) -> ClientsEnvelope: ...
     @typing.overload

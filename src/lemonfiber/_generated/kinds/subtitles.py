@@ -9,6 +9,7 @@ import typing
 
 from ..shared.episode_numbers import EpisodeNumbers
 from ..shared.instant import Instant
+from ..shared.media_kind import MediaKind
 from ..shared.proof import Proof
 
 
@@ -47,10 +48,6 @@ class ItemFetched(typing.TypedDict):
     """The item."""
     outcome: FetchOutcome
     """What the fetch came to."""
-
-
-type MediaKind = typing.Literal["tv", "movies"]
-"""The two kinds of video a household files by resolution."""
 
 
 class MissingSubtitles(typing.TypedDict):
@@ -200,7 +197,6 @@ __all__ = [
     "FetchOutcomeRehearsed",
     "FetchOutcomeUnanswered",
     "ItemFetched",
-    "MediaKind",
     "MissingSubtitles",
     "SubtitlePlacement",
     "SubtitleProviderRead",

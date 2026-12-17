@@ -78,6 +78,39 @@ def test_a_list_in_a_file_for_each_part_is_gathered_into_the_one_list_a_single_f
     assert whole["refusals"] == refusals
 
 
+ROUTES: list[dict[str, object]] = [
+    {"method": "GET", "path": "/api/keys/{name}", "body": False, "kinds": ["pull"]},
+    {"method": "DELETE", "path": "/api/keys/{name}", "body": True, "kinds": ["pull"]},
+    {"method": "GET", "path": "/api/bundle/{name}", "body": False, "kinds": []},
+]
+"""Two methods served at one path, and a route at another."""
+
+
+def test_the_routes_in_a_file_for_each_path_are_gathered_into_the_one_list_in_the_order_the_index_names_them(
+    tmp_path: pathlib.Path,
+) -> None:
+    write_directory(tmp_path, {**WHOLE, "routes": ROUTES})
+    index = json.loads((tmp_path / DIRECTORY / "index.json").read_text(encoding="utf-8"))
+    assert index["routes"] == {
+        "/api/keys/{name}": "routes/keys-name.json",
+        "/api/bundle/{name}": "routes/bundle-name.json",
+    }
+    whole, _ = read_artefact(tmp_path)
+    assert whole["routes"] == ROUTES
+
+
+def test_a_file_of_routes_that_is_not_a_list_is_refused_naming_its_path(
+    tmp_path: pathlib.Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    write_directory(tmp_path, {**WHOLE, "routes": ROUTES})
+    amend(tmp_path, "routes/bundle-name.json", replaced_by({}))
+    assert (
+        "contract/web-api/routes/bundle-name.json holds the routes at `/api/bundle/{name}`, and it is not a JSON list"
+        in refused(tmp_path, capsys)
+    )
+
+
 def test_a_list_in_one_file_is_read_as_an_older_core_writes_it(tmp_path: pathlib.Path) -> None:
     write_directory(tmp_path, WHOLE)
     (tmp_path / DIRECTORY / "refusals.json").write_text(json.dumps(WHOLE["refusals"]), encoding="utf-8")

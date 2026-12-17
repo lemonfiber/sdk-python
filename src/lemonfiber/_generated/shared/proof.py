@@ -1,5 +1,5 @@
 # Copyright (c) 2026 NightWorksIO
-"""The shapes `announce`, `automations`, `cross-seed`, `playback-stats`, `quality` and `subtitles` all carry.
+"""The shapes `announce`, `automations`, `cleanup`, `cross-seed`, `playback-stats`, `quality` and `subtitles` all carry.
 
 Generated from the contract vendored in `contract/`. Do not edit: `just generate` rewrites it,
 and CI fails on any difference.

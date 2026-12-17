@@ -21,8 +21,8 @@ class WatchedAction(ActionRequest):
     id: str | None = None
     """The thing an action is about, by its id: the title or episode a player's progress
     is on or a subtitle is flagged on, by the identifier the shelf lists it under, the
-    title a member asks for, by the identifier their search listed it under, or the wake
-    a phone confirms.
+    title a member asks for, by the identifier their search listed it under, the wake a
+    phone confirms, or the cleanup plan the operator applies, by the id drawing it answered.
     """
     position: int | None = None
     """How far into it the member is, in whole seconds."""

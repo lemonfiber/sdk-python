@@ -18,6 +18,9 @@ type ActionName = typing.Literal[
     "ask",
     "backup",
     "bandwidth",
+    "cleanup-apply",
+    "cleanup-plan",
+    "cleanup-prove",
     "companion-certificate",
     "companion-pair",
     "config-set",
@@ -115,6 +118,9 @@ ACTIONS: typing.Final[typing.Mapping[ActionName, ActionDescribed]] = types.Mappi
         "bandwidth": ActionDescribed(
             ("down", "up", "active", "line", "cap", "exceeded", "unrestricted_for"), (), True
         ),
+        "cleanup-apply": ActionDescribed(("id",), (), True),
+        "cleanup-plan": ActionDescribed((), (), True),
+        "cleanup-prove": ActionDescribed((), (), True),
         "companion-certificate": ActionDescribed(("password", "offer"), ("offer",), True),
         "companion-pair": ActionDescribed((), (), False),
         "config-set": ActionDescribed(("wait", "key", "value", "confirm"), ("confirm",), True),

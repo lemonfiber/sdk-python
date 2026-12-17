@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 from scripts.contract_generator import OUT, ArtefactRefusedError, generate, run
+from scripts.contract_generator.artefact import object_of
 
 if TYPE_CHECKING:
     import pathlib
@@ -75,7 +76,7 @@ LISTED = {
     "refusals": "refusals.json",
     "routes": "routes.json",
 }
-"""Each list the directory's index names, and the file an older core writes it to."""
+"""Each list the directory's index names, and the file an older core writes it to; the core writes the routes a file per path."""
 
 PARTED = {"refusals"}
 """The lists the core writes a file for each part of, keyed by the part: each code's family."""
@@ -89,6 +90,22 @@ def parted(listed: object) -> dict[str, dict[str, object]] | None:
     for code, entry in typing.cast("dict[str, object]", listed).items():
         parts.setdefault(code.rsplit("-", 1)[0], {})[code] = entry
     return parts
+
+
+def slug(path: str) -> str:
+    """Return the name the core gives the file of what is served at a path: past `/api/`, a dash for each slash, no braces."""
+    return path.removeprefix("/api/").replace("/", "-").replace("{", "").replace("}", "")
+
+
+def by_path(listed: object) -> dict[str, list[object]] | None:
+    """Return the routes grouped by the path each is served at, in the order first listed, or None for no list of routes."""
+    if not isinstance(listed, list):
+        return None
+    paths: dict[str, list[object]] = {}
+    for entry in typing.cast("list[object]", listed):
+        fields = object_of(entry)
+        paths.setdefault(str(None if fields is None else fields.get("path")), []).append(entry)
+    return paths
 
 
 def relinked(node: object, prefix: str) -> object:
@@ -106,21 +123,28 @@ def relinked(node: object, prefix: str) -> object:
     }
 
 
+def split(listed: str, file: str, entries: object, files: dict[str, object]) -> object:
+    """Write one list into `files` as the core lays it out, returning what the index names it by."""
+    paths = by_path(entries) if listed == "routes" else None
+    if paths is not None:
+        files.update({f"{listed}/{slug(path)}.json": served for path, served in paths.items()})
+        return {path: f"{listed}/{slug(path)}.json" for path in paths}
+    parts = parted(entries) if listed in PARTED else None
+    if parts is None:
+        files[file] = entries
+        return file
+    files.update({f"{listed}/{part}.json": held for part, held in parts.items()})
+    return {part: f"{listed}/{part}.json" for part in parts}
+
+
 def exploded(whole: dict[str, object]) -> dict[str, object]:
     """Return the files the directory layout holds for an artefact, by their path beneath `contract/web-api/`."""
     files: dict[str, object] = {}
     kinds: dict[str, str] = {}
     index: dict[str, object] = {"api_version": whole["api_version"], "kinds": kinds}
     for listed, file in LISTED.items():
-        if listed not in whole:
-            continue
-        parts = parted(whole[listed]) if listed in PARTED else None
-        if parts is None:
-            index[listed] = file
-            files[file] = whole[listed]
-            continue
-        index[listed] = {part: f"{listed}/{part}.json" for part in parts}
-        files.update({f"{listed}/{part}.json": entries for part, entries in parts.items()})
+        if listed in whole:
+            index[listed] = split(listed, file, whole[listed], files)
     if isinstance(whole.get("actions"), dict):
         described = typing.cast("dict[str, dict[str, object]]", whole["actions"])
         index["actions"] = {name: f"actions/{name}.json" for name in described}

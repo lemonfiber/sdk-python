@@ -7,7 +7,88 @@ and CI fails on any difference.
 
 import typing
 
-from .action_delete import Undo
+from .action_delete import (
+    ActionDelete,
+    ActionKeepCopy,
+    ActionKeepMetadata,
+    ActionLeave,
+    ActionLeaveCleaned,
+    ActionLetIn,
+    ActionMoveBack,
+    ActionPushEndpoint,
+    ActionReconfigure,
+    ActionRegrab,
+    ActionRegrant,
+    ActionRehold,
+    ActionReinstate,
+    ActionReinstateDevice,
+    ActionRemove,
+    ActionRenameBack,
+    ActionRepin,
+    ActionReseed,
+    ActionResettle,
+    ActionRestore,
+    ActionRevoke,
+    ActionRevokeDevice,
+    ActionRewind,
+    ActionRun,
+    ActionUnask,
+    ActionUnmoved,
+    ActionUnrepinned,
+    ActionUnreplaced,
+    ActionUnrouted,
+    ActionUnsynced,
+    ActionWithdraw,
+)
+
+
+type Action = (
+    ActionRemove
+    | ActionRestore
+    | ActionDelete
+    | ActionWithdraw
+    | ActionRewind
+    | ActionReseed
+    | ActionMoveBack
+    | ActionRenameBack
+    | ActionKeepCopy
+    | ActionRepin
+    | ActionReconfigure
+    | ActionRevoke
+    | ActionReinstate
+    | ActionRevokeDevice
+    | ActionReinstateDevice
+    | ActionPushEndpoint
+    | ActionKeepMetadata
+    | ActionLetIn
+    | ActionLeaveCleaned
+    | ActionResettle
+    | ActionRegrab
+    | ActionUnask
+    | ActionRegrant
+    | ActionRehold
+    | ActionUnreplaced
+    | ActionUnrepinned
+    | ActionUnmoved
+    | ActionRun
+    | ActionUnrouted
+    | ActionUnsynced
+    | ActionLeave
+)
+"""What an undo does.
+
+Tagged by what it does rather than by the field it sits in, so a reader parsing
+one branches on a word rather than on which keys are present.
+"""
+
+
+class Undo(typing.TypedDict):
+    """A single reversal, for the surface to carry out."""
+
+    action: Action
+    """What reversing it does."""
+    target: str
+    """The service or file to reverse it against."""
 
 
 class UndoLeft(typing.TypedDict):
@@ -74,6 +155,8 @@ class UndoReversal(typing.TypedDict):
 
 
 __all__ = [
+    "Action",
+    "Undo",
     "UndoLeft",
     "UndoNoted",
     "UndoReversal",

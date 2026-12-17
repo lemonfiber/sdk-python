@@ -4,7 +4,8 @@
 The directory `contract/web-api/` is an index naming a file for each kind and
 each list, or for each part of a list, and a file for each definition under
 `defs/`, named for it. The parts of a list are gathered into the one object the
-single file holds, and an entry two parts both list is refused. A `$ref`
+single file holds, and an entry two parts both list is refused; the routes,
+listed a file per path, are gathered into the one list. A `$ref`
 is a path resolved against the file it sits in. The directory is read into the
 artefact the single file `contract/web-api.contract.json` holds: each kind and
 each action carrying under `$defs` every definition it reaches, and every reference spelled
@@ -20,6 +21,9 @@ from dataclasses import dataclass, field
 from scripts.contract_generator.artefact import DIALECT, INLINE, UNKNOWN, array_of, object_of
 from scripts.contract_generator.refused import ArtefactRefusedError, refuse
 from scripts.contract_sync import ARTEFACT, DIRECTORY, INDEX, LISTS, STAMP
+
+ROWS = frozenset({"routes"})
+"""The lists whose parts each hold a list of entries rather than entries by key, gathered in the index's order."""
 
 ACTIONS = "actions"
 """Where the index names the file of each action, by the action's name."""
@@ -94,6 +98,8 @@ class Directory:
         parts = object_of(files)
         if parts is None:
             return document(self.root, self.named(files))
+        if name in ROWS:
+            return self.rows(name, parts)
         gathered: dict[str, object] = {}
         for part, file in parts.items():
             path = self.named(file)
@@ -104,6 +110,17 @@ class Directory:
                 if key in gathered:
                     refuse(f"{path} lists `{key}`, which another file of the {name} lists too")
                 gathered[key] = entry
+        return gathered
+
+    def rows(self, name: str, parts: dict[str, object]) -> list[object]:
+        """Return a list the index names a file for each part of, each part a list, gathered in the index's order."""
+        gathered: list[object] = []
+        for part, file in parts.items():
+            path = self.named(file)
+            entries = array_of(document(self.root, path))
+            if entries is None:
+                refuse(f"{path} holds the {name} at `{part}`, and it is not a JSON list")
+            gathered.extend(entries)
         return gathered
 
     @staticmethod

@@ -85,6 +85,8 @@ class Read(enum.StrEnum):
     """Answers with `announce`."""
     PLAYBACK_STATS = "playback-stats"
     """Answers with `playback-stats`."""
+    CLEANUP = "cleanup"
+    """Answers with `cleanup`."""
     METRICS = "metrics"
     """Answers with `metrics`."""
     WATCHED = "watched"
@@ -241,6 +243,7 @@ READS: typing.Final[typing.Mapping[Read, Readable]] = types.MappingProxyType(
         Read.CROSS_SEED: Readable(("cross-seed",), ()),
         Read.ANNOUNCE: Readable(("announce",), ()),
         Read.PLAYBACK_STATS: Readable(("playback-stats",), ()),
+        Read.CLEANUP: Readable(("cleanup",), ()),
         Read.METRICS: Readable(("metrics",), ()),
         Read.WATCHED: Readable(("viewing-history",), (ReadParameter("member", False),)),
         Read.BOOT: Readable(("boot",), ()),
