@@ -1,0 +1,75 @@
+# Copyright (c) 2026 NightWorksIO
+"""The `metrics` envelope, and the shapes only `metrics` carries.
+
+Generated from the contract vendored in `contract/`. Do not edit: `just generate` rewrites it,
+and CI fails on any difference.
+"""
+
+import typing
+
+from ..shared.instant import Instant
+
+
+class MetricsEnvelope(typing.TypedDict):
+    """The envelope carrying `metrics`."""
+
+    api_version: int
+    data: MetricsReport
+    host: typing.NotRequired[str | None]
+    job: typing.NotRequired[str | None]
+    kind: typing.Literal["metrics"]
+
+
+class MetricsReport(typing.TypedDict):
+    """Where the metrics pipeline stands, and what a metrics command did with it."""
+
+    bytes: int
+    """The bytes the store holds."""
+    hosted: bool
+    """Whether this machine runs the scraper."""
+    keep_days: int
+    """How many days are kept."""
+    projected_bytes: int
+    """The bytes the store is projected to hold: the bytes a day over the last seven days,
+    over the days kept.
+    """
+    rehearsed: bool
+    """Whether this was a rehearsal: a scrape asked for scrapes nothing."""
+    state: MetricsState
+    """Where it stands."""
+    targets: list[MetricsTarget]
+    """Each service in the stack, scraped or unmonitored."""
+
+
+type MetricsState = typing.Literal["unconfigured", "healthy", "partial", "stale", "unconfigured-store"]
+"""Where the metrics pipeline stands."""
+
+
+class MetricsTarget(typing.TypedDict):
+    """One service in the stack, as the metrics pipeline holds it."""
+
+    dropped: int
+    """How many series past the most a target keeps its scrapes read today, dropped."""
+    last_scrape: typing.NotRequired[Instant | None]
+    """When it was last scraped; absent where it never has been or declares no exporter."""
+    missing: typing.NotRequired[list[str]]
+    """Each series it declares that its last scrape did not hold."""
+    service: str
+    """The service, by its id."""
+    state: TargetState
+    """Whether it answered its last scrape, or declares no exporter."""
+    why: typing.NotRequired[str | None]
+    """Why its last scrape failed, where it did."""
+
+
+type TargetState = typing.Literal["up", "down", "unmonitored"]
+"""Whether a service answered its last scrape."""
+
+
+__all__ = [
+    "MetricsEnvelope",
+    "MetricsReport",
+    "MetricsState",
+    "MetricsTarget",
+    "TargetState",
+]

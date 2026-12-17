@@ -63,6 +63,7 @@ from .kinds import (
     LogEnvelope,
     LogsEnvelope,
     LogsExportedEnvelope,
+    MetricsEnvelope,
     MigrationEnvelope,
     MintedKeyEnvelope,
     MusicEnvelope,
@@ -266,6 +267,8 @@ class KindNarrowing(typing.Protocol):
     def __call__(
         self, envelope: Envelope, kind: typing.Literal["logs-exported"], /
     ) -> LogsExportedEnvelope: ...
+    @typing.overload
+    def __call__(self, envelope: Envelope, kind: typing.Literal["metrics"], /) -> MetricsEnvelope: ...
     @typing.overload
     def __call__(self, envelope: Envelope, kind: typing.Literal["migration"], /) -> MigrationEnvelope: ...
     @typing.overload
