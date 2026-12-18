@@ -68,6 +68,13 @@ READ_PATH = re.compile(rf"^/api/{PATH_WORD}(?:/{PATH_WORD})?(?:/{PATH_PLACEHOLDE
 """A read's path, as the core spells one: `/api/front-door`, `/api/askable/kinds` with a second word,
 `/api/bundle/{name}` with its one placeholder, or `/api/held/{id}/poster` with a word after it."""
 
+ROUTE_WORD = r"[a-z][a-z0-9]*(?:[-_][a-z0-9]+)*"
+"""One fixed segment of a route's path, its words joined by `-` or `_`: `query_range`."""
+
+ROUTE_PATH = re.compile(rf"^/api(?:/(?:{ROUTE_WORD}|{PATH_PLACEHOLDER}))+$")
+"""A route's path, as the core spells one: segments under `/api`, as many as it serves, a
+placeholder standing for one the caller fills: `/api/metrics/query/api/v1/query_range`."""
+
 PARAMETER = re.compile(r"^[a-z][a-z0-9_]*$")
 """A query parameter's name, as the core spells one: `most`."""
 
@@ -283,7 +290,7 @@ def read_routed(at: int, entry: object, kinds: frozenset[str]) -> tuple[Routed |
     wrong = unread_fields(here, listed, ROUTE_FIELDS)
     if method not in METHODS:
         wrong.append(f"{here}: method {json.dumps(method)} is not one of {', '.join(METHODS)}")
-    if not isinstance(path, str) or not READ_PATH.fullmatch(path):
+    if not isinstance(path, str) or not ROUTE_PATH.fullmatch(path):
         wrong.append(f"{here}: path {json.dumps(path)} is not a route's path")
     if not isinstance(body, bool):
         wrong.append(f"{here}: body {json.dumps(body)} is not true or false")

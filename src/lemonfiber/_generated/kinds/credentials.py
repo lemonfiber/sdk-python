@@ -7,8 +7,23 @@ and CI fails on any difference.
 
 import typing
 
-from ..shared.instant import Instant
+from ..shared.credential_grant_state import CredentialGranted
 from ..shared.value_origin import ValueOrigin
+
+
+class CredentialGiven(typing.TypedDict):
+    """What granting one credential waiting for a grant came to, or would come to."""
+
+    agreement: str
+    """The name this reading goes by, which the grant takes as its yes."""
+    given: bool
+    """Whether the grant was given, rather than read or rehearsed."""
+    grant: CredentialGranted
+    """The grant it gives."""
+    restarts: list[str]
+    """The plugin's services that read the credential, restarted once it is handed over."""
+    unrestarted: typing.NotRequired[str | None]
+    """Why its services did not restart, where they did not."""
 
 
 type CredentialReach = CredentialReachUpdated | CredentialReachPending | CredentialReachFailed
@@ -52,8 +67,12 @@ class CredentialRevoked(typing.TypedDict):
     """Whether the grant was ended, rather than read or rehearsed."""
     grant: CredentialGranted
     """The grant it ends."""
+    held: bool
+    """Whether the plugin may still hold the credential, which it always may."""
     restarts: list[str]
     """The plugin's services that read the credential, restarted once it is withdrawn."""
+    rotate: str
+    """The command that replaces the credential, taking back any copy the plugin kept."""
     unrestarted: typing.NotRequired[str | None]
     """Why its services did not restart, where they did not."""
 
@@ -87,8 +106,12 @@ class Inventory(typing.TypedDict):
     against one.
     """
 
+    granted: typing.NotRequired[CredentialGiven | None]
+    """What became of granting a credential waiting for a grant, where one was asked for."""
     grants: list[CredentialGranted]
-    """Every credential granted to a third-party plugin."""
+    """Every credential granted to a third-party plugin, then every one waiting for a
+    grant.
+    """
     held: list[CredentialHeld]
     """Every credential, whether or not it is present."""
     protection: Protection
@@ -266,21 +289,6 @@ class SettledUnproven(typing.TypedDict):
     settled: typing.Literal["unproven"]
 
 
-CredentialGranted = typing.TypedDict(
-    "CredentialGranted",
-    {
-        "at": typing.NotRequired[Instant | None],
-        "credential": str,
-        "for": str,
-        "of": str,
-        "plugin": str,
-    },
-)
-"""A credential of another service granted to a third-party plugin, named by the setting it
-is held under and never by its value.
-"""
-
-
 CredentialHeld = typing.TypedDict(
     "CredentialHeld",
     {
@@ -303,7 +311,7 @@ without the change being visible in review.
 
 
 __all__ = [
-    "CredentialGranted",
+    "CredentialGiven",
     "CredentialHeld",
     "CredentialReach",
     "CredentialReachFailed",

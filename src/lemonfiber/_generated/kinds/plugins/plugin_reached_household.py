@@ -353,8 +353,8 @@ class ServiceMetrics(typing.TypedDict):
 
 
 class ServiceNetwork(typing.TypedDict):
-    """The network a service runs inside instead of its own, its filler's or a fence's, or the
-    sibling it carries out of the machine.
+    """The network a service runs inside instead of its own, its filler's, a fence's or the
+    egress guard's it fronts, or the sibling it carries out of the machine.
     """
 
     egress_for: typing.NotRequired[str | None]
@@ -364,6 +364,10 @@ class ServiceNetwork(typing.TypedDict):
     fenced: typing.NotRequired[bool]
     """Whether it fetches whatever address it is handed, and so runs inside a fence that
     refuses every private address.
+    """
+    fronted: typing.NotRequired[bool]
+    """Whether it runs inside the network of the egress guard it fronts, with none of its
+    own.
     """
     internal: typing.NotRequired[bool]
     """Whether it is held inside the stack, behind a fence passing only what is inside its
@@ -470,6 +474,7 @@ PluginInstalled = typing.TypedDict(
     {
         "contributions": typing.NotRequired[list[Contribution]],
         "declared": typing.NotRequired[PluginDeclaration],
+        "declined": typing.NotRequired[list[PluginGrant]],
         "description": typing.NotRequired[str | None],
         "forms": typing.NotRequired[list[str]],
         "from": typing.NotRequired[str],

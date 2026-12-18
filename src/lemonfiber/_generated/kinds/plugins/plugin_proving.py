@@ -18,6 +18,7 @@ from .expected import (
 )
 from .plugin_reached_household import PluginInstalled
 from ...shared.action import UndoReversal
+from ...shared.credential_grant_ended import CredentialGrantEnded
 from ...shared.instant import Instant
 from ...shared.plugin_constraint import PluginEvidence, PluginVerdict
 from ...shared.plugin_shape import PluginTaking
@@ -65,6 +66,12 @@ class PluginInstall(typing.TypedDict):
     A plugin's service that claims what the stack asks for is a candidate like any
     other, so installing it leaves the ask refused until somebody chooses — which is
     a change to what the stack does, and stated with the rest before it happens.
+    """
+    ended: typing.NotRequired[list[CredentialGrantEnded]]
+    """Every grant the act ended, or would end: of an update, one for what the new version
+    no longer asks or the operator declined; of either, one of any plugin whose service
+    is gone or passed over once it is made. Each says the plugin may still hold the
+    credential.
     """
     granting: list[PluginGranting]
     """Every credential of another service that would cross to the plugin, each approved
@@ -269,6 +276,11 @@ class PluginProving(typing.TypedDict):
 class PluginRemoval(typing.TypedDict):
     """What taking a plugin off the machine came to, or would come to."""
 
+    ended: typing.NotRequired[list[CredentialGrantEnded]]
+    """Every grant the removal ends, or would end: the plugin's own, and each another
+    plugin holds of a credential of one of its services; each says the plugin may still
+    hold the credential.
+    """
     interrupts: list[str]
     """Every service that stops when it goes, named before any of them does.
 

@@ -89,6 +89,7 @@ type SeedState = (
     | SeedStateWouldTakeBack
     | SeedStateObserved
     | SeedStateUnmatched
+    | SeedStateNotGranted
     | SeedStateSkipped
     | SeedStateFailed
     | SeedStateRefused
@@ -154,6 +155,22 @@ class SeedStateKept(typing.TypedDict):
     path: str
     """The edited configuration, as its upstream's configuration directory names it."""
     state: typing.Literal["kept"]
+
+
+class SeedStateNotGranted(typing.TypedDict):
+    """A third-party plugin's service asks for what another service fills, and the
+    connection would carry that service's credential, which the operator has not
+    granted the plugin: declined, or never asked of them because the filler came after
+    the plugin's install or replaced the one its grant was given for.
+
+    Settled, because no run changes it: the operator's grant does.
+    """
+
+    credential: str
+    """The setting the credential is held under, never its value."""
+    cure: str
+    """The command that grants it."""
+    state: typing.Literal["not-granted"]
 
 
 class SeedStateObserved(typing.TypedDict):
@@ -331,6 +348,7 @@ __all__ = [
     "SeedStateDrifted",
     "SeedStateFailed",
     "SeedStateKept",
+    "SeedStateNotGranted",
     "SeedStateObserved",
     "SeedStateRefused",
     "SeedStateRestarted",

@@ -24,6 +24,7 @@ type ActionName = typing.Literal[
     "companion-certificate",
     "companion-pair",
     "config-set",
+    "credentials-grant",
     "credentials-revoke",
     "cross-seed-prove",
     "cross-seed-search",
@@ -124,6 +125,7 @@ ACTIONS: typing.Final[typing.Mapping[ActionName, ActionDescribed]] = types.Mappi
         "companion-certificate": ActionDescribed(("password", "offer"), ("offer",), True),
         "companion-pair": ActionDescribed((), (), False),
         "config-set": ActionDescribed(("wait", "key", "value", "confirm"), ("confirm",), True),
+        "credentials-grant": ActionDescribed(("offer", "plugin", "credential"), ("offer",), True),
         "credentials-revoke": ActionDescribed(("offer", "plugin", "credential"), ("offer",), True),
         "cross-seed-prove": ActionDescribed((), (), True),
         "cross-seed-search": ActionDescribed((), (), True),
@@ -154,7 +156,9 @@ ACTIONS: typing.Final[typing.Mapping[ActionName, ActionDescribed]] = types.Mappi
         "playback-stats-backfill": ActionDescribed((), (), True),
         "playback-stats-prove": ActionDescribed((), (), True),
         "plugin-install": ActionDescribed(
-            ("offer", "source", "signers", "approved", "inputs"), ("offer", "approved"), True
+            ("offer", "source", "signers", "approved", "declined", "inputs"),
+            ("offer", "approved", "declined"),
+            True,
         ),
         "plugin-prove": ActionDescribed(("offer", "plugin"), ("offer",), True),
         "plugin-remove": ActionDescribed(("offer", "plugin"), ("offer",), True),
@@ -162,7 +166,9 @@ ACTIONS: typing.Final[typing.Mapping[ActionName, ActionDescribed]] = types.Mappi
             ("offer", "plugin", "recipe", "approved", "inputs"), ("offer", "approved"), True
         ),
         "plugin-update": ActionDescribed(
-            ("offer", "plugin", "source", "signers", "approved", "inputs"), ("offer", "approved"), True
+            ("offer", "plugin", "source", "signers", "approved", "declined", "inputs"),
+            ("offer", "approved", "declined"),
+            True,
         ),
         "pull": ActionDescribed(("forms",), (), True),
         "push-woken": ActionDescribed(("name", "id"), (), True),

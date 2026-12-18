@@ -13,7 +13,7 @@ from ..shared.signer import Signer
 
 @dataclasses.dataclass(frozen=True, kw_only=True, slots=True)
 class PluginUpdateAction(ActionRequest):
-    """The action `plugin-update`, with the arguments it is posted with. `approved` and `offer` carry the operator's yes."""
+    """The action `plugin-update`, with the arguments it is posted with. `approved`, `declined` and `offer` carry the operator's yes."""
 
     ACTION = "plugin-update"
 
@@ -40,6 +40,11 @@ class PluginUpdateAction(ActionRequest):
     """Every value a recipe would carry elsewhere that is approved, as `value@destination`,
     every privileged shape, as `shape@service`, and every credential granted to a
     plugin, as `setting@plugin`, exactly as the reading lists them.
+    """
+    declined: list[str] = dataclasses.field(default_factory=lambda: [])
+    """Every credential of another service a plugin's reading names that the operator
+    declines, as `setting@plugin`, exactly as the reading lists it: it does not cross,
+    and the install or update goes on without it.
     """
     inputs: list[str] = dataclasses.field(default_factory=lambda: [])
     """Every value the operator supplies for an input a recipe asks for, as `name=value`.
