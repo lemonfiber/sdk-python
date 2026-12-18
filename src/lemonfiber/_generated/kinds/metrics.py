@@ -14,6 +14,11 @@ from ..shared.proof import Proof
 class MetricsDashboardStanding(typing.TypedDict):
     """One dashboard generated from the stack, as it stands."""
 
+    address: typing.NotRequired[str | None]
+    """Where the web surface draws it, opened as it is: the address pairing material
+    carries, then `/metrics/<name>`. Absent where the surface has not been served
+    encrypted on the household network.
+    """
     drifted: bool
     """Whether its file was changed by hand, or is gone, since it was last written."""
     empty: typing.NotRequired[list[str]]
@@ -70,6 +75,8 @@ class MetricsReport(typing.TypedDict):
     """Where it stands."""
     targets: list[MetricsTarget]
     """Each service in the stack, scraped or unmonitored."""
+    unaddressed: typing.NotRequired[str | None]
+    """Why no dashboard carries an address, and how to serve the web surface so each does."""
 
 
 type MetricsState = typing.Literal["unconfigured", "healthy", "partial", "stale", "unconfigured-store"]
