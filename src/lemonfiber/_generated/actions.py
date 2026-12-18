@@ -44,6 +44,8 @@ type ActionName = typing.Literal[
     "internal-certificate-replace",
     "invite",
     "logs-export",
+    "metrics-prove",
+    "metrics-regenerate",
     "migrate-adopt",
     "migrate-beside",
     "migrate-import",
@@ -147,6 +149,8 @@ ACTIONS: typing.Final[typing.Mapping[ActionName, ActionDescribed]] = types.Mappi
             ("name", "libraries", "age_limit", "unrated", "confirm"), ("confirm",), True
         ),
         "logs-export": ActionDescribed(("forms", "services", "tail", "severity", "text"), (), True),
+        "metrics-prove": ActionDescribed((), (), True),
+        "metrics-regenerate": ActionDescribed((), (), True),
         "migrate-adopt": ActionDescribed(("confirm",), ("confirm",), True),
         "migrate-beside": ActionDescribed(("confirm",), ("confirm",), True),
         "migrate-import": ActionDescribed(("confirm",), ("confirm",), True),
