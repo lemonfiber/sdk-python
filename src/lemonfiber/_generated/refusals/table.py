@@ -22,6 +22,7 @@ from .host_codes import HOST
 from .key_codes import KEY
 from .life_codes import LIFE
 from .listed import ListedRefusal, RefusalCode
+from .metrics_codes import METRICS
 from .migrate_codes import MIGRATE
 from .notify_codes import NOTIFY
 from .pair_codes import PAIR
@@ -63,6 +64,7 @@ REFUSAL_CODES: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = types.
         **HOST,
         **KEY,
         **LIFE,
+        **METRICS,
         **MIGRATE,
         **NOTIFY,
         **PAIR,

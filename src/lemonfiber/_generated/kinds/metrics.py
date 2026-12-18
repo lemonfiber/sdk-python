@@ -8,6 +8,20 @@ and CI fails on any difference.
 import typing
 
 from ..shared.instant import Instant
+from ..shared.proof import Proof
+
+
+class MetricsDashboardStanding(typing.TypedDict):
+    """One dashboard generated from the stack, as it stands."""
+
+    drifted: bool
+    """Whether its file was changed by hand, or is gone, since it was last written."""
+    empty: typing.NotRequired[list[str]]
+    """Each of its panels that draws nothing from the store, by its title."""
+    name: str
+    """What it is named by."""
+    title: str
+    """What it is titled."""
 
 
 class MetricsEnvelope(typing.TypedDict):
@@ -20,11 +34,24 @@ class MetricsEnvelope(typing.TypedDict):
     kind: typing.Literal["metrics"]
 
 
+class MetricsRenderer(typing.TypedDict):
+    """The renderer settled in the stack."""
+
+    drifted: typing.NotRequired[list[str]]
+    """Each dashboard it held outside the generated ones, changed from them, or did not hold,
+    as its last proof found, by its name.
+    """
+    service: str
+    """The plugin filling `metrics.render`, by its id."""
+
+
 class MetricsReport(typing.TypedDict):
     """Where the metrics pipeline stands, and what a metrics command did with it."""
 
     bytes: int
     """The bytes the store holds."""
+    dashboards: list[MetricsDashboardStanding]
+    """Each dashboard generated from the stack."""
     hosted: bool
     """Whether this machine runs the scraper."""
     keep_days: int
@@ -33,8 +60,12 @@ class MetricsReport(typing.TypedDict):
     """The bytes the store is projected to hold: the bytes a day over the last seven days,
     over the days kept.
     """
+    proof: Proof
+    """Whether the pipeline works, as its last proof found."""
     rehearsed: bool
     """Whether this was a rehearsal: a scrape asked for scrapes nothing."""
+    renderer: typing.NotRequired[MetricsRenderer | None]
+    """The renderer, where one is settled."""
     state: MetricsState
     """Where it stands."""
     targets: list[MetricsTarget]
@@ -67,7 +98,9 @@ type TargetState = typing.Literal["up", "down", "unmonitored"]
 
 
 __all__ = [
+    "MetricsDashboardStanding",
     "MetricsEnvelope",
+    "MetricsRenderer",
     "MetricsReport",
     "MetricsState",
     "MetricsTarget",

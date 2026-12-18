@@ -39,6 +39,8 @@ from . import actions_household_handoff as _actions_household_handoff
 from . import actions_internal_certificate_replace as _actions_internal_certificate_replace
 from . import actions_invite as _actions_invite
 from . import actions_logs_export as _actions_logs_export
+from . import actions_metrics_prove as _actions_metrics_prove
+from . import actions_metrics_regenerate as _actions_metrics_regenerate
 from . import actions_migrate_adopt as _actions_migrate_adopt
 from . import actions_migrate_beside as _actions_migrate_beside
 from . import actions_migrate_import as _actions_migrate_import
@@ -122,6 +124,8 @@ from .actions_household_handoff import *
 from .actions_internal_certificate_replace import *
 from .actions_invite import *
 from .actions_logs_export import *
+from .actions_metrics_prove import *
+from .actions_metrics_regenerate import *
 from .actions_migrate_adopt import *
 from .actions_migrate_beside import *
 from .actions_migrate_import import *
@@ -206,6 +210,8 @@ __all__ += _actions_household_handoff.__all__
 __all__ += _actions_internal_certificate_replace.__all__
 __all__ += _actions_invite.__all__
 __all__ += _actions_logs_export.__all__
+__all__ += _actions_metrics_prove.__all__
+__all__ += _actions_metrics_regenerate.__all__
 __all__ += _actions_migrate_adopt.__all__
 __all__ += _actions_migrate_beside.__all__
 __all__ += _actions_migrate_import.__all__

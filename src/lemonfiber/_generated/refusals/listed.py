@@ -104,6 +104,8 @@ type RefusalCode = typing.Literal[
     "LIFE-16",
     "LIFE-3",
     "LIFE-4",
+    "METRICS-1",
+    "METRICS-2",
     "MIGRATE-1",
     "NOTIFY-1",
     "NOTIFY-10",
