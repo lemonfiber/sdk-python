@@ -339,7 +339,7 @@ ROUTES: typing.Final[tuple[Route, ...]] = (
     Route("DELETE", "/api/keys/{name}", True, ("keys",)),
     Route("GET", "/api/logs", False, ("job", "log")),
     Route("GET", "/api/metrics", False, ("metrics",)),
-    Route("GET", "/api/metrics/dashboards/{name}", False, ("metrics",)),
+    Route("GET", "/api/metrics/dashboards/{name}", False, ("metrics-dashboard",)),
     Route("GET", "/api/metrics/query/api/v1/label/{name}/values", False, ()),
     Route("GET", "/api/metrics/query/api/v1/labels", False, ()),
     Route("GET", "/api/metrics/query/api/v1/query", False, ()),

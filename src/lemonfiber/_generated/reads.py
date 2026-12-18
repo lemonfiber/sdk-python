@@ -40,7 +40,7 @@ class Read(enum.StrEnum):
     HELD_ID = "held/{id}"
     """Answers with `title`, for the `id` in its path; takes `member` and `defaults`."""
     METRICS_DASHBOARDS_NAME = "metrics/dashboards/{name}"
-    """Answers with `metrics`, for the `name` in its path; takes `range`."""
+    """Answers with `metrics-dashboard`, for the `name` in its path; takes `range`."""
     WATCHING = "watching"
     """Answers with `part-way`; takes `member` and `most`."""
     CHANNELS = "channels"
@@ -209,7 +209,9 @@ READS: typing.Final[typing.Mapping[Read, Readable]] = types.MappingProxyType(
         Read.HELD_ID: Readable(
             ("title",), (ReadParameter("member", False), ReadParameter("defaults", False)), ("id",)
         ),
-        Read.METRICS_DASHBOARDS_NAME: Readable(("metrics",), (ReadParameter("range", False),), ("name",)),
+        Read.METRICS_DASHBOARDS_NAME: Readable(
+            ("metrics-dashboard",), (ReadParameter("range", False),), ("name",)
+        ),
         Read.WATCHING: Readable(
             ("part-way",), (ReadParameter("member", False), ReadParameter("most", False))
         ),
