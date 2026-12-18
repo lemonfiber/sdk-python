@@ -465,6 +465,7 @@ PluginGranting = typing.TypedDict(
     "PluginGranting",
     {
         "approval": str,
+        "asks": typing.NotRequired[str | None],
         "credential": str,
         "for": str,
         "of": str,

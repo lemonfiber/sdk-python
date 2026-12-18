@@ -7,6 +7,7 @@ and CI fails on any difference.
 
 import typing
 
+from ..shared.credential_grant_ended import CredentialGrantEnded
 from ..shared.stack_move_taken import StackMoveTaken
 from ..shared.unfilled import Unfilled
 from ..shared.unvetted import Unvetted
@@ -91,6 +92,11 @@ class SubstitutionReport(typing.TypedDict):
     A run that only says what it would do writes nothing and reports the same
     answer, so the two are told apart here rather than by the caller remembering
     which flags it passed.
+    """
+    ended: typing.NotRequired[list[CredentialGrantEnded]]
+    """Every grant to a third-party plugin of the credential of a service the change passes
+    over, ended by it or on a reading that it would end; each says the plugin may still
+    hold the credential.
     """
     guards: typing.NotRequired[list[StackMoveTaken]]
     """Each of lemonfiber's own guards this act moved onto its plugin after its own

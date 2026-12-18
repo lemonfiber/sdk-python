@@ -172,7 +172,9 @@ PLUGIN: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = {
         "Raised when a third-party plugin declares a secret of another service that names no capability of its own it is for.",
     ),
     "PLUGIN-47": ListedRefusal(
-        "NO_GRANT", 404, "Raised when a grant asked to be revoked is not one the plugin holds."
+        "NO_GRANT",
+        404,
+        "Raised when a grant asked to be revoked is not one the plugin holds, or one asked to be given is not one it waits for.",
     ),
     "PLUGIN-48": ListedRefusal(
         "EARLIER_TAKEN",

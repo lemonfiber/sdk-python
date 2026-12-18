@@ -19,6 +19,7 @@ from . import actions_cleanup_prove as _actions_cleanup_prove
 from . import actions_companion_certificate as _actions_companion_certificate
 from . import actions_companion_pair as _actions_companion_pair
 from . import actions_config_set as _actions_config_set
+from . import actions_credentials_grant as _actions_credentials_grant
 from . import actions_credentials_revoke as _actions_credentials_revoke
 from . import actions_cross_seed_prove as _actions_cross_seed_prove
 from . import actions_cross_seed_search as _actions_cross_seed_search
@@ -101,6 +102,7 @@ from .actions_cleanup_prove import *
 from .actions_companion_certificate import *
 from .actions_companion_pair import *
 from .actions_config_set import *
+from .actions_credentials_grant import *
 from .actions_credentials_revoke import *
 from .actions_cross_seed_prove import *
 from .actions_cross_seed_search import *
@@ -184,6 +186,7 @@ __all__ += _actions_cleanup_prove.__all__
 __all__ += _actions_companion_certificate.__all__
 __all__ += _actions_companion_pair.__all__
 __all__ += _actions_config_set.__all__
+__all__ += _actions_credentials_grant.__all__
 __all__ += _actions_credentials_revoke.__all__
 __all__ += _actions_cross_seed_prove.__all__
 __all__ += _actions_cross_seed_search.__all__

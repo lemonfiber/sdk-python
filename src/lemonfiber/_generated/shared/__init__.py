@@ -19,6 +19,8 @@ from . import choosable as _choosable
 from . import code as _code
 from . import condition as _condition
 from . import conflict_report as _conflict_report
+from . import credential_grant_ended as _credential_grant_ended
+from . import credential_grant_state as _credential_grant_state
 from . import credential_taken as _credential_taken
 from . import criticality as _criticality
 from . import dashboard_protocol as _dashboard_protocol
@@ -92,6 +94,8 @@ from .choosable import *
 from .code import *
 from .condition import *
 from .conflict_report import *
+from .credential_grant_ended import *
+from .credential_grant_state import *
 from .credential_taken import *
 from .criticality import *
 from .dashboard_protocol import *
@@ -166,6 +170,8 @@ __all__ += _choosable.__all__
 __all__ += _code.__all__
 __all__ += _condition.__all__
 __all__ += _conflict_report.__all__
+__all__ += _credential_grant_ended.__all__
+__all__ += _credential_grant_state.__all__
 __all__ += _credential_taken.__all__
 __all__ += _criticality.__all__
 __all__ += _dashboard_protocol.__all__

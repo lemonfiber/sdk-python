@@ -33,6 +33,15 @@ def test_the_routes_are_generated_in_the_contracts_order_with_what_each_takes(tm
     )
 
 
+def test_a_route_deeper_than_a_read_whose_segment_joins_words_with_an_underscore_is_generated(
+    tmp_path: pathlib.Path,
+) -> None:
+    path = "/api/metrics/query/api/v1/query_range"
+    module = generated(tmp_path, {**artefact(PULL), "routes": [routed("GET", path, kinds=[])]})
+    routes = module.ROUTES
+    assert routes == (module.Route("GET", path, body=False, kinds=()),)
+
+
 def test_an_artefact_older_than_the_routes_generates_none(tmp_path: pathlib.Path) -> None:
     assert generated(tmp_path, artefact(PULL)).ROUTES == ()
 

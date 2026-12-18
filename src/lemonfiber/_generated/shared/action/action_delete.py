@@ -460,6 +460,7 @@ none.
 PluginGrant = typing.TypedDict(
     "PluginGrant",
     {
+        "asks": typing.NotRequired[str | None],
         "at": typing.NotRequired[Instant | None],
         "credential": str,
         "for": str,
