@@ -40,6 +40,8 @@ from .action_delete import (
     ActionUnsynced,
     ActionWithdraw,
 )
+from ..credential_grant_ended import CredentialGrantEnded
+from ..credential_grant_state import CredentialGranted
 
 
 type Action = (
@@ -117,6 +119,14 @@ class UndoReversal(typing.TypedDict):
     it is not empty: what went back, and what did not with the reason it did not.
     """
 
+    ended: typing.NotRequired[list[CredentialGrantEnded]]
+    """Every grant to a third-party plugin putting these changes back ended, or would end;
+    each says the plugin may still hold the credential.
+    """
+    given: typing.NotRequired[list[CredentialGranted]]
+    """Every grant to a third-party plugin putting these changes back gave again, or would
+    give again.
+    """
     left: list[UndoLeft]
     """What was not put back, each with the reason it was not.
 
