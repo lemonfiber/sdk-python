@@ -42,6 +42,8 @@ class WantedSetting(typing.TypedDict):
 
     choices: typing.NotRequired[list[str] | None]
     """The values it accepts, where it declares choices."""
+    description: typing.NotRequired[str | None]
+    """What it is for, where its manifest says."""
     kind: typing.Literal["setting"]
     setting: str
     """The setting."""
