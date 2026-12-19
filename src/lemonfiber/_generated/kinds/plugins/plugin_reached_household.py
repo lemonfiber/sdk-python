@@ -408,6 +408,10 @@ class ServiceSecretOf(typing.TypedDict):
 
     secret: str
     """The declared secret's name."""
+    within: typing.NotRequired[str | None]
+    """The URL the secret is written into, at the one `{secret}` in its user or password,
+    where the service reads it only inside a URL.
+    """
 
 
 class ServiceSetting(typing.TypedDict):
