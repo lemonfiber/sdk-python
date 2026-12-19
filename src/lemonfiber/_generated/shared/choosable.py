@@ -11,6 +11,8 @@ import typing
 class Choosable(typing.TypedDict):
     """One value a setting accepts."""
 
+    description: typing.NotRequired[str | None]
+    """What choosing it means, where its manifest, or the core for one of its own, says."""
     needs: dict[str, list[str]]
     """The values of other settings under which it is a choice: each setting with the
     values it has to hold one of, and none where it always is.

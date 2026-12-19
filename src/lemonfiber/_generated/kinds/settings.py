@@ -154,6 +154,8 @@ class SettingRead(typing.TypedDict):
     """What the core reads while no value is recorded, for one of the core's own settings
     that holds anything then; a service's setting has its manifest's on each reader.
     """
+    description: typing.NotRequired[str | None]
+    """What it is for, where its manifest, or the core for one of its own, says."""
     environment: typing.NotRequired[str | None]
     """The environment file's key it is held under, where it is held there."""
     name: str

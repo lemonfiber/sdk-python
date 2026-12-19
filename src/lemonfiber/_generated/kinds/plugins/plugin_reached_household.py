@@ -7,19 +7,7 @@ and CI fails on any difference.
 
 import typing
 
-from .expected import (
-    Contribution,
-    Expect,
-    PluginAsking,
-    PluginBuiltOn,
-    PluginDeclaration,
-    PluginRecipe,
-    PluginRequest,
-    ServiceConstant,
-)
-from ...shared.action import PluginGrant
-from ...shared.based import Vouch
-from ...shared.instant import Instant
+from .expected import Expect, PluginAsking, PluginBuiltOn, PluginRequest, ServiceConstant
 from ...shared.plugin_shape import PluginShape
 
 
@@ -419,6 +407,8 @@ class ServiceSetting(typing.TypedDict):
 
     default: ServiceConstant
     """What is written while the operator has recorded no value."""
+    description: typing.NotRequired[str | None]
+    """What the setting is for, in the operator's words, where this reference says."""
     needs: typing.NotRequired[dict[str, list[ServiceConstant]]]
     """The values of other settings under which it is written."""
     one_of: typing.NotRequired[list[SettingChoice] | None]
@@ -460,8 +450,21 @@ type ServiceValue = ServiceConstant | ServiceSetting | ServiceUrlOf | ServiceSec
 """One environment variable's value."""
 
 
-type SettingChoice = ServiceConstant | SettingChoiceNeeding
+type SettingChoice = ServiceConstant | SettingChoiceNeeding | SettingChoiceDescribed
 """One value a setting accepts."""
+
+
+class SettingChoiceDescribed(typing.TypedDict):
+    """One value that says what it is for, a choice only where `needs` is met where it names
+    any setting.
+    """
+
+    description: str
+    """What choosing it means, in the operator's words."""
+    needs: typing.NotRequired[dict[str, list[ServiceConstant]]]
+    """What it is a choice under; nothing where it always is."""
+    value: ServiceConstant
+    """The value."""
 
 
 class SettingChoiceNeeding(typing.TypedDict):
@@ -473,35 +476,6 @@ class SettingChoiceNeeding(typing.TypedDict):
     """What they are choices under."""
     values: list[ServiceConstant]
     """The values."""
-
-
-PluginInstalled = typing.TypedDict(
-    "PluginInstalled",
-    {
-        "contributions": typing.NotRequired[list[Contribution]],
-        "declared": typing.NotRequired[PluginDeclaration],
-        "declined": typing.NotRequired[list[PluginGrant]],
-        "description": typing.NotRequired[str | None],
-        "forms": typing.NotRequired[list[str]],
-        "from": typing.NotRequired[str],
-        "granted": typing.NotRequired[list[PluginGrant]],
-        "images": typing.NotRequired[list[Vouch]],
-        "installed_at": typing.NotRequired[Instant | None],
-        "manifest": typing.NotRequired[str],
-        "name": typing.NotRequired[str | None],
-        "plugin": str,
-        "provides": typing.NotRequired[list[str]],
-        "recipes": typing.NotRequired[list[PluginRecipe]],
-        "request_proofs": typing.NotRequired[list[PluginRequestProof]],
-        "revision": typing.NotRequired[str],
-        "run_proofs": typing.NotRequired[list[PluginRunProof]],
-        "services": list[PluginPlaced],
-        "signed": typing.NotRequired[str],
-        "tree": typing.NotRequired[str],
-        "version": str,
-    },
-)
-"""One plugin's install, as it was decided."""
 
 
 ServiceMount = typing.TypedDict(
@@ -516,7 +490,6 @@ ServiceMount = typing.TypedDict(
 
 
 __all__ = [
-    "PluginInstalled",
     "PluginPlaced",
     "PluginReached",
     "PluginReachedHousehold",
@@ -546,5 +519,6 @@ __all__ = [
     "ServiceUserModeWritten",
     "ServiceValue",
     "SettingChoice",
+    "SettingChoiceDescribed",
     "SettingChoiceNeeding",
 ]

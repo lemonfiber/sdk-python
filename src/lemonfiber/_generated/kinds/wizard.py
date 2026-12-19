@@ -28,6 +28,8 @@ class GuardQuestionChoice(typing.TypedDict):
     """Every value it accepts, each with what it is a choice under."""
     default: typing.NotRequired[str | None]
     """What it holds where it is left unanswered."""
+    description: typing.NotRequired[str | None]
+    """What it is for, where its manifest says."""
     setting: str
     """The setting."""
 
@@ -48,6 +50,8 @@ class GuardQuestionValue(typing.TypedDict):
     """A setting's value, which only the operator holds."""
 
     asks: typing.Literal["value"]
+    description: typing.NotRequired[str | None]
+    """What it is for, where its manifest says."""
     needs: dict[str, list[str]]
     """The values of other settings under which it is asked."""
     setting: str
