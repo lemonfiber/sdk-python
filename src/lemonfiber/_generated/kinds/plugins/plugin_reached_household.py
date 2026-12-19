@@ -304,6 +304,8 @@ class ServiceFields(typing.TypedDict):
     """
     env: typing.NotRequired[dict[str, ServiceValue]]
     """Its environment."""
+    joins: typing.NotRequired[list[str]]
+    """The other services of its plugin it shares the plugin's one network with."""
     mem_limit_mib: typing.NotRequired[int | None]
     """Its memory ceiling."""
     metrics: typing.NotRequired[ServiceMetrics | None]
