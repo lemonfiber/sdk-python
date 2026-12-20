@@ -21,7 +21,9 @@ class ConfigSetAction(ActionRequest):
     key: str | None = None
     """The configuration key to change."""
     value: str | None = None
-    """What to change the key to, written as exactly itself."""
+    """What to change the key to, or the value a secret is entered with, written as
+    exactly itself and never where it is debugged.
+    """
     confirm: bool = False
     """Whether a cost the action would incur was agreed to in advance."""
     dry_run: bool = False

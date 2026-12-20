@@ -70,6 +70,7 @@ from . import actions_run as _actions_run
 from . import actions_search as _actions_search
 from . import actions_seed as _actions_seed
 from . import actions_settings_clear as _actions_settings_clear
+from . import actions_settings_secret as _actions_settings_secret
 from . import actions_settings_set as _actions_settings_set
 from . import actions_space as _actions_space
 from . import actions_spoke as _actions_spoke
@@ -155,6 +156,7 @@ from .actions_run import *
 from .actions_search import *
 from .actions_seed import *
 from .actions_settings_clear import *
+from .actions_settings_secret import *
 from .actions_settings_set import *
 from .actions_space import *
 from .actions_spoke import *
@@ -241,6 +243,7 @@ __all__ += _actions_run.__all__
 __all__ += _actions_search.__all__
 __all__ += _actions_seed.__all__
 __all__ += _actions_settings_clear.__all__
+__all__ += _actions_settings_secret.__all__
 __all__ += _actions_settings_set.__all__
 __all__ += _actions_space.__all__
 __all__ += _actions_spoke.__all__
