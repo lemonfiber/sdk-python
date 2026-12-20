@@ -8,6 +8,7 @@ and CI fails on any difference.
 import typing
 
 from ..shared.credential_grant_state import CredentialGranted
+from ..shared.credential_reach import Propagation
 from ..shared.value_origin import ValueOrigin
 
 
@@ -24,38 +25,6 @@ class CredentialGiven(typing.TypedDict):
     """The plugin's services that read the credential, restarted once it is handed over."""
     unrestarted: typing.NotRequired[str | None]
     """Why its services did not restart, where they did not."""
-
-
-type CredentialReach = CredentialReachUpdated | CredentialReachPending | CredentialReachFailed
-"""How far a rotation reached one consumer."""
-
-
-class CredentialReachFailed(typing.TypedDict):
-    """It could not be updated. Named rather than dropped, because a consumer left
-    holding the old value is the failure this list exists to surface.
-    """
-
-    detail: str
-    """Why it could not be."""
-    reach: typing.Literal["failed"]
-
-
-class CredentialReachPending(typing.TypedDict):
-    """It will hold the replacement once one more thing happens, and that thing is
-    named. A consumer reading the value out of a container's environment has it
-    fixed at the moment the container was created, so recording a new one is
-    only half of reaching it.
-    """
-
-    detail: str
-    """What still has to happen, written as the command that does it."""
-    reach: typing.Literal["pending"]
-
-
-class CredentialReachUpdated(typing.TypedDict):
-    """It now holds the replacement."""
-
-    reach: typing.Literal["updated"]
 
 
 class CredentialRevoked(typing.TypedDict):
@@ -132,15 +101,6 @@ class Inventory(typing.TypedDict):
 
 type Origin = typing.Literal["operator", "service", "lemonfiber"]
 """Who produced a credential, which decides what can be done about it."""
-
-
-class Propagation(typing.TypedDict):
-    """One consumer, and how far the rotation reached it."""
-
-    consumer: str
-    """What authenticates with the credential."""
-    reach: CredentialReach
-    """How far the rotation reached it."""
 
 
 class Protection(typing.TypedDict):
@@ -313,16 +273,11 @@ without the change being visible in review.
 __all__ = [
     "CredentialGiven",
     "CredentialHeld",
-    "CredentialReach",
-    "CredentialReachFailed",
-    "CredentialReachPending",
-    "CredentialReachUpdated",
     "CredentialRevoked",
     "CredentialState",
     "CredentialsEnvelope",
     "Inventory",
     "Origin",
-    "Propagation",
     "Protection",
     "Revealed",
     "Rotation",

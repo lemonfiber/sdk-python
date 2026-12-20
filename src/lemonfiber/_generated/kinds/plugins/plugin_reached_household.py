@@ -238,6 +238,17 @@ class ServiceCertificate(typing.TypedDict):
     """The host names it is made out to."""
 
 
+class ServiceChecked(typing.TypedDict):
+    """The command the engine runs inside a service's container to say it is up, and how
+    long a failing run does not count against it once it starts.
+    """
+
+    command: list[str]
+    """The program inside its image, then each argument, each a literal."""
+    start_s: int
+    """How long, in seconds, a failing run does not count against it once it starts."""
+
+
 class ServiceEgress(typing.TypedDict):
     """The hosts outside the machine a service reaches, and the only ones."""
 
@@ -280,6 +291,8 @@ class ServiceFields(typing.TypedDict):
     """The arguments its image's own entrypoint is handed, in order."""
     certificate: typing.NotRequired[ServiceCertificate | None]
     """The certificate lemonfiber makes for it, where it declares one."""
+    checked: typing.NotRequired[ServiceChecked | None]
+    """The command the engine runs inside it to say it is up, where its health is one."""
     config_ro: typing.NotRequired[bool]
     """Whether its configuration directory is read-only."""
     container_hostname: typing.NotRequired[str | None]
@@ -501,6 +514,7 @@ __all__ = [
     "RecordedWith",
     "Schedule",
     "ServiceCertificate",
+    "ServiceChecked",
     "ServiceEgress",
     "ServiceEgressHost",
     "ServiceEgressOpens",

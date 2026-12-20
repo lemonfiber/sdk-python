@@ -7,6 +7,7 @@ and CI fails on any difference.
 
 import typing
 
+from ..shared.credential_reach import Propagation
 from ..shared.setting_report import SettingReport, Validation
 from ..shared.stance import Stance
 
@@ -43,6 +44,10 @@ class ConfigReport(typing.TypedDict):
     front door. Stated for a change that is only staged as well as one that
     landed, since the moment before it happens is the moment it is worth reading.
     Absent for a read, and for a change to a setting nobody catalogued a cost for.
+    """
+    consumers: typing.NotRequired[list[Propagation]]
+    """Every consumer of the credential a landed change replaced, and how far the change
+    reached it. Empty where the change replaced no credential that is handed on.
     """
     decisions: list[DecisionReport]
     """Every answer setup writes, in the catalogue's order, whether or not anything holds
