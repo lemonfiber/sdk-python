@@ -422,11 +422,6 @@ class PanelVpnReady(typing.TypedDict):
     panel: typing.Literal["ready"]
 
 
-class PanelVpnUnavailableData(typing.TypedDict):
-    reason: str
-    """Why the panel could not be filled, in the operator's terms."""
-
-
 class Queue(typing.TypedDict):
     """One curator's queue, and how much of it is stuck."""
 
@@ -489,6 +484,10 @@ class Vpn(typing.TypedDict):
     """The tunnel's exit address as the outside world sees it."""
     forwarded_port: typing.NotRequired[int | None]
     """The port the provider forwards, where forwarding is on."""
+    guard_unasked: typing.NotRequired[str | None]
+    """Why the egress guard could not be asked whether its tunnel is up, where it could
+    not: the exit above was then read without its answer.
+    """
 
 
 __all__ = [
@@ -540,7 +539,6 @@ __all__ = [
     "PanelStorageUnavailableData",
     "PanelVpnPending",
     "PanelVpnReady",
-    "PanelVpnUnavailableData",
     "Queue",
     "Storage",
     "Transfer",
