@@ -13,6 +13,23 @@ SETTING: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = {
     "SETTING-1": ListedRefusal(
         "NO_SUCH_SETTING", 404, "Raised where nothing in this stack reads a setting by the name given."
     ),
+    "SETTING-11": ListedRefusal(
+        "NO_SUCH_SECRET",
+        404,
+        "Raised where no installed service's environment names a secret by the name given.",
+    ),
+    "SETTING-12": ListedRefusal(
+        "NOT_ENTERED",
+        400,
+        "Raised where the secret named is not one the operator enters: lemonfiber mints it, a recipe keeps it, or it is a credential granted from another service.",
+    ),
+    "SETTING-13": ListedRefusal("SECRET_HELD", 409, "Raised where the secret named already holds a value."),
+    "SETTING-14": ListedRefusal("NOT_WAITED_FOR", 409, "Raised where no service waits for the secret named."),
+    "SETTING-15": ListedRefusal(
+        "UNWRITABLE_SECRET",
+        400,
+        "Raised where a secret's value entered is empty or spans more than one line.",
+    ),
     "SETTING-2": ListedRefusal(
         "A_SECRET", 400, "Raised where the name given is a secret's, which this command never writes."
     ),

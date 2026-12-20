@@ -63,6 +63,23 @@ class ReaderDefault(typing.TypedDict):
     """The variable it is read into."""
 
 
+class SecretEntered(typing.TypedDict):
+    """A secret the operator entered for a service waiting for it, never with its value."""
+
+    held: bool
+    """Whether a value is held now: false only on a rehearsal, which keeps nothing."""
+    restarts: list[str]
+    """Every running service that reads it, restarted to read it."""
+    secret: str
+    """The secret, as the settings read names it."""
+    starts: list[str]
+    """Every service held back that it starts, having given the last thing it waited for."""
+    unrestarted: typing.NotRequired[str | None]
+    """Why the services it restarts or starts were not, where they were not."""
+    whose: Owner
+    """Whose it is."""
+
+
 type SecretFrom = typing.Literal["operator", "recipe", "granted", "minted"]
 """Where a secret's value came from."""
 
@@ -183,6 +200,10 @@ class SettingsReport(typing.TypedDict):
 
     change: typing.NotRequired[SettingChange | None]
     """The change asked for, where one was."""
+    entered: typing.NotRequired[SecretEntered | None]
+    """The secret the operator entered, where this answers one entered, never with its
+    value.
+    """
     guards: typing.NotRequired[list[StackMoveTaken]]
     """Each of lemonfiber's own guards this act moved onto its plugin after its own
     change, or on a reading would move, for good and with no yes of its own; one it
@@ -223,6 +244,7 @@ __all__ = [
     "OwnerNamespace",
     "Reader",
     "ReaderDefault",
+    "SecretEntered",
     "SecretFrom",
     "SecretRead",
     "SettingChange",
