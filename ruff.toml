@@ -11,9 +11,6 @@
 target-version = "py314"
 line-length = 110
 
-# A byte-identical copy of the spec's shared gate, linted where it is maintained.
-extend-exclude = ["scripts/no_open_codeql_alert.py"]
-
 [lint]
 select = ["ALL", "E", "W", "F", "B", "I", "SIM", "UP", "RUF", "EXE", "FURB", "ISC"]
 

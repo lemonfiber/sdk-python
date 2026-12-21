@@ -14,7 +14,6 @@ from scripts.line_cap import LineCapError, line_cap, lines_in
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PACKAGE = ROOT / "src" / "lemonfiber"
 GENERATED = PACKAGE / "_generated"
-SHARED_GATE = ROOT / "scripts" / "no_open_codeql_alert.py"
 
 TRANSPORTS = {
     "aiohttp": PACKAGE / "_aio",
@@ -41,8 +40,8 @@ SUPPRESSIONS = re.compile(r"#\s*(type:\s*ignore|pyright:|noqa|pragma:\s*no\s*(co
 
 
 def python_files(*roots: pathlib.Path) -> list[pathlib.Path]:
-    """Return every Python file under these roots but the shared gate's copy."""
-    return sorted(path for root in roots for path in root.rglob("*.py") if path != SHARED_GATE)
+    """Return every Python file under these roots."""
+    return sorted(path for root in roots for path in root.rglob("*.py"))
 
 
 def imported(path: pathlib.Path) -> set[str]:

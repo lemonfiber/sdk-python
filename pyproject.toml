@@ -48,7 +48,6 @@ package = false
 
 [tool.pyright]
 include = ["src", "tests", "scripts"]
-exclude = ["scripts/no_open_codeql_alert.py"]
 pythonVersion = "3.14"
 typeCheckingMode = "strict"
 reportUnnecessaryTypeIgnoreComment = "error"
@@ -68,10 +67,7 @@ filterwarnings = ["error"]
 [tool.coverage.run]
 branch = true
 # The scripts are measured as the package is: SonarQube Cloud analyses both.
-# `no_open_codeql_alert.py` is the spec's shared gate, byte-identical to its
-# home copy, and measured and analysed there.
 source = ["src/lemonfiber", "scripts"]
-omit = ["scripts/no_open_codeql_alert.py"]
 
 [tool.coverage.report]
 fail_under = 100
