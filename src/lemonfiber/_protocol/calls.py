@@ -82,11 +82,15 @@ class Call:
 
 @dataclass(frozen=True, slots=True)
 class Answer:
-    """One answer, as every transport hands it back: header names lower-cased."""
+    """One answer, as every transport hands it back: header names lower-cased.
+
+    Its body may carry a session's token or a minted key and its headers a
+    session's cookie, so neither is shown when the answer is printed.
+    """
 
     status: int
-    headers: Mapping[str, str]
-    body: bytes
+    headers: Mapping[str, str] = field(repr=False)
+    body: bytes = field(repr=False)
 
 
 def received(status: int, headers: Mapping[str, str], body: bytes) -> Answer:

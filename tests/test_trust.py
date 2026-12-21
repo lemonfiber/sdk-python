@@ -26,9 +26,10 @@ from lemonfiber import (
     Read,
     SyncClient,
     UnreachableError,
+    UnreadableResponseError,
     admit_async,
 )
-from lemonfiber._protocol import calls
+from lemonfiber._protocol import answers, calls
 from lemonfiber.address import resolve
 from tests.conftest import PRINTED
 from tests.drivers import admitted, connect, opened_session
@@ -482,6 +483,22 @@ def test_a_call_shows_nothing_of_its_credential() -> None:
     call = calls.with_credential(calls.read_call(Read.STATUS, None), Credential(PRINTED))
     assert PRINTED not in repr(call)
     assert PRINTED not in str(call)
+
+
+def test_an_answer_shows_nothing_of_its_headers_or_its_body() -> None:
+    answer = calls.received(200, {"Set-Cookie": PRINTED}, f'{{"token": "{PRINTED}"}}'.encode())
+    assert repr(answer) == str(answer) == "Answer(status=200)"
+    assert (answer.headers, answer.body) == ({"set-cookie": PRINTED}, f'{{"token": "{PRINTED}"}}'.encode())
+
+
+def test_a_traceback_showing_its_variables_shows_nothing_of_an_answer() -> None:
+    answer = calls.received(200, {"Set-Cookie": PRINTED}, PRINTED.encode())
+    with pytest.raises(UnreadableResponseError) as refused:
+        answers.picture_of(answer)
+    shown = "".join(traceback.TracebackException.from_exception(refused.value, capture_locals=True).format())
+    assert "in picture_of" in shown
+    assert shown.count("answer = Answer(status=200)") == 2
+    assert PRINTED not in shown
 
 
 def test_the_door_takes_a_callers_session(stack: Stack) -> None:
