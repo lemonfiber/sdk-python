@@ -11,6 +11,9 @@ artefact the single file `contract/web-api.contract.json` holds: each kind and
 each action carrying under `$defs` every definition it reaches, and every reference spelled
 `#/$defs/<Name>`. The same contract in either layout is the same artefact, so it
 generates the same files.
+
+The request bodies the index names under `bodies` are not read: what a door that
+is no action is sent is written by hand, and nothing is generated from them.
 """
 
 import json

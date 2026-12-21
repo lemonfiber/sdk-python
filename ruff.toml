@@ -38,6 +38,9 @@ exclude = ["src/lemonfiber/_generated/**"]
 # The one subprocess the compatibility check starts: git, found on the path,
 # asked for the messages of commits this repository already holds.
 "scripts/backward_compat.py" = ["S603"]
+# An answer is pickled and read back in one test: what is unpickled is what the
+# test itself pickled.
+"tests/test_hiding.py" = ["S301"]
 
 [lint.pydocstyle]
 convention = "pep257"

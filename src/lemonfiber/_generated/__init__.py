@@ -8,6 +8,7 @@ and CI fails on any difference.
 from . import actions as _actions
 from . import bodies as _bodies
 from . import envelope as _envelope
+from . import hidden as _hidden
 from . import key_callable as _key_callable
 from . import kinds as _kinds
 from . import narrowing as _narrowing
@@ -19,6 +20,7 @@ from . import shared as _shared
 from .actions import *
 from .bodies import *
 from .envelope import *
+from .hidden import *
 from .key_callable import *
 from .kinds import *
 from .narrowing import *
@@ -31,6 +33,7 @@ __all__: list[str] = []
 __all__ += _actions.__all__
 __all__ += _bodies.__all__
 __all__ += _envelope.__all__
+__all__ += _hidden.__all__
 __all__ += _key_callable.__all__
 __all__ += _kinds.__all__
 __all__ += _narrowing.__all__

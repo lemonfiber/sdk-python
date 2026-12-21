@@ -11,7 +11,7 @@ from scripts.contract_generator.refused import refuse
 from scripts.contract_generator.spelling import pascal
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping, Sequence
+    from collections.abc import Collection, Mapping, Sequence
 
     from scripts.contract_generator.artefact import ByKey, Routed, Served
 
@@ -65,6 +65,29 @@ def envelope_module(kinds: Sequence[str]) -> Module:
         body,
         names,
         {KINDS_PACKAGE: set(envelopes)},
+    )
+
+
+def hidden_module(secrets: Mapping[str, Collection[str]]) -> Module:
+    """Return the module naming the properties each kind marks secret, by the kinds that mark one."""
+    marked = [
+        f"    {json.dumps(kind)}: frozenset({{{', '.join(json.dumps(key) for key in sorted(secrets[kind]))}}}),"
+        for kind in sorted(secrets)
+    ]
+    body = [
+        "",
+        "HIDDEN: typing.Final[typing.Mapping[Kind, frozenset[str]]] = types.MappingProxyType({",
+        *marked,
+        "})",
+        '"""Each kind carrying a secret, to the name of every property marked as one, wherever in the kind it sits."""',
+    ]
+    return Module(
+        ("hidden",),
+        "The properties each kind marks secret, whose values are left out of what it is printed as.",
+        body,
+        ["HIDDEN"],
+        {("envelope",): {"Kind"}},
+        standard=("types", "typing"),
     )
 
 
