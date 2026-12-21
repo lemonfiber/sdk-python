@@ -8,6 +8,7 @@ and CI fails on any difference.
 import dataclasses
 
 from ..actions import ActionRequest
+from ..shared.curator_id import CuratorId
 
 
 @dataclasses.dataclass(frozen=True, kw_only=True, slots=True)
@@ -20,7 +21,7 @@ class SubtitlesFetchAction(ActionRequest):
     """The media type a quality choice applies to, or the one item a subtitle fetch is for
     is filed as.
     """
-    item_id: int | None = None
+    item_id: CuratorId | None = None
     """The curator's own id for the one item a subtitle fetch is for, as the subtitles read
     lists each item missing a language, filed as the media type beside it; every item
     missing a wanted language where absent.

@@ -24,6 +24,7 @@ from . import credential_grant_state as _credential_grant_state
 from . import credential_reach as _credential_reach
 from . import credential_taken as _credential_taken
 from . import criticality as _criticality
+from . import curator_id as _curator_id
 from . import dashboard_protocol as _dashboard_protocol
 from . import device_key_backing as _device_key_backing
 from . import disposition as _disposition
@@ -48,6 +49,8 @@ from . import obstacle as _obstacle
 from . import pairing as _pairing
 from . import pinned as _pinned
 from . import plugin_constraint as _plugin_constraint
+from . import plugin_evidence as _plugin_evidence
+from . import plugin_proving as _plugin_proving
 from . import plugin_shape as _plugin_shape
 from . import policy as _policy
 from . import problem as _problem
@@ -100,6 +103,7 @@ from .credential_grant_state import *
 from .credential_reach import *
 from .credential_taken import *
 from .criticality import *
+from .curator_id import *
 from .dashboard_protocol import *
 from .device_key_backing import *
 from .disposition import *
@@ -124,6 +128,8 @@ from .obstacle import *
 from .pairing import *
 from .pinned import *
 from .plugin_constraint import *
+from .plugin_evidence import *
+from .plugin_proving import *
 from .plugin_shape import *
 from .policy import *
 from .problem import *
@@ -177,6 +183,7 @@ __all__ += _credential_grant_state.__all__
 __all__ += _credential_reach.__all__
 __all__ += _credential_taken.__all__
 __all__ += _criticality.__all__
+__all__ += _curator_id.__all__
 __all__ += _dashboard_protocol.__all__
 __all__ += _device_key_backing.__all__
 __all__ += _disposition.__all__
@@ -201,6 +208,8 @@ __all__ += _obstacle.__all__
 __all__ += _pairing.__all__
 __all__ += _pinned.__all__
 __all__ += _plugin_constraint.__all__
+__all__ += _plugin_evidence.__all__
+__all__ += _plugin_proving.__all__
 __all__ += _plugin_shape.__all__
 __all__ += _policy.__all__
 __all__ += _problem.__all__

@@ -8,6 +8,7 @@ and CI fails on any difference.
 import typing
 
 from ..shared.choosable import Choosable
+from ..shared.plugin_proving import PluginProving
 from ..shared.stack_move_taken import StackMoveTaken
 from ..shared.unvetted import Unvetted
 from ..shared.waiting import Waiting
@@ -68,14 +69,28 @@ class SecretEntered(typing.TypedDict):
 
     held: bool
     """Whether a value is held now: false only on a rehearsal, which keeps nothing."""
+    proved: list[PluginProving]
+    """Each proof owed a service it starts, with what asking it came to."""
     restarts: list[str]
     """Every running service that reads it, restarted to read it."""
     secret: str
     """The secret, as the settings read names it."""
     starts: list[str]
     """Every service held back that it starts, having given the last thing it waited for."""
+    stopped: list[str]
+    """Every service it started that was stopped again because a proof owed it did not
+    hold.
+    """
+    unasked: typing.NotRequired[str | None]
+    """Why the proofs owed the services it started could not be asked, or what they came to
+    could not be kept, where it could not.
+    """
     unrestarted: typing.NotRequired[str | None]
     """Why the services it restarts or starts were not, where they were not."""
+    unstopped: list[Unstopped]
+    """Every service it started that a proof owed it did not hold for and that could not
+    be stopped again, each with why.
+    """
     whose: Owner
     """Whose it is."""
 
@@ -91,6 +106,8 @@ class SettingChange(typing.TypedDict):
     """What this reading names itself, part by part."""
     applied: bool
     """Whether it was written."""
+    proved: list[PluginProving]
+    """Each proof owed a service it starts, with what asking it came to."""
     regenerates: list[str]
     """Every service whose entry the change regenerates."""
     restarts: list[str]
@@ -101,8 +118,20 @@ class SettingChange(typing.TypedDict):
     """Every service held back that the change starts, having given the last thing it
     waited for.
     """
+    stopped: list[str]
+    """Every service it started that was stopped again because a proof owed it did not
+    hold.
+    """
+    unasked: typing.NotRequired[str | None]
+    """Why the proofs owed the services it started could not be asked, or what they came to
+    could not be kept, where it could not.
+    """
     unrestarted: typing.NotRequired[str | None]
     """Why the services it restarts were not restarted, where they were not."""
+    unstopped: list[Unstopped]
+    """Every service it started that a proof owed it did not hold for and that could not
+    be stopped again, each with why.
+    """
     waiting: list[Waiting]
     """The services held back once the change is made, each with what it waits for."""
 
@@ -225,6 +254,17 @@ class SettingsReport(typing.TypedDict):
     """
 
 
+class Unstopped(typing.TypedDict):
+    """A service an act started that a proof owed it did not hold for, left running because it
+    could not be stopped again.
+    """
+
+    because: str
+    """Why it could not be stopped."""
+    service: str
+    """The service."""
+
+
 SecretRead = typing.TypedDict(
     "SecretRead",
     {
@@ -257,4 +297,5 @@ __all__ = [
     "SettingRead",
     "SettingsEnvelope",
     "SettingsReport",
+    "Unstopped",
 ]

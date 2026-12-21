@@ -7,6 +7,7 @@ and CI fails on any difference.
 
 import typing
 
+from ..shared.curator_id import CuratorId
 from ..shared.episode_numbers import EpisodeNumbers
 from ..shared.instant import Instant
 from ..shared.media_kind import MediaKind
@@ -78,7 +79,7 @@ class CleanupEvidence(typing.TypedDict):
 class CleanupFile(typing.TypedDict):
     """One file a candidate removes."""
 
-    id: int
+    id: CuratorId
     """The curator's id for it."""
     path: str
     """Where it is, as the curator holds it."""
@@ -143,7 +144,7 @@ class CleanupTitle(typing.TypedDict):
     """Each candidate of it, one file each."""
     curator: str
     """The curator filing it, by its service id."""
-    id: int
+    id: CuratorId
     """The curator's id for it."""
     kind: MediaKind
     """The kind of media it is."""
