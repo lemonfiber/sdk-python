@@ -10,7 +10,18 @@ import typing
 
 from .envelope import Kind
 
-HIDDEN: typing.Final[typing.Mapping[Kind, frozenset[str]]] = types.MappingProxyType({})
+HIDDEN: typing.Final[typing.Mapping[Kind, frozenset[str]]] = types.MappingProxyType(
+    {
+        "admission": frozenset({"token"}),
+        "grant": frozenset({"token"}),
+        "invitation": frozenset({"decline", "join"}),
+        "key-claim": frozenset({"link"}),
+        "minted-key": frozenset({"secret"}),
+        "play": frozenset({"stream_from"}),
+        "sign-in-code": frozenset({"code", "waiting"}),
+        "tuned": frozenset({"direct", "transcoded"}),
+    }
+)
 """Each kind carrying a secret, to the name of every property marked as one, wherever in the kind it sits."""
 
 

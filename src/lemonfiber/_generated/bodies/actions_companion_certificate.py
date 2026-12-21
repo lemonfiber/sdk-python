@@ -16,7 +16,7 @@ class CompanionCertificateAction(ActionRequest):
 
     ACTION = "companion-certificate"
 
-    password: str | None = None
+    password: str | None = dataclasses.field(default=None, repr=False)
     """The operator password, given again with a yes that asks for it."""
     offer: str | None = None
     """What was read before answering — the offer a repair's yes was read in, the

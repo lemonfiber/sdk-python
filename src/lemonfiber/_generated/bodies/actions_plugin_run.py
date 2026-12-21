@@ -31,7 +31,7 @@ class PluginRunAction(ActionRequest):
     every privileged shape, as `shape@service`, and every credential granted to a
     plugin, as `setting@plugin`, exactly as the reading lists them.
     """
-    inputs: list[str] = dataclasses.field(default_factory=lambda: [])
+    inputs: list[str] = dataclasses.field(default_factory=lambda: [], repr=False)
     """Every value the operator supplies for an input a recipe asks for, as `name=value`.
     What follows the `=` may be a secret, and is never repeated back.
     """

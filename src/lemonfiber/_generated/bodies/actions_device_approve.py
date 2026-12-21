@@ -16,7 +16,7 @@ class DeviceApproveAction(ActionRequest):
 
     ACTION = "device-approve"
 
-    code: str | None = None
+    code: str | None = dataclasses.field(default=None, repr=False)
     """The code another device's own app shows, which a member approves for their own
     account.
     """
