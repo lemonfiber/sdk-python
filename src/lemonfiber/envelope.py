@@ -5,6 +5,7 @@ import json
 from typing import TYPE_CHECKING, Final, TypeIs, cast
 
 from lemonfiber._generated import CONTRACT_API_VERSION, KINDS, Envelope, Kind, KindNarrowing
+from lemonfiber._hiding import hiding
 from lemonfiber.problems import (
     ApiVersionMismatchError,
     UnexpectedKindError,
@@ -23,7 +24,8 @@ def read_envelope(document: object) -> Envelope:
     """Read a decoded document as an envelope, typed by its kind.
 
     The version is checked before anything else is read: an answer in a version
-    this package does not speak is refused whole, naming both versions.
+    this package does not speak is refused whole, naming both versions. An object
+    holding a value the contract marks secret is printed without that value.
     """
     if not is_document(document):
         msg = "it is not an envelope"
@@ -43,7 +45,7 @@ def read_envelope(document: object) -> Envelope:
         raise UnreadableResponseError(msg)
     if not is_known(document):
         raise UnknownKindError(kind)
-    return document
+    return hiding(document)
 
 
 def is_document(value: object) -> TypeIs[Mapping[str, object]]:

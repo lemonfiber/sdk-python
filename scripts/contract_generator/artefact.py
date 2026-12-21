@@ -28,6 +28,9 @@ INLINE = "#/$defs/"
 ANNOTATIONS = frozenset({"description", "title", "default", "examples", "$comment"})
 """Keywords that describe a schema without constraining what it matches."""
 
+MARK = "x-lemonfiber-secret"
+"""The mark a property or an action's argument carries, as true, where its value is a secret."""
+
 KIND = re.compile(r"^[a-z][a-z0-9_-]*$")
 """A kind, as the core spells one: `front-door`."""
 
@@ -121,7 +124,7 @@ def ambiguous(node: object, path: str) -> Iterator[str]:
     named = object_of(node)
     if named is None:
         return
-    constraints = sorted(key for key in named if key != "$ref" and key not in ANNOTATIONS)
+    constraints = sorted(key for key in named if key not in {"$ref", MARK, *ANNOTATIONS})
     if "$ref" in named and constraints:
         yield f"{path} ({', '.join(constraints)})"
     for key, value in named.items():

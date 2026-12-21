@@ -155,6 +155,14 @@ an envelope to the kind you expect, and raises `UnexpectedKindError` for any
 other. Every shape the contract describes is importable from
 `lemonfiber.contract`.
 
+The contract marks each property whose value is a secret, such as a token or a
+key. An answer holding one is printed and logged with `(hidden)` in its place,
+and an action's request is printed without its marked arguments. Everything else
+hands the value over as it is: reading it by its key, `json.dumps`, `.items()`,
+`.values()`, a request's `arguments()`, and a plain dict built with `dict(...)`,
+`{**...}` or `|`. Printing what any of these returns shows it. `HIDDEN`,
+importable from `lemonfiber.contract`, names the marked properties of each kind.
+
 Some reads are not a single envelope. `logs` takes the `services` and `forms` to
 narrow to and how many of the latest lines to answer with (`tail`), and answers
 with a `LogEnvelope` a line, refusing a line of any other kind. `bundle` answers

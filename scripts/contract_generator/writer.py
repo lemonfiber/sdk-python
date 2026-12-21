@@ -7,11 +7,12 @@ import re
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, cast
 
-from scripts.contract_generator.actions import DRY_RUN, NAMED, REQUEST
+from scripts.contract_generator.actions import DRY_RUN, NAMED, REQUEST, ROUTE
 from scripts.contract_generator.artefact import (
     ANNOTATIONS,
     DIALECT,
     INLINE,
+    MARK,
     array_of,
     as_list,
     as_map,
@@ -19,6 +20,7 @@ from scripts.contract_generator.artefact import (
     object_of,
 )
 from scripts.contract_generator.layout import ticked
+from scripts.contract_generator.marks import every_mark_read, misplaced, unmarked
 from scripts.contract_generator.refused import ArtefactRefusedError, refuse
 from scripts.contract_generator.shapes import Field, Shape, class_lines
 from scripts.contract_generator.spelling import docstring, is_field_name, literal, pascal
@@ -76,6 +78,7 @@ OWNED = {
     "Kind": "the name of every kind the server may send",
     "KINDS": "the set of every kind the server may send",
     "Envelope": "the union of every kind's envelope",
+    "HIDDEN": "each kind carrying a secret, to the properties it marks as one",
     "KindNarrowing": "the signature that narrows an envelope to one kind",
     "RefusalCode": "every code a refusal may carry",
     "ListedRefusal": "what the contract says of one refusal code",
@@ -107,11 +110,23 @@ def spelled_value(value: object) -> str:
     return json.dumps(value)
 
 
-def defaulted(value: object) -> str:
-    """Write a field's default: the value itself, or a factory for a list or an object, so no two requests share one."""
-    if array_of(value) is None and object_of(value) is None:
-        return spelled_value(value)
-    return f"dataclasses.field(default_factory=lambda: {spelled_value(value)})"
+def defaulted(node: Mapping[str, object], *, secret: bool) -> str:
+    """Write what follows a request field's annotation: its default, and that its representation leaves out a secret.
+
+    A list or an object is defaulted by a factory, so no two requests share one.
+    """
+    options: list[str] = []
+    if "default" in node:
+        value = node["default"]
+        if array_of(value) is not None or object_of(value) is not None:
+            options.append(f"default_factory=lambda: {spelled_value(value)}")
+        elif secret:
+            options.append(f"default={spelled_value(value)}")
+        else:
+            return f" = {spelled_value(value)}"
+    if secret:
+        options.append("repr=False")
+    return f" = dataclasses.field({', '.join(options)})" if options else ""
 
 
 def joined(node: dict[str, object], origin: str) -> dict[str, object]:
@@ -152,6 +167,10 @@ class Writer:
     """Each definition already emitted: the kind carrying it and its canonical JSON."""
     within: list[str] = field(default_factory=list[str])
     """The definitions being written, innermost last: a shape written inside one is carried as it is."""
+    secrets: dict[str, set[str]] = field(default_factory=dict[str, set[str]])
+    """Each kind carrying a property marked secret, to the name of every such property."""
+    read: set[int] = field(default_factory=set[int])
+    """The identity of every schema whose secret mark was read."""
 
     def carriers(self) -> frozenset[str]:
         """Return the kinds carrying what is being written now: the innermost definition's, or the kind's own."""
@@ -190,8 +209,10 @@ class Writer:
             return name
         self.shared[name] = (self.kind, canonical)
         self.within.append(name)
-        self.declare(name, schema, f"`{name}`, defined by `{self.kind}`")
+        origin = f"`{name}`, defined by `{self.kind}`"
+        self.declare(name, schema, origin)
         self.within.pop()
+        every_mark_read(schema, origin, self.read)
         return name
 
     def declare(self, name: str, schema: object, origin: str) -> None:
@@ -213,6 +234,8 @@ class Writer:
         node = object_of(schema)
         if node is None:
             refuse(f"{origin} is {json.dumps(schema)}, which is not a schema this generator reads")
+        if MARK in node:
+            refuse(misplaced(origin))
         unread = sorted(set(node) - UNDERSTOOD)
         if unread:
             refuse(f"{origin} uses {', '.join(unread)}, which this generator does not read")
@@ -252,7 +275,10 @@ class Writer:
         fields: list[Field] = []
         for key in sorted(properties):
             where = f"{origin} property `{key}`"
-            prop = self.node(properties[key], where)
+            schema, secret = self.marking(properties[key], where)
+            if secret:
+                self.conceal(key, where)
+            prop = self.node(schema, where)
             said = prop.get("description")
             fields.append(
                 Field(
@@ -263,6 +289,23 @@ class Writer:
                 ),
             )
         return fields
+
+    def marking(self, schema: object, origin: str) -> tuple[object, bool]:
+        """Return a property's or an argument's schema without its secret mark, and whether it is a secret, noting it read."""
+        self.read.add(id(schema))
+        return unmarked(schema, origin)
+
+    def conceal(self, key: str, origin: str) -> None:
+        """Record a property marked secret for every kind carrying it, refusing one an action's argument carries."""
+        carriers = self.carriers()
+        posted = sorted(one for one in carriers if one.startswith(f"{ROUTE}/"))
+        if posted:
+            refuse(
+                f"{misplaced(origin)}: {posted[0]} is posted with it inside an argument, "
+                "and a request leaves only whole arguments out of what it is printed as",
+            )
+        for carrier in carriers:
+            self.secrets.setdefault(carrier, set()).add(key)
 
     def annotation(self, node: Mapping[str, object], name: str, origin: str) -> str:
         """Return the Python type a schema describes, naming any object it holds inline after `name`."""
@@ -379,6 +422,7 @@ class Writer:
                 annotation = f"typing.NotRequired[{annotation}]"
             lines.append(f"    {key}: {annotation}")
         self.shapes[name] = Shape(name, origin, lines, frozenset({self.kind}), annotations)
+        every_mark_read({key: value for key, value in schema.items() if key != "$defs"}, origin, self.read)
 
     def request(self, described: Described) -> None:
         """Write the request an action is posted with: each argument a field, defaulted as the contract defaults it."""
@@ -399,12 +443,12 @@ class Writer:
         annotations = [REQUEST]
         for argument in described.arguments:
             where = f"{origin} argument `{argument.name}`"
-            node = self.node(argument.schema, where)
+            schema, secret = self.marking(argument.schema, where)
+            node = self.node(schema, where)
             annotation = self.annotation(node, name + pascal(argument.name), where)
             annotations.append(annotation)
             spelled = f"{argument.name}_" if keyword.iskeyword(argument.name) else argument.name
-            default = f" = {defaulted(node['default'])}" if "default" in node else ""
-            lines.append(f"    {spelled}: {annotation}{default}")
+            lines.append(f"    {spelled}: {annotation}{defaulted(node, secret=secret)}")
             said = node.get("description")
             if isinstance(said, str):
                 lines.extend(docstring(said, "    "))
@@ -412,3 +456,4 @@ class Writer:
             lines.extend([f"    {DRY_RUN}: bool = False", *docstring(REHEARSING, "    ")])
         self.claim(name, origin, lines, annotations)
         self.shapes[name].standard = ("dataclasses",)
+        every_mark_read([argument.schema for argument in described.arguments], origin, self.read)

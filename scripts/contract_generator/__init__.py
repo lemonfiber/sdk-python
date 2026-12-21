@@ -28,6 +28,7 @@ from scripts.contract_generator.artefact import (
 )
 from scripts.contract_generator.formatting import Formatter
 from scripts.contract_generator.layout import Layout
+from scripts.contract_generator.marks import no_mark_beside_the_schemas
 from scripts.contract_generator.modules import OUT, Module, index
 from scripts.contract_generator.refused import ArtefactRefusedError, refuse
 from scripts.contract_generator.spelling import pascal
@@ -37,6 +38,7 @@ from scripts.contract_generator.tables import (
     REFUSALS_PACKAGE,
     SHARED_PACKAGE,
     envelope_module,
+    hidden_module,
     key_callable_module,
     narrowing_module,
     reads_module,
@@ -71,6 +73,7 @@ def generate(
     except LineCapError as undeclared:
         refuse(str(undeclared))
     checked(artefact, stamp)
+    no_mark_beside_the_schemas(artefact)
     kinds = kinds_of(artefact)
     refusals = refusals_of(artefact)
     callable_by_key = key_callable_of(artefact)
@@ -102,6 +105,7 @@ def generate(
             writer.definition(name)
         writer.envelope(kinds[kind])
     write_requests(writer, actions)
+    tables.append(hidden_module(writer.secrets))
 
     formatter = Formatter(ROOT / "ruff.toml")
     placed = {name: table.path for table in tables for name in table.names}
@@ -119,6 +123,7 @@ def generate(
     members = [
         ("actions",),
         ("envelope",),
+        ("hidden",),
         ("key_callable",),
         KINDS_PACKAGE,
         ("narrowing",),
