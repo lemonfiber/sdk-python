@@ -7,6 +7,7 @@ and CI fails on any difference.
 
 import typing
 
+from ..credential_grant_state import GrantOwner
 from ..curator_id import CuratorId
 from ..instant import Instant
 
@@ -465,11 +466,12 @@ PluginGrant = typing.TypedDict(
         "at": typing.NotRequired[Instant | None],
         "credential": str,
         "for": str,
-        "of": str,
+        "of": typing.NotRequired[str | None],
+        "owner": typing.NotRequired[GrantOwner],
     },
 )
-"""A credential of another service the operator granted a third-party plugin, named by
-the setting it is held under and never by its value.
+"""A credential the operator granted a third-party plugin, another service's or the
+operator's own, named by the setting it is held under and never by its value.
 """
 
 

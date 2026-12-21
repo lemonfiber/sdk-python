@@ -224,6 +224,7 @@ type WizardStep = typing.Literal[
     "vpn",
     "data-location",
     "credentials",
+    "indexer-protocol",
     "provider",
     "service-user",
     "library",

@@ -11,7 +11,11 @@ from .instant import Instant
 
 
 type CredentialGrantState = typing.Literal["granted", "waiting"]
-"""Whether a credential of another service crosses to a third-party plugin."""
+"""Whether a credential crosses to a third-party plugin."""
+
+
+type GrantOwner = typing.Literal["service", "operator"]
+"""Whose credential a grant carries, as every surface reads it."""
 
 
 CredentialGranted = typing.TypedDict(
@@ -21,17 +25,19 @@ CredentialGranted = typing.TypedDict(
         "at": typing.NotRequired[Instant | None],
         "credential": str,
         "for": str,
-        "of": str,
+        "of": typing.NotRequired[str | None],
+        "owner": GrantOwner,
         "plugin": str,
         "state": CredentialGrantState,
     },
 )
-"""A credential of another service granted to a third-party plugin, named by the setting it
-is held under and never by its value.
+"""A credential granted to a third-party plugin, another service's or the operator's own,
+named by the setting it is held under and never by its value.
 """
 
 
 __all__ = [
     "CredentialGrantState",
     "CredentialGranted",
+    "GrantOwner",
 ]
