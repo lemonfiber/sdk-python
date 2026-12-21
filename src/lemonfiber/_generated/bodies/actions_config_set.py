@@ -20,7 +20,7 @@ class ConfigSetAction(ActionRequest):
     """Whether anything still downloading is let finish before the stop."""
     key: str | None = None
     """The configuration key to change."""
-    value: str | None = None
+    value: str | None = dataclasses.field(default=None, repr=False)
     """What to change the key to, or the value a secret is entered with, written as
     exactly itself and never where it is debugged.
     """

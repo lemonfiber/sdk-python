@@ -110,6 +110,11 @@ minimum-score = 100
 # marked breaking; every other break fails.
 accepted = [
   { symbol = "lemonfiber._generated.routes.ROUTES", kind = "attribute-changed-value", reason = "The contract at 22e85311 no longer holds it as it was." },
+  { symbol = "lemonfiber._generated.bodies.actions_companion_certificate.CompanionCertificateAction.password", kind = "attribute-changed-value", reason = "The contract at 01a79a1b no longer holds it as it was." },
+  { symbol = "lemonfiber._generated.bodies.actions_config_set.ConfigSetAction.value", kind = "attribute-changed-value", reason = "The contract at 01a79a1b no longer holds it as it was." },
+  { symbol = "lemonfiber._generated.bodies.actions_device_approve.DeviceApproveAction.code", kind = "attribute-changed-value", reason = "The contract at 01a79a1b no longer holds it as it was." },
+  { symbol = "lemonfiber._generated.bodies.actions_play.PlayAction.pass_", kind = "attribute-changed-value", reason = "The contract at 01a79a1b no longer holds it as it was." },
+  { symbol = "lemonfiber._generated.bodies.actions_settings_secret.SettingsSecretAction.value", kind = "attribute-changed-value", reason = "The contract at 01a79a1b no longer holds it as it was." },
 ]
 
 [tool.lemonfiber.line-cap]

@@ -46,7 +46,7 @@ class PluginUpdateAction(ActionRequest):
     declines, as `setting@plugin`, exactly as the reading lists it: it does not cross,
     and the install or update goes on without it.
     """
-    inputs: list[str] = dataclasses.field(default_factory=lambda: [])
+    inputs: list[str] = dataclasses.field(default_factory=lambda: [], repr=False)
     """Every value the operator supplies for an input a recipe asks for, as `name=value`.
     What follows the `=` may be a secret, and is never repeated back.
     """

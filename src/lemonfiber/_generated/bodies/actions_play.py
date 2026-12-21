@@ -26,7 +26,7 @@ class PlayAction(ActionRequest):
     title a member asks for, by the identifier their search listed it under, the wake a
     phone confirms, or the cleanup plan the operator applies, by the id drawing it answered.
     """
-    pass_: str | None = None
+    pass_: str | None = dataclasses.field(default=None, repr=False)
     """The pass a browser holds, handed back for a new one around the same session."""
     dry_run: bool = False
     """Whether to rehearse: write nothing, and answer with what the action would do."""

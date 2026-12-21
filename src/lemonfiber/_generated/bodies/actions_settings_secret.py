@@ -20,7 +20,7 @@ class SettingsSecretAction(ActionRequest):
     """The secret a value is entered for, as the settings read and a service held back
     name it.
     """
-    value: str | None = None
+    value: str | None = dataclasses.field(default=None, repr=False)
     """What to change the key to, or the value a secret is entered with, written as
     exactly itself and never where it is debugged.
     """
