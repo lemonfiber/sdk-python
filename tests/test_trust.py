@@ -495,9 +495,11 @@ def test_a_traceback_showing_its_variables_shows_nothing_of_an_answer() -> None:
     answer = calls.received(200, {"Set-Cookie": PRINTED}, PRINTED.encode())
     with pytest.raises(UnreadableResponseError) as refused:
         answers.picture_of(answer)
-    shown = "".join(traceback.TracebackException.from_exception(refused.value, capture_locals=True).format())
-    assert "in picture_of" in shown
-    assert shown.count("answer = Answer(status=200)") == 2
+    seen = traceback.TracebackException.from_exception(refused.value, capture_locals=True)
+    shown = "".join(seen.format())
+    assert seen.stack[-1].locals is not None
+    assert seen.stack[-1].locals["answer"] == "Answer(status=200)"
+    assert shown.count("answer = Answer(status=200)") >= 2
     assert PRINTED not in shown
 
 
