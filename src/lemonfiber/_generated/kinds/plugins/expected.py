@@ -8,6 +8,7 @@ and CI fails on any difference.
 import typing
 
 from ...shared.apis import Apis
+from ...shared.credential_grant_state import GrantOwner
 from ...shared.disruptive import DoctorVerdict, Finding
 from ...shared.plugin_constraint import PluginConstraint
 from ...shared.problem import StepCame
@@ -468,7 +469,8 @@ PluginGranting = typing.TypedDict(
         "asks": typing.NotRequired[str | None],
         "credential": str,
         "for": str,
-        "of": str,
+        "of": typing.NotRequired[str | None],
+        "owner": GrantOwner,
     },
 )
 """One credential that would cross to a plugin, as the reading states it."""

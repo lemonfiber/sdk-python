@@ -107,6 +107,7 @@ type DecisionKey = typing.Literal[
     "VPN_PROVIDER",
     "INDEXER_URL",
     "INDEXER_APIKEY",
+    "INDEXER_PROTOCOL",
     "USENET_HOST",
     "USENET_PORT",
     "USENET_USER",
