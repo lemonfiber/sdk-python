@@ -7,7 +7,8 @@ and CI fails on any difference.
 
 import typing
 
-from ..shared.plugin_constraint import PluginEvidence, PluginVerdict
+from ..shared.plugin_constraint import PluginVerdict
+from ..shared.plugin_evidence import PluginEvidence
 from ..shared.violation import Violation
 
 

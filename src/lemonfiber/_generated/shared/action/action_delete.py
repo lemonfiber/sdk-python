@@ -7,6 +7,7 @@ and CI fails on any difference.
 
 import typing
 
+from ..curator_id import CuratorId
 from ..instant import Instant
 
 
@@ -119,7 +120,7 @@ class ActionRegrab(typing.TypedDict):
     """The kind of media the curator files it as."""
     release: str
     """The release's fingerprint."""
-    title: int
+    title: CuratorId
     """The curator's id for the title."""
 
 

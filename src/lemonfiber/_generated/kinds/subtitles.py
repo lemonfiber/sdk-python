@@ -128,8 +128,8 @@ class SubtitledItem(typing.TypedDict):
 
     episode: typing.NotRequired[EpisodeNumbers | None]
     """The one episode of it meant, from minor 2; none for the whole title."""
-    id: int
-    """The curator's own id for it."""
+    id: str | int
+    """The curator's own id for it, as text from minor 3."""
     which: MediaKind
     """The kind of video it is filed as."""
 

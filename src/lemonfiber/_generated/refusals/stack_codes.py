@@ -32,6 +32,11 @@ STACK: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = {
         409,
         "Raised where a start names a service declaring egress no egress can be written for.",
     ),
+    "STACK-19": ListedRefusal(
+        "SERVICE_OWED",
+        409,
+        "Raised where a start or a restart names a service held back until a proof owed it holds.",
+    ),
     "STACK-2": ListedRefusal(
         "STACK_UNUSABLE", 500, "Raised when a manifest is readable and this build cannot use it."
     ),
