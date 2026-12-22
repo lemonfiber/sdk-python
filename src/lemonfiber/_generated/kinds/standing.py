@@ -7,6 +7,8 @@ and CI fails on any difference.
 
 import typing
 
+from ..shared.member_act import MemberAct
+
 
 type PlayOrigin = str
 """The origin a browser plays a title from, as a content security policy names it:
@@ -30,6 +32,10 @@ class StackStanding(typing.TypedDict):
     stack: typing.NotRequired[str | None]
     """The stack's own identifier, the one pairing material carries; absent where this
     machine has nowhere to keep one.
+    """
+    stalled: list[MemberAct]
+    """Each of a household member's own acts a service carrying a mark stalls, by the core
+    capability it fills, until the mark is cleared.
     """
     switched_off: list[str]
     """Each setting a command is refused without that is off on this machine."""

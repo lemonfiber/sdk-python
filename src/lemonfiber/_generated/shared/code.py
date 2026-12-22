@@ -1,5 +1,5 @@
 # Copyright (c) 2026 NightWorksIO
-"""The shapes `dashboard`, `doctor`, `error`, `held`, `household`, `part-way`, `play`, `playing`, `plugins`, `title` and `tuned` all carry.
+"""The shapes `capabilities`, `dashboard`, `doctor`, `error`, `held`, `household`, `part-way`, `play`, `playing`, `plugins`, `title` and `tuned` all carry.
 
 Generated from the contract vendored in `contract/`. Do not edit: `just generate` rewrites it,
 and CI fails on any difference.
