@@ -7,6 +7,9 @@ and CI fails on any difference.
 
 import typing
 
+from ..shared.member_act import MemberAct
+from ..shared.obstacle import Obstacle
+
 
 class Capabilities(typing.TypedDict):
     """Every capability this stack has, by the path its request is served at."""
@@ -22,6 +25,11 @@ class Capabilities(typing.TypedDict):
     alike: what tells two credentials apart from two stacks. Never the address or the
     certificate, which re-pairing exists to change. Absent only where this machine
     has nowhere to keep one.
+    """
+    stalled: typing.NotRequired[list[StalledAct]]
+    """Each of a household member's own acts not working right now because a service it
+    needs carries a mark, told in the household's words; absent to every other
+    credential, and while no mark stalls an act this member may do.
     """
 
 
@@ -47,9 +55,21 @@ guessing a member from a missing read would guess wrong the day that read moves.
 """
 
 
+class StalledAct(typing.TypedDict):
+    """One of a household member's own acts not working right now, and what they are told."""
+
+    act: MemberAct
+    """The act."""
+    obstacle: Obstacle
+    """That it is not working right now and whoever runs the house has been told, with
+    what the member can do, in the household's words.
+    """
+
+
 __all__ = [
     "Capabilities",
     "CapabilitiesEnvelope",
     "CapabilityState",
     "CredentialScope",
+    "StalledAct",
 ]

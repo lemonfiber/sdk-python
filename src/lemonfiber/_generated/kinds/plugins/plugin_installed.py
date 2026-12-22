@@ -25,6 +25,7 @@ from ...shared.based import Vouch
 from ...shared.credential_grant_ended import CredentialGrantEnded
 from ...shared.instant import Instant
 from ...shared.plugin_evidence import PluginEvidence
+from ...shared.plugin_mark import PluginMark
 from ...shared.plugin_proving import PluginProving
 from ...shared.plugin_shape import PluginTaking
 from ...shared.reaches import Wired
@@ -463,6 +464,7 @@ PluginInstalled = typing.TypedDict(
         "images": typing.NotRequired[list[Vouch]],
         "installed_at": typing.NotRequired[Instant | None],
         "manifest": typing.NotRequired[str],
+        "marked": typing.NotRequired[list[PluginMark]],
         "name": typing.NotRequired[str | None],
         "owed": typing.NotRequired[list[str]],
         "plugin": str,

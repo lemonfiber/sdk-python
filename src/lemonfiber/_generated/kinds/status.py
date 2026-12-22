@@ -9,6 +9,7 @@ import typing
 
 from ..shared.condition import Condition
 from ..shared.filtered import Filtered
+from ..shared.plugin_mark import PluginMark
 from ..shared.run_health import ScheduledService
 from ..shared.service import Service, ServiceState
 from ..shared.waiting import Waiting
@@ -100,6 +101,14 @@ class StatusReport(typing.TypedDict):
     """
     forms: list[str]
     """The forms asked about; empty means the whole stack was."""
+    marked: list[PluginMark]
+    """Each mark a proof owed a service that did not hold left on it, those left running
+    first: whether the service was stopped again or left running and why, with each
+    such proof and what it came to.
+
+    Beside the services, as what waits is, because a service stopped again may have no
+    container to be listed by.
+    """
     scheduled: list[ScheduledService]
     """Each run-and-exit service, with how its last run ended.
 

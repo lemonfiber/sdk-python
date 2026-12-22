@@ -41,6 +41,7 @@ from . import key_purpose as _key_purpose
 from . import line as _line
 from . import media_kind as _media_kind
 from . import medium as _medium
+from . import member_act as _member_act
 from . import move_offered as _move_offered
 from . import moved_report as _moved_report
 from . import news_kind as _news_kind
@@ -50,6 +51,7 @@ from . import pairing as _pairing
 from . import pinned as _pinned
 from . import plugin_constraint as _plugin_constraint
 from . import plugin_evidence as _plugin_evidence
+from . import plugin_mark as _plugin_mark
 from . import plugin_proving as _plugin_proving
 from . import plugin_shape as _plugin_shape
 from . import policy as _policy
@@ -120,6 +122,7 @@ from .key_purpose import *
 from .line import *
 from .media_kind import *
 from .medium import *
+from .member_act import *
 from .move_offered import *
 from .moved_report import *
 from .news_kind import *
@@ -129,6 +132,7 @@ from .pairing import *
 from .pinned import *
 from .plugin_constraint import *
 from .plugin_evidence import *
+from .plugin_mark import *
 from .plugin_proving import *
 from .plugin_shape import *
 from .policy import *
@@ -200,6 +204,7 @@ __all__ += _key_purpose.__all__
 __all__ += _line.__all__
 __all__ += _media_kind.__all__
 __all__ += _medium.__all__
+__all__ += _member_act.__all__
 __all__ += _move_offered.__all__
 __all__ += _moved_report.__all__
 __all__ += _news_kind.__all__
@@ -209,6 +214,7 @@ __all__ += _pairing.__all__
 __all__ += _pinned.__all__
 __all__ += _plugin_constraint.__all__
 __all__ += _plugin_evidence.__all__
+__all__ += _plugin_mark.__all__
 __all__ += _plugin_proving.__all__
 __all__ += _plugin_shape.__all__
 __all__ += _policy.__all__
