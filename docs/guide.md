@@ -317,7 +317,9 @@ async with client.events() as stream:
   `Last-Event-ID` header can carry (`stream.last_event_id`). It waits the
   reconnection time the stream asked for with `retry` (`stream.reconnection_time`),
   or one second where it asked for none, and twice as long after each failure
-  where that is longer, and raises `StreamLostError` after five failures in a row.
+  where that is longer, but never more than 30 seconds
+  (`StreamLimits(longest_wait=...)`), and raises `StreamLostError` after five
+  failures in a row.
 - `client.events(last_event_id=...)` resumes from an id kept from an earlier
   stream; one a header cannot carry raises `IdUnsendableError` before anything is
   sent.

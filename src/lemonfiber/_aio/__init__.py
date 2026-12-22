@@ -273,7 +273,8 @@ class AsyncClient:
         is reopened from the last event it carried, waiting `first_wait` seconds
         and twice as long after each failure, and `StreamLostError` is raised once
         `reconnects` attempts in a row have failed. A stream that asked for a
-        longer reconnection time is waited that long.
+        longer reconnection time is waited that long. No wait is longer than
+        `limits.longest_wait`, 30 seconds by default.
 
         The first opening resumes from `last_event_id` where one is given, and
         raises `IdUnsendableError` at once where a header cannot carry it. The

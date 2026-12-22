@@ -39,8 +39,8 @@ RECONNECTS_ALLOWED: Final = 5
 FIRST_WAIT: Final = 1.0
 """Seconds before the first attempt to reopen a broken stream; each failed attempt doubles it."""
 
-LONGEST_WAIT: Final = 30.0
-"""The most seconds an attempt to reopen waits."""
+LONGEST_WAIT: Final = DEFAULT_LIMITS.longest_wait
+"""The most seconds an attempt to reopen waits, unless the limits a stream is followed within say otherwise."""
 
 OPENED: Final = HTTPStatus.OK
 """The status the stream opens with."""
@@ -195,16 +195,18 @@ class Following:
 
         The wait is the reconnection time the stream asked for, or this
         follower's own where that is longer: `first_wait`, doubled after each
-        failure in a row, up to `LONGEST_WAIT`.
+        failure in a row. It is never longer than the limits' `longest_wait`,
+        `LONGEST_WAIT` by default.
 
         Raises `StreamLostError` once more openings in a row have failed than are allowed.
         """
         self._failures += 1
         if self._failures > self._reconnects:
             raise StreamLostError(self._reconnects)
-        own = min(self._first_wait * 2 ** (self._failures - 1), LONGEST_WAIT)
+        own = self._first_wait * 2 ** (self._failures - 1)
         asked = self.reconnection_time
-        return own if asked is None else max(asked, own)
+        wanted = own if asked is None else max(asked, own)
+        return min(wanted, self._limits.longest_wait)
 
     def held(self) -> dict[str, Live | Stale]:
         """Return the last value of each kind the stream carried, and whether it is still current."""

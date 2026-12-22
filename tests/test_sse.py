@@ -83,7 +83,12 @@ def test_a_carriage_return_and_line_feed_split_across_chunks_end_one_line() -> N
 
 def test_the_limits_are_sixteen_mib_a_line_and_an_event_and_thirty_two_held() -> None:
     assert SIXTEEN_MIB == 16 * 1024 * 1024
-    assert StreamLimits() == StreamLimits(line=SIXTEEN_MIB, event=SIXTEEN_MIB, held=2 * SIXTEEN_MIB)
+    assert StreamLimits() == StreamLimits(
+        line=SIXTEEN_MIB,
+        event=SIXTEEN_MIB,
+        held=2 * SIXTEEN_MIB,
+        longest_wait=30.0,
+    )
 
 
 def test_an_event_may_be_megabytes() -> None:

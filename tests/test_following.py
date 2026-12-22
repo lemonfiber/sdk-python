@@ -207,3 +207,18 @@ def test_every_opening_is_read_within_the_limits_given() -> None:
     following.opened()
     with pytest.raises(LineTooLongError):
         following.heard(b"data: x\n\n")
+
+
+def test_the_longest_reconnection_time_a_stream_may_ask_for_waits_the_longest_wait() -> None:
+    following = follower(Clock())
+    following.heard(b"retry: 9007199254740991\n\n")
+    assert following.reconnection_time == 9007199254740.991
+    assert following.retry() == LONGEST_WAIT == 30.0
+
+
+def test_the_longest_wait_the_caller_sets_bounds_the_asked_wait_and_the_followers_own() -> None:
+    following = follower(Clock(), reconnects=3, first_wait=4.0)
+    following.resume(None, StreamLimits(longest_wait=5.0))
+    assert [following.retry() for _ in range(3)] == [4.0, 5.0, 5.0]
+    following.heard(b"retry: 9007199254740991\n\n")
+    assert following.retry() == 5.0

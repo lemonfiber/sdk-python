@@ -39,7 +39,7 @@ ENCODING: Final = "utf-8"
 
 @dataclass(frozen=True, slots=True)
 class StreamLimits:
-    """The most bytes of the stream held: in one line, in one event's data, and at once."""
+    """What a stream may make its reader do: the most bytes it holds, and the longest it waits to reopen."""
 
     line: int = SIXTEEN_MIB
     """The most bytes one line may hold, its end not counted."""
@@ -47,6 +47,8 @@ class StreamLimits:
     """The most bytes one event's data may hold, its lines joined with a line feed."""
     held: int = 2 * SIXTEEN_MIB
     """The most bytes held at once: the line being read, and the data and name of the event being gathered."""
+    longest_wait: float = 30.0
+    """The most seconds waited before a broken stream is reopened, whatever reconnection time the stream asked for."""
 
 
 DEFAULT_LIMITS: Final = StreamLimits()
