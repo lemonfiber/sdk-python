@@ -13,6 +13,10 @@ from ..shared.violation import Violation
 class Failed(typing.TypedDict):
     """A service none of whose recordings was written, and why."""
 
+    asked: list[str]
+    """Each request each stand-in it reached was asked, oldest first, scrubbed, with every
+    credential it could carry withheld and nothing a terminal obeys.
+    """
     log: list[str]
     """The last lines its container wrote, scrubbed and with nothing a terminal obeys."""
     service: str
