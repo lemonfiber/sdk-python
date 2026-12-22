@@ -1,0 +1,25 @@
+{
+  "component": "sse",
+  "case": "parse/lines/lf-then-cr-is-two-ends",
+  "input": {
+    "stream": "data: a\n\rdata: b\n\n"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "a",
+          "id": null
+        },
+        {
+          "name": "message",
+          "data": "b",
+          "id": null
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

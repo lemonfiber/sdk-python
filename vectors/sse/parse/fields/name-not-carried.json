@@ -1,0 +1,25 @@
+{
+  "component": "sse",
+  "case": "parse/fields/name-not-carried",
+  "input": {
+    "stream": "event: a\ndata: 1\n\ndata: 2\n\n"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "a",
+          "data": "1",
+          "id": null
+        },
+        {
+          "name": "message",
+          "data": "2",
+          "id": null
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

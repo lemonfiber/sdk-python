@@ -1,0 +1,25 @@
+{
+  "component": "sse",
+  "case": "parse/standard/two-events",
+  "input": {
+    "stream": "data\n\ndata\ndata\n\ndata:"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "",
+          "id": null
+        },
+        {
+          "name": "message",
+          "data": "\n",
+          "id": null
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

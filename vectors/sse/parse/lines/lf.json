@@ -1,0 +1,20 @@
+{
+  "component": "sse",
+  "case": "parse/lines/lf",
+  "input": {
+    "stream": "id: 2\ndata: a\n\n"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "a",
+          "id": "2"
+        }
+      ],
+      "last_event_id": "2",
+      "retry": null
+    }
+  }
+}

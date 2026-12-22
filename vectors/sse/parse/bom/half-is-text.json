@@ -1,0 +1,20 @@
+{
+  "component": "sse",
+  "case": "parse/bom/half-is-text",
+  "input": {
+    "stream_base64": "77tkYXRhOiBhCgpkYXRhOiBiCgo="
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "b",
+          "id": null
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

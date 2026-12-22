@@ -48,9 +48,13 @@ from lemonfiber.problems import (
     ConfigurationError,
     CredentialRefusedError,
     DeclinedError,
+    EventTooLargeError,
     FailedError,
+    HeldTooMuchError,
+    IdUnsendableError,
     KeyLinkRefusedError,
     LemonfiberError,
+    LineTooLongError,
     MisaskedError,
     MissingError,
     NoSuchJobError,
@@ -58,6 +62,7 @@ from lemonfiber.problems import (
     PasswordRefusedError,
     RefusedError,
     StillRunningError,
+    StreamLimitError,
     StreamLostError,
     TooManyAttemptsError,
     UnexpectedKindError,
@@ -67,7 +72,17 @@ from lemonfiber.problems import (
 )
 from lemonfiber.push_endpoints import PushEndpointRegistering
 from lemonfiber.reads import Read
-from lemonfiber.stream import HEARTBEAT, SILENCE_ALLOWED, Arrival, Break, Gap, Live, Stale, Unrecognised
+from lemonfiber.stream import (
+    HEARTBEAT,
+    SILENCE_ALLOWED,
+    Arrival,
+    Break,
+    Gap,
+    Live,
+    Stale,
+    StreamLimits,
+    Unrecognised,
+)
 
 __all__ = [
     "ACTIONS",
@@ -105,9 +120,12 @@ __all__ = [
     "DeviceProof",
     "Ended",
     "Envelope",
+    "EventTooLargeError",
     "FailedError",
     "Finished",
     "Gap",
+    "HeldTooMuchError",
+    "IdUnsendableError",
     "IosAttestation",
     "JobStanding",
     "Json",
@@ -117,6 +135,7 @@ __all__ = [
     "KeyLinkRefusedError",
     "Kind",
     "LemonfiberError",
+    "LineTooLongError",
     "ListedRefusal",
     "Live",
     "Minting",
@@ -137,6 +156,8 @@ __all__ = [
     "Session",
     "Stale",
     "StillRunningError",
+    "StreamLimitError",
+    "StreamLimits",
     "StreamLostError",
     "SyncClient",
     "SyncStream",

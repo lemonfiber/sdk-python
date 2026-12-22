@@ -1,0 +1,14 @@
+{
+  "component": "sse",
+  "case": "parse/bom/alone",
+  "input": {
+    "stream_base64": "77u/"
+  },
+  "expect": {
+    "ok": {
+      "events": [],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

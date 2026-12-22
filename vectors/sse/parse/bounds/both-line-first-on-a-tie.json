@@ -1,0 +1,15 @@
+{
+  "component": "sse",
+  "case": "parse/bounds/both-line-first-on-a-tie",
+  "input": {
+    "stream": "data: 1234\ndata: 1234\ndata: 1234\n: 12345678901234567890\n",
+    "limits": {
+      "line": 10,
+      "event": 100,
+      "held": 25
+    }
+  },
+  "expect": {
+    "error": "line_too_long"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "component": "sse",
+  "case": "parse/retry/other-digits",
+  "input": {
+    "stream": "retry: ١٢\n"
+  },
+  "expect": {
+    "ok": {
+      "events": [],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

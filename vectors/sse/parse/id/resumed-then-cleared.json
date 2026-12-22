@@ -1,0 +1,21 @@
+{
+  "component": "sse",
+  "case": "parse/id/resumed-then-cleared",
+  "input": {
+    "stream": "id\n\ndata: a\n\n",
+    "last_event_id": "9"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "a",
+          "id": null
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

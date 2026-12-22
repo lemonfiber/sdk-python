@@ -1,0 +1,25 @@
+{
+  "component": "sse",
+  "case": "parse/bounds/bom-not-counted",
+  "input": {
+    "stream_base64": "77u/ZGF0YTogMTIzNAoK",
+    "limits": {
+      "line": 10,
+      "event": 100,
+      "held": 100
+    }
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "1234",
+          "id": null
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

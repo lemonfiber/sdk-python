@@ -1,0 +1,20 @@
+{
+  "component": "sse",
+  "case": "parse/bom/not-after-the-start",
+  "input": {
+    "stream_base64": "ZGF0YTogYQoK77u/ZGF0YTogYgoK"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "a",
+          "id": null
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

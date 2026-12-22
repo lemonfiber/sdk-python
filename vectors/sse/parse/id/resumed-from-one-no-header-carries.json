@@ -1,0 +1,11 @@
+{
+  "component": "sse",
+  "case": "parse/id/resumed-from-one-no-header-carries",
+  "input": {
+    "stream": "data: a\n\n",
+    "last_event_id": "7 "
+  },
+  "expect": {
+    "error": "id_unsendable"
+  }
+}

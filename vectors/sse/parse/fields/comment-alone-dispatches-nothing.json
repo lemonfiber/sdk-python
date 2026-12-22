@@ -1,0 +1,14 @@
+{
+  "component": "sse",
+  "case": "parse/fields/comment-alone-dispatches-nothing",
+  "input": {
+    "stream": ": beat\n\n"
+  },
+  "expect": {
+    "ok": {
+      "events": [],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

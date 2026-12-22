@@ -1,0 +1,25 @@
+{
+  "component": "sse",
+  "case": "parse/bounds/held-at-limit",
+  "input": {
+    "stream": "event: abcde\ndata: 123456789\nid:12\n\n",
+    "limits": {
+      "line": 100,
+      "event": 100,
+      "held": 20
+    }
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "abcde",
+          "data": "123456789",
+          "id": "12"
+        }
+      ],
+      "last_event_id": "12",
+      "retry": null
+    }
+  }
+}

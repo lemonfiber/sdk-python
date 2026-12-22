@@ -1,0 +1,14 @@
+{
+  "component": "sse",
+  "case": "parse/retry/ignored-keeps-earlier",
+  "input": {
+    "stream": "retry: 1\nretry: x\n"
+  },
+  "expect": {
+    "ok": {
+      "events": [],
+      "last_event_id": null,
+      "retry": 1
+    }
+  }
+}

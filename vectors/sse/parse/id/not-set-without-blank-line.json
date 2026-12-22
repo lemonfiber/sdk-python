@@ -1,0 +1,20 @@
+{
+  "component": "sse",
+  "case": "parse/id/not-set-without-blank-line",
+  "input": {
+    "stream": "id: 5\ndata: a\n\nid: 6\n"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "a",
+          "id": "5"
+        }
+      ],
+      "last_event_id": "5",
+      "retry": null
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "component": "sse",
+  "case": "parse/fields/empty-value",
+  "input": {
+    "stream": "data:\n\n"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "",
+          "id": null
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

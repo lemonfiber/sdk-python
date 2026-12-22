@@ -1,0 +1,30 @@
+{
+  "component": "sse",
+  "case": "parse/standard/named-events",
+  "input": {
+    "stream": "event: add\ndata: 73857293\n\nevent: remove\ndata: 2153\n\nevent: add\ndata: 113411\n\n"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "add",
+          "data": "73857293",
+          "id": null
+        },
+        {
+          "name": "remove",
+          "data": "2153",
+          "id": null
+        },
+        {
+          "name": "add",
+          "data": "113411",
+          "id": null
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

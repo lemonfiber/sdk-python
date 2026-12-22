@@ -310,15 +310,27 @@ async with client.events() as stream:
 
 - The server sends a heartbeat at least every 15 seconds (`HEARTBEAT`). Silence
   for 30 seconds (`SILENCE_ALLOWED`) is a broken stream, not a quiet one.
-- A broken stream is reopened from the last event it carried, sent as
-  `Last-Event-ID`. It waits one second, then twice as long after each failure,
-  and raises `StreamLostError` after five failures in a row.
+- The stream is read as the HTML standard reads one: an event without an `id`
+  carries the last id set, an empty `id` clears it, and an empty `event` name is
+  `message`.
+- A broken stream is reopened from the last id the stream set that a
+  `Last-Event-ID` header can carry (`stream.last_event_id`). It waits the
+  reconnection time the stream asked for with `retry` (`stream.reconnection_time`),
+  or one second where it asked for none, and twice as long after each failure
+  where that is longer, and raises `StreamLostError` after five failures in a row.
+- `client.events(last_event_id=...)` resumes from an id kept from an earlier
+  stream; one a header cannot carry raises `IdUnsendableError` before anything is
+  sent.
 - Every value held from before a gap arrives again as `Stale`, and stays stale
   until the stream carries it again. `stream.held()` says where each kind
   stands.
 - A refused credential, a refused certificate or an answer in another
   `api_version` is raised at once, not retried.
-- An event longer than 16 MiB is refused with `UnreadableResponseError`.
+- The stream is read within `StreamLimits`: by default 16 MiB in a line, 16 MiB
+  in an event's data and 32 MiB held at once, all in bytes, which
+  `client.events(limits=StreamLimits(...))` changes. A stream past one is refused
+  with the `StreamLimitError` naming it: `LineTooLongError`, `EventTooLargeError`
+  or `HeldTooMuchError`, each an `UnreadableResponseError`.
 
 ## Errors
 

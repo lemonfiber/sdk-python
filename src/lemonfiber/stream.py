@@ -3,8 +3,9 @@
 
 A silent stream and a dead one look alike, so the server speaks at least every
 `HEARTBEAT` seconds and twice that in silence is a broken stream. A broken
-stream is resumed from the last event id it carried. And every value held from
-before a gap is stale until the stream carries it again, whatever the
+stream is resumed from the last event id it carried that a `Last-Event-ID`
+header can carry, after the reconnection time it asked for. And every value
+held from before a gap is stale until the stream carries it again, whatever the
 resumption replays.
 """
 
@@ -15,7 +16,7 @@ from http import HTTPMethod, HTTPStatus
 from typing import TYPE_CHECKING, Final
 
 from lemonfiber._protocol.calls import Call
-from lemonfiber._sse import Parser
+from lemonfiber._sse import DEFAULT_LIMITS, Parser, StreamLimits
 from lemonfiber.envelope import parse_envelope
 from lemonfiber.problems import StreamLostError, UnknownKindError
 from lemonfiber.reads import EVENTS
@@ -46,6 +47,8 @@ OPENED: Final = HTTPStatus.OK
 
 EVENT_STREAM: Final = "text/event-stream"
 RESUME_HEADER: Final = "Last-Event-ID"
+MILLISECONDS: Final = 1000
+"""Milliseconds in a second: a `retry` field asks for milliseconds, and a wait here is in seconds."""
 
 
 class Break(StrEnum):
@@ -121,21 +124,44 @@ class Following:
         self._clock = clock
         self._held: dict[str, _Held] = {}
         self._live: set[str] = set()
+        self._limits = DEFAULT_LIMITS
         self._parser = Parser()
-        self._last_id: str | None = None
         self._last_heard = clock()
         self._failures = 0
+
+    def resume(self, last_event_id: str | None, limits: StreamLimits | None = None) -> None:
+        """Read every opening within `limits`, the next resuming from `last_event_id` where one is given.
+
+        Raises `IdUnsendableError` where `last_event_id` cannot be sent back in a header.
+        """
+        self._limits = limits or DEFAULT_LIMITS
+        self._parser = Parser(limits=self._limits, last_event_id=last_event_id)
 
     def call(self) -> Call:
         """Return the request that opens the stream, resuming from the last event id where there is one."""
         headers = {"Accept": EVENT_STREAM, **self._credential.header()}
-        if self._last_id is not None:
-            headers[RESUME_HEADER] = self._last_id
+        if self.last_event_id is not None:
+            headers[RESUME_HEADER] = self.last_event_id
         return Call(HTTPMethod.GET, EVENTS, headers)
 
+    @property
+    def last_event_id(self) -> str | None:
+        """The id the next opening resumes from: the last the stream set that a header can carry, if any."""
+        return self._parser.last_event_id
+
+    @property
+    def reconnection_time(self) -> float | None:
+        """The seconds the stream asked to be waited before it is reopened, or none where it asked for none."""
+        asked = self._parser.retry
+        return None if asked is None else asked / MILLISECONDS
+
     def opened(self) -> None:
-        """Begin reading a fresh opening."""
-        self._parser = Parser()
+        """Begin reading a fresh opening, resuming from what the last one left."""
+        self._parser = Parser(
+            limits=self._limits,
+            last_event_id=self._parser.last_event_id,
+            retry=self._parser.retry,
+        )
         self._last_heard = self._clock()
 
     def heard(self, chunk: bytes) -> list[Arrival]:
@@ -145,8 +171,6 @@ class Following:
         self._failures = 0
         arrivals: list[Arrival] = []
         for event in self._parser.push(chunk):
-            if event.id is not None:
-                self._last_id = event.id
             try:
                 envelope = parse_envelope(event.data)
             except UnknownKindError as unknown:
@@ -169,12 +193,18 @@ class Following:
     def retry(self) -> float:
         """Count one opening that broke or failed, and return how long to wait before the next.
 
+        The wait is the reconnection time the stream asked for, or this
+        follower's own where that is longer: `first_wait`, doubled after each
+        failure in a row, up to `LONGEST_WAIT`.
+
         Raises `StreamLostError` once more openings in a row have failed than are allowed.
         """
         self._failures += 1
         if self._failures > self._reconnects:
             raise StreamLostError(self._reconnects)
-        return min(self._first_wait * 2 ** (self._failures - 1), LONGEST_WAIT)
+        own = min(self._first_wait * 2 ** (self._failures - 1), LONGEST_WAIT)
+        asked = self.reconnection_time
+        return own if asked is None else max(asked, own)
 
     def held(self) -> dict[str, Live | Stale]:
         """Return the last value of each kind the stream carried, and whether it is still current."""

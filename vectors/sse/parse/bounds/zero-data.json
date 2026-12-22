@@ -1,0 +1,15 @@
+{
+  "component": "sse",
+  "case": "parse/bounds/zero-data",
+  "input": {
+    "stream": "data: x\n\n",
+    "limits": {
+      "line": 10,
+      "event": 0,
+      "held": 10
+    }
+  },
+  "expect": {
+    "error": "event_too_large"
+  }
+}

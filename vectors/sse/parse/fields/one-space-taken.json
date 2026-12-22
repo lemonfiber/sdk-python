@@ -1,0 +1,20 @@
+{
+  "component": "sse",
+  "case": "parse/fields/one-space-taken",
+  "input": {
+    "stream": "data:  two\n\n"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": " two",
+          "id": null
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

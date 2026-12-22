@@ -7,7 +7,7 @@ refusal is read from its code where the contract lists it, and from its status
 alone where it carries none.
 """
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, ClassVar
 
 if TYPE_CHECKING:
     from lemonfiber._generated import Problem, RefusalCode
@@ -37,6 +37,19 @@ class ClaimLapsedError(ConfigurationError):
     """A key link's claim had lapsed before it could be sent, and nothing was sent."""
 
 
+class IdUnsendableError(ConfigurationError):
+    """The id given to resume the live stream from is not one a `Last-Event-ID` header can carry, and nothing was sent."""
+
+    kind: ClassVar[str] = "id_unsendable"
+
+    def __init__(self) -> None:
+        """Say what an id to resume from may not hold."""
+        super().__init__(
+            "The id to resume the live stream from cannot be sent back in a Last-Event-ID header: it holds a "
+            "control character, a space or tab at either end, or a character past ASCII.",
+        )
+
+
 class UnreachableError(LemonfiberError):
     """Nothing answered at the address, or what answered was not lemonfiber."""
 
@@ -52,6 +65,46 @@ class UnreadableResponseError(LemonfiberError):
         """Say which part of the answer could not be read."""
         super().__init__(f"That answer did not come from lemonfiber: {what}.")
         self.what = what
+
+
+def _bytes(count: int) -> str:
+    return "1 byte" if count == 1 else f"{count} bytes"
+
+
+class StreamLimitError(UnreadableResponseError):
+    """The live stream passed a limit it is read within, and nothing after that byte was read.
+
+    `kind` names the limit as every lemonfiber client names it, and `limit` is its size in bytes.
+    """
+
+    kind: ClassVar[str]
+    passed: ClassVar[str]
+
+    def __init__(self, limit: int) -> None:
+        """Say which limit the stream passed, and its size."""
+        super().__init__(f"the stream {self.passed} {_bytes(limit)}")
+        self.limit = limit
+
+
+class LineTooLongError(StreamLimitError):
+    """The stream had a line longer than `limit` bytes, its end not counted."""
+
+    kind = "line_too_long"
+    passed = "has a line longer than"
+
+
+class EventTooLargeError(StreamLimitError):
+    """The stream had an event whose data, its lines joined, is longer than `limit` bytes."""
+
+    kind = "event_too_large"
+    passed = "has an event larger than"
+
+
+class HeldTooMuchError(StreamLimitError):
+    """The line being read and the event being gathered came to more than `limit` bytes between them."""
+
+    kind = "held_too_much"
+    passed = "asks to hold more than"
 
 
 class ApiVersionMismatchError(LemonfiberError):

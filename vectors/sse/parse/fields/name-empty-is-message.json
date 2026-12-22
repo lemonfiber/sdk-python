@@ -1,0 +1,20 @@
+{
+  "component": "sse",
+  "case": "parse/fields/name-empty-is-message",
+  "input": {
+    "stream": "event: a\nevent\ndata: z\n\n"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "z",
+          "id": null
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

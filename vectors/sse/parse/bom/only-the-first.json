@@ -1,0 +1,20 @@
+{
+  "component": "sse",
+  "case": "parse/bom/only-the-first",
+  "input": {
+    "stream_base64": "77u/77u/ZGF0YTogYQoKZGF0YTogYgoK"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "b",
+          "id": null
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

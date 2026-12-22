@@ -1,0 +1,25 @@
+{
+  "component": "sse",
+  "case": "parse/standard/four-blocks",
+  "input": {
+    "stream": ": test stream\n\ndata: first event\nid: 1\n\ndata:second event\nid\n\ndata:  third event\n"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "first event",
+          "id": "1"
+        },
+        {
+          "name": "message",
+          "data": "second event",
+          "id": null
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

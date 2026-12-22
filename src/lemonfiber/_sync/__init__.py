@@ -29,7 +29,15 @@ from lemonfiber._protocol.retry import Attempts
 from lemonfiber.jobs import Ended, Finished, Running
 from lemonfiber.problems import CertificateRefusedError, ClaimLapsedError
 from lemonfiber.reads import ASKABLE_ID_POSTER, HELD_ID_BACKDROP, HELD_ID_POSTER, REQUESTS_REFERENCE_POSTER
-from lemonfiber.stream import FIRST_WAIT, OPENED, RECONNECTS_ALLOWED, SILENCE_ALLOWED, Break, Following
+from lemonfiber.stream import (
+    FIRST_WAIT,
+    OPENED,
+    RECONNECTS_ALLOWED,
+    SILENCE_ALLOWED,
+    Break,
+    Following,
+    StreamLimits,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Generator, Iterator, Mapping, Sequence
@@ -250,15 +258,24 @@ class SyncClient:
         silence: float = SILENCE_ALLOWED,
         reconnects: int = RECONNECTS_ALLOWED,
         first_wait: float = FIRST_WAIT,
+        limits: StreamLimits | None = None,
+        last_event_id: str | None = None,
     ) -> SyncStream:
         """Follow the live stream: what arrives, what has gone stale across a gap, and each gap itself.
 
         Silence longer than `silence` seconds is a broken stream. A broken stream
         is reopened from the last event it carried, waiting `first_wait` seconds
         and twice as long after each failure, and `StreamLostError` is raised once
-        `reconnects` attempts in a row have failed.
+        `reconnects` attempts in a row have failed. A stream that asked for a
+        longer reconnection time is waited that long.
+
+        The first opening resumes from `last_event_id` where one is given, and
+        raises `IdUnsendableError` at once where a header cannot carry it. The
+        stream is read within `limits`, and one that passes a limit raises the
+        `StreamLimitError` naming it.
         """
         following = Following(self._credential, silence=silence, reconnects=reconnects, first_wait=first_wait)
+        following.resume(last_event_id, limits)
         return SyncStream(self._ways, self._address.prefix, following, self._timeout)
 
     def close(self) -> None:
@@ -307,6 +324,16 @@ class SyncStream:
     def held(self) -> dict[str, Live | Stale]:
         """Return the last value of each kind the stream carried, and whether it is still current."""
         return self._following.held()
+
+    @property
+    def last_event_id(self) -> str | None:
+        """The id the next opening resumes from: the last the stream set that a header can carry, if any."""
+        return self._following.last_event_id
+
+    @property
+    def reconnection_time(self) -> float | None:
+        """The seconds the stream asked to be waited before it is reopened, or none where it asked for none."""
+        return self._following.reconnection_time
 
     def _follow(self) -> Generator[Arrival]:
         while True:

@@ -1,0 +1,20 @@
+{
+  "component": "sse",
+  "case": "parse/fields/space-in-name",
+  "input": {
+    "stream": "data : x\n data: y\ndata: z\n\n"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "z",
+          "id": null
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

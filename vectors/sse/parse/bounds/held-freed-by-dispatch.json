@@ -1,0 +1,30 @@
+{
+  "component": "sse",
+  "case": "parse/bounds/held-freed-by-dispatch",
+  "input": {
+    "stream": "event: abcde\ndata: 123456789\n\nevent: abcde\ndata: 123456789\n\n",
+    "limits": {
+      "line": 100,
+      "event": 100,
+      "held": 20
+    }
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "abcde",
+          "data": "123456789",
+          "id": null
+        },
+        {
+          "name": "abcde",
+          "data": "123456789",
+          "id": null
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

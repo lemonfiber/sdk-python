@@ -1,0 +1,14 @@
+{
+  "component": "sse",
+  "case": "parse/retry/past-u64",
+  "input": {
+    "stream": "retry: 18446744073709551616\n"
+  },
+  "expect": {
+    "ok": {
+      "events": [],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

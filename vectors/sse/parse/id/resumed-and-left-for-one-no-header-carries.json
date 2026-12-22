@@ -1,0 +1,21 @@
+{
+  "component": "sse",
+  "case": "parse/id/resumed-and-left-for-one-no-header-carries",
+  "input": {
+    "stream": "id: 9 \ndata: a\n\n",
+    "last_event_id": "9"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "a",
+          "id": "9 "
+        }
+      ],
+      "last_event_id": "9",
+      "retry": null
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "component": "sse",
+  "case": "parse/bounds/held-past-limit",
+  "input": {
+    "stream": "event: abcde\ndata: 123456789\ndata: x\n\n",
+    "limits": {
+      "line": 100,
+      "event": 100,
+      "held": 20
+    }
+  },
+  "expect": {
+    "error": "held_too_much"
+  }
+}

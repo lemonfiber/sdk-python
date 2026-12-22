@@ -1,0 +1,14 @@
+{
+  "component": "sse",
+  "case": "parse/lines/empty-stream",
+  "input": {
+    "stream": ""
+  },
+  "expect": {
+    "ok": {
+      "events": [],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

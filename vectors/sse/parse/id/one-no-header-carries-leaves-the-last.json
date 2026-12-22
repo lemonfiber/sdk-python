@@ -1,0 +1,30 @@
+{
+  "component": "sse",
+  "case": "parse/id/one-no-header-carries-leaves-the-last",
+  "input": {
+    "stream": "id: 7\ndata: a\n\nid: 8 \ndata: b\n\ndata: c\n\n"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "a",
+          "id": "7"
+        },
+        {
+          "name": "message",
+          "data": "b",
+          "id": "8 "
+        },
+        {
+          "name": "message",
+          "data": "c",
+          "id": "8 "
+        }
+      ],
+      "last_event_id": "7",
+      "retry": null
+    }
+  }
+}

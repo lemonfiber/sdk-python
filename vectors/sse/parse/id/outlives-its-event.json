@@ -1,0 +1,25 @@
+{
+  "component": "sse",
+  "case": "parse/id/outlives-its-event",
+  "input": {
+    "stream": "id: 1\ndata: a\n\ndata: b\n\n"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "a",
+          "id": "1"
+        },
+        {
+          "name": "message",
+          "data": "b",
+          "id": "1"
+        }
+      ],
+      "last_event_id": "1",
+      "retry": null
+    }
+  }
+}

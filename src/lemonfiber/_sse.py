@@ -1,114 +1,218 @@
 # Copyright (c) 2026 NightWorksIO
-"""The `text/event-stream` wire format, read a chunk at a time."""
+"""The `text/event-stream` wire format, read a chunk at a time as the HTML standard reads it."""
 
-import codecs
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Final
 
-from lemonfiber.problems import UnreadableResponseError
+from lemonfiber.problems import (
+    EventTooLargeError,
+    HeldTooMuchError,
+    IdUnsendableError,
+    LineTooLongError,
+    StreamLimitError,
+)
 
-LARGEST: Final = 16 * 1024 * 1024
-"""The most characters one event's data, or one line of it, may hold."""
+SIXTEEN_MIB: Final = 16 * 1024 * 1024
+"""The most bytes a line, and the data of an event, may hold by default; twice it may be held at once."""
+
+MOST_RETRY: Final = 2**53 - 1
+"""The longest reconnection time a `retry` field may ask for, in milliseconds; a longer one is ignored."""
+
+BOM: Final = b"\xef\xbb\xbf"
+"""The byte order mark, which a stream may open with and which is no part of its first line."""
+
+MESSAGE: Final = "message"
+"""The name of an event whose stream named none."""
+
+LINE_END: Final = re.compile(rb"\r\n|\r|\n")
+"""What ends a line: a carriage return and a line feed, either alone, or the two together."""
+
+FEED: Final = ord("\n")
+
+SENDABLE: Final = re.compile(r"(?:[\x21-\x7e](?:[\t\x20-\x7e]*[\x21-\x7e])?)?")
+"""An id a `Last-Event-ID` header carries as it is: ASCII, no control byte but a tab, and no space or tab at an end."""
 
 ENCODING: Final = "utf-8"
 """What the stream is written in; a sequence it cannot decode is read as the replacement character."""
 
-LINE_END: Final = re.compile(r"\r\n|\r|\n")
-"""What ends a line: a carriage return and a line feed, either alone, or the two together."""
 
-RETURN: Final = "\r"
-"""A carriage return, which ends a line alone unless a line feed follows it."""
+@dataclass(frozen=True, slots=True)
+class StreamLimits:
+    """The most bytes of the stream held: in one line, in one event's data, and at once."""
+
+    line: int = SIXTEEN_MIB
+    """The most bytes one line may hold, its end not counted."""
+    event: int = SIXTEEN_MIB
+    """The most bytes one event's data may hold, its lines joined with a line feed."""
+    held: int = 2 * SIXTEEN_MIB
+    """The most bytes held at once: the line being read, and the data and name of the event being gathered."""
+
+
+DEFAULT_LIMITS: Final = StreamLimits()
+"""The limits a stream is read within where none are given."""
 
 
 @dataclass(frozen=True, slots=True)
 class Event:
-    """One event as the stream carried it: its id, its name and its data."""
+    """One event as the stream dispatched it: the last id set, its name and its data."""
 
     id: str | None
     name: str
     data: str
 
 
-@dataclass(slots=True)
-class _Pending:
-    id: str | None = None
-    name: str = "message"
-    data: list[str] = field(default_factory=list[str])
-    size: int = 0
-    """The characters the data holds once joined, and one more."""
+def sendable(last_event_id: str) -> bool:
+    """Return whether an id can be sent back in a `Last-Event-ID` header as it is."""
+    return SENDABLE.fullmatch(last_event_id) is not None
+
+
+def milliseconds(value: bytes) -> int | None:
+    """Return a `retry` value as milliseconds: ASCII digits alone, at most `MOST_RETRY`; otherwise nothing."""
+    if not value.isdigit():
+        return None
+    digits = value.lstrip(b"0")
+    if len(digits) > len(str(MOST_RETRY)):
+        return None
+    asked = int(digits or b"0")
+    return asked if asked <= MOST_RETRY else None
 
 
 class Parser:
-    """Gathers chunks and hands back each event as it completes.
+    """Reads the bytes of one opening of the stream, in whatever chunks they arrive, into events.
 
-    A chunk may end inside a line and a line inside a UTF-8 sequence, so bytes
-    are held until they decode, text until a line ends, and an event until a
-    blank line ends it. A line opening with a colon names no field, which is
-    how the heartbeat is written, and carries nothing. An unfinished line is
-    held as the pieces it arrived in and joined once a line ends, so a long
-    line is not copied again with every chunk, and a carriage return at the end
-    of what arrived is held until what follows says whether a line feed is part
-    of the same ending.
+    A chunk may end inside a line, a character, a line end or the byte order
+    mark, so the start of a line is held until its end arrives and an event
+    until a blank line ends it. A carriage return ends its line at once, and a
+    line feed right after it is the same line end. A whole line is decoded as
+    UTF-8, each sequence that is not UTF-8 read as the replacement character.
 
-    Nothing held grows past `largest` characters: a line that has not ended,
-    or the data of an event that has not completed, beyond that is refused as
-    `UnreadableResponseError` rather than held, and each character is joined
-    and split a bounded number of times, however the stream is cut into chunks.
+    Nothing is held past `limits`: the first byte that passes one refuses the
+    stream with the error naming it, and every later chunk is refused the same.
     """
 
-    def __init__(self, *, largest: int = LARGEST) -> None:
-        """Start with nothing gathered, holding no line or event beyond `largest` characters."""
-        self._largest = largest
-        self._decoder = codecs.getincrementaldecoder(ENCODING)(errors="replace")
-        self._unfinished = [""]
-        self._unfinished_size = 0
-        self._pending = _Pending()
+    def __init__(
+        self,
+        *,
+        limits: StreamLimits = DEFAULT_LIMITS,
+        last_event_id: str | None = None,
+        retry: int | None = None,
+    ) -> None:
+        """Start an opening resuming from `last_event_id` and the `retry` milliseconds asked before, where given.
+
+        Raises `IdUnsendableError` where `last_event_id` cannot be sent back in a header.
+        """
+        resumed = last_event_id or ""
+        if not sendable(resumed):
+            raise IdUnsendableError
+        self._limits = limits
+        self._pending = bytearray()
+        self._opening = True
+        self._after_return = False
+        self._data = bytearray()
+        self._name = bytearray()
+        self._id = resumed.encode()
+        self._last_event_id = resumed
+        self._retry = retry
+        self._refused: StreamLimitError | None = None
+
+    @property
+    def last_event_id(self) -> str | None:
+        """The id the last blank line set that a `Last-Event-ID` header can carry, or none where there is none."""
+        return self._last_event_id or None
+
+    @property
+    def retry(self) -> int | None:
+        """The reconnection time the stream asked for, in milliseconds, or none where it asked for none."""
+        return self._retry
 
     def push(self, chunk: bytes) -> list[Event]:
-        """Return the events this chunk completes, in order."""
-        decoded = self._decoder.decode(chunk)
-        if self._unfinished[-1].endswith(RETURN) or LINE_END.search(decoded):
-            done = self._lines("".join([*self._unfinished, decoded]))
-        else:
-            self._unfinished.append(decoded)
-            self._unfinished_size += len(decoded)
-            done = []
-        if self._unfinished_size > self._largest:
-            what = f"the stream carried a line longer than the {self._largest} characters an event may be"
-            raise UnreadableResponseError(what)
-        return done
+        """Return the events this chunk completes, in order.
 
-    def _lines(self, text: str) -> list[Event]:
-        """Read every line a text completes, keeping the line it has not finished."""
-        held = RETURN if text.endswith(RETURN) else ""
-        *complete, rest = LINE_END.split(text.removesuffix(held))
-        done = [event for line in complete if (event := self._line(line)) is not None]
-        self._unfinished = [rest + held]
-        self._unfinished_size = len(rest) + len(held)
-        return done
+        Raises `LineTooLongError`, `EventTooLargeError` or `HeldTooMuchError` at the
+        first byte that passes a limit, and the same for every chunk after it.
+        """
+        if self._refused is not None:
+            raise self._refused
+        events: list[Event] = []
+        try:
+            self._read(chunk, events)
+        except StreamLimitError as refused:
+            self._refused = refused
+            raise
+        return events
 
-    def _line(self, line: str) -> Event | None:
+    def _read(self, chunk: bytes, events: list[Event]) -> None:
+        if not self._opening:
+            self._lines(chunk, events)
+            return
+        self._pending += chunk
+        if BOM.startswith(self._pending):
+            return
+        self._opening = False
+        opened = bytes(self._pending).removeprefix(BOM)
+        self._pending = bytearray()
+        self._lines(opened, events)
+
+    def _lines(self, chunk: bytes, events: list[Event]) -> None:
+        if self._after_return and chunk:
+            self._after_return = False
+            chunk = chunk.removeprefix(b"\n")
+        *whole, rest = LINE_END.split(chunk)
+        if whole:
+            self._after_return = chunk.endswith(b"\r")
+            if self._pending:
+                whole[0] = bytes(self._pending) + whole[0]
+                self._pending = bytearray()
+            for line in whole:
+                self._within(len(line))
+                self._line(line, events)
+        self._pending += rest
+        self._within(len(self._pending))
+
+    def _within(self, length: int) -> None:
+        """Refuse a line of `length` bytes, whole or arriving, past a limit, naming the one it passed first."""
+        room = self._limits.held - len(self._data) - len(self._name)
+        too_long = length > self._limits.line
+        too_much = length > room
+        if too_much and (not too_long or room < self._limits.line):
+            raise HeldTooMuchError(self._limits.held)
+        if too_long:
+            raise LineTooLongError(self._limits.line)
+
+    def _line(self, line: bytes, events: list[Event]) -> None:
         if not line:
-            return self._complete()
-        name, _, value = line.partition(":")
-        value = value.removeprefix(" ")
-        if name == "id":
-            self._pending.id = value
-        elif name == "event":
-            self._pending.name = value
-        elif name == "data":
-            self._pending.data.append(value)
-            self._pending.size += len(value) + 1
-            if self._pending.size > self._largest + 1:
-                what = (
-                    f"the stream carried an event larger than the {self._largest} characters an event may be"
-                )
-                raise UnreadableResponseError(what)
-        return None
+            self._dispatch(events)
+            return
+        field, colon, value = line.partition(b":")
+        if colon and not field:
+            return
+        value = value.removeprefix(b" ")
+        if field == b"event":
+            self._name = bytearray(value)
+        elif field == b"data":
+            if len(self._data) + len(value) > self._limits.event:
+                raise EventTooLargeError(self._limits.event)
+            self._data += value
+            self._data.append(FEED)
+        elif field == b"id" and b"\0" not in value:
+            self._id = value
+        elif field == b"retry" and (asked := milliseconds(value)) is not None:
+            self._retry = asked
 
-    def _complete(self) -> Event | None:
-        pending, self._pending = self._pending, _Pending()
-        if not pending.data:
-            return None
-        return Event(pending.id, pending.name, "\n".join(pending.data))
+    def _dispatch(self, events: list[Event]) -> None:
+        """End an event at a blank line: set the id to resume from, and dispatch the event where it gathered data."""
+        id_ = self._id.decode(ENCODING, errors="replace")
+        if id_ != self._last_event_id and sendable(id_):
+            self._last_event_id = id_
+        name, self._name = self._name, bytearray()
+        data, self._data = self._data, bytearray()
+        if not data:
+            return
+        events.append(
+            Event(
+                id_ or None,
+                name.decode(ENCODING, errors="replace") if name else MESSAGE,
+                data[:-1].decode(ENCODING, errors="replace"),
+            ),
+        )

@@ -1,0 +1,15 @@
+{
+  "component": "sse",
+  "case": "parse/id/resumed-unchanged-without-blank-line",
+  "input": {
+    "stream": "id: 10\ndata: a",
+    "last_event_id": "9"
+  },
+  "expect": {
+    "ok": {
+      "events": [],
+      "last_event_id": "9",
+      "retry": null
+    }
+  }
+}

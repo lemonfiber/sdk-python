@@ -13,7 +13,7 @@ hooks:
 
 # Everything the `checks` and `tests and coverage` jobs run. Mutation, backward
 # compatibility, the read list and the shared workflows are CI's alone.
-ci: hooks lint types contract-check coverage
+ci: hooks lint types contract-check vectors-check coverage
 
 # Formatting and every lint rule, changing nothing.
 lint:
@@ -51,6 +51,14 @@ contract-check: generate
 # The contract at a release tag or full commit hash of lemonfiber, vendored into `contract/`.
 sync revision:
     uv run python -m scripts.contract_sync {{revision}}
+
+# Lunarlight's event-stream cases at a full commit hash, vendored into `vectors/`.
+vectors-sync commit:
+    uv run python -m scripts.vectors_sync sync {{commit}}
+
+# The vendored event-stream cases against the commit `vectors/VERSION` records.
+vectors-check:
+    uv run python -m scripts.vectors_sync check
 
 # Mutation testing and the minimum score. Slow: CI runs it on every pull request.
 mutation:
