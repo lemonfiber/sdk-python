@@ -67,6 +67,10 @@ class ReaderDefault(typing.TypedDict):
 class SecretEntered(typing.TypedDict):
     """A secret the operator entered for a service waiting for it, never with its value."""
 
+    deferred: typing.NotRequired[list[str]]
+    """Every service held back that it releases while no running form holds it, which the
+    next start of a form holding it starts.
+    """
     held: bool
     """Whether a value is held now: false only on a rehearsal, which keeps nothing."""
     proved: list[PluginProving]
@@ -106,6 +110,10 @@ class SettingChange(typing.TypedDict):
     """What this reading names itself, part by part."""
     applied: bool
     """Whether it was written."""
+    deferred: typing.NotRequired[list[str]]
+    """Every service held back that the change releases while no running form holds it,
+    which the next start of a form holding it starts.
+    """
     proved: list[PluginProving]
     """Each proof owed a service it starts, with what asking it came to."""
     regenerates: list[str]
