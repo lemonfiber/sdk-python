@@ -68,6 +68,7 @@ from lemonfiber.problems import (
 from lemonfiber.push_endpoints import PushEndpointRegistering
 from lemonfiber.reads import Read
 from lemonfiber.stream import HEARTBEAT, SILENCE_ALLOWED, Arrival, Break, Gap, Live, Stale, Unrecognised
+from lemonfiber.unrecognised import UnrecognisedWord
 
 __all__ = [
     "ACTIONS",
@@ -146,6 +147,7 @@ __all__ = [
     "UnreachableError",
     "UnreadableResponseError",
     "Unrecognised",
+    "UnrecognisedWord",
     "admit",
     "admit_async",
     "collect",

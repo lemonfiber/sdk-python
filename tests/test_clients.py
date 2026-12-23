@@ -33,10 +33,12 @@ from lemonfiber import (
     UnexpectedKindError,
     UnreachableError,
     UnreadableResponseError,
+    UnrecognisedWord,
     admit,
     expect,
     read_envelope,
 )
+from lemonfiber.capabilities import is_scope, is_state
 from tests.conftest import PRINTED
 from tests.drivers import admitted, connect
 from tests.stack import Reply, Streamed, envelope, problem
@@ -272,18 +274,15 @@ def test_every_scope_is_read_and_a_stack_with_no_identifier_names_none(
         ),
         ("capabilities", "the capabilities are None, and they are an object keyed by path"),
         (
-            {"capabilities": {"/api/status": "maybe"}, "scope": "act"},
-            "'/api/status' is 'maybe', which is not a state a capability can be in",
-        ),
-        (
             {"capabilities": {"/api/status": 1}, "scope": "act"},
-            "'/api/status' is 1, which is not a state a capability can be in",
+            "'/api/status' is 1, and a capability's state is a word",
         ),
-        ({"capabilities": {}}, "the scope is None, which is not a scope a credential can have"),
         (
-            {"capabilities": {}, "scope": "admin"},
-            "the scope is 'admin', which is not a scope a credential can have",
+            {"capabilities": {"/api/status": None}, "scope": "act"},
+            "'/api/status' is None, and a capability's state is a word",
         ),
+        ({"capabilities": {}}, "the scope is None, and a scope is a word"),
+        ({"capabilities": {}, "scope": ["act"]}, "the scope is ['act'], and a scope is a word"),
         (
             {"capabilities": {}, "scope": "read", "stack": 7},
             "the stack is 7, and it is named by text or not at all",
@@ -300,6 +299,27 @@ def test_capabilities_lemonfiber_does_not_write_are_refused(
     with pytest.raises(UnreadableResponseError) as refused:
         client.capabilities()
     assert refused.value.what == what
+
+
+def test_a_state_and_a_scope_this_client_was_not_generated_with_are_kept_as_they_arrived(
+    client: Driver,
+    stack: Stack,
+) -> None:
+    held = {**SCOPED, "/api/actions/restart": "rationed"}
+    answered = {"capabilities": held, "scope": "guest", "stack": "stk_4f2a"}
+    stack.reply("GET", "/api/capabilities", Reply(body=envelope("capabilities", answered)))
+    said = client.capabilities()
+    assert dict(said.states) == {**SCOPED, "/api/actions/restart": UnrecognisedWord("rationed")}
+    assert (said.scope, said.stack) == (UnrecognisedWord("guest"), "stk_4f2a")
+    assert said.of_action("restart") == UnrecognisedWord("rationed")
+    assert said.of_action("restart") != "rationed"
+    assert str(said.scope) == "guest"
+    assert said.in_state(UnrecognisedWord("rationed")) == {"/api/actions/restart"}
+    assert said.available == {"/api/status", "/api/something-newer"}
+    assert said.unpermitted == {"/api/actions/uninstall"}
+    assert not is_state(said.of_action("restart"))
+    assert is_state(said.of_action("uninstall"))
+    assert not is_scope(said.scope)
 
 
 def test_capabilities_refused_are_a_refusal(client: Driver, stack: Stack) -> None:
