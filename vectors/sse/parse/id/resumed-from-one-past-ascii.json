@@ -1,0 +1,11 @@
+{
+  "component": "sse",
+  "case": "parse/id/resumed-from-one-past-ascii",
+  "input": {
+    "stream": "data: a\n\n",
+    "last_event_id": "café"
+  },
+  "expect": {
+    "error": "id_unsendable"
+  }
+}

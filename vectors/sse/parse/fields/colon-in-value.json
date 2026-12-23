@@ -1,0 +1,20 @@
+{
+  "component": "sse",
+  "case": "parse/fields/colon-in-value",
+  "input": {
+    "stream": "data: a: b\n\n"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "a: b",
+          "id": null
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

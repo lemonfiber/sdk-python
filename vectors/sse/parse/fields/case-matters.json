@@ -1,0 +1,20 @@
+{
+  "component": "sse",
+  "case": "parse/fields/case-matters",
+  "input": {
+    "stream": "Data: x\nDATA: y\ndata: z\n\n"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "z",
+          "id": null
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

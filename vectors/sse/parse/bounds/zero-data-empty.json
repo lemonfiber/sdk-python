@@ -1,0 +1,25 @@
+{
+  "component": "sse",
+  "case": "parse/bounds/zero-data-empty",
+  "input": {
+    "stream": "data\n\n",
+    "limits": {
+      "line": 4,
+      "event": 0,
+      "held": 4
+    }
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "",
+          "id": null
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

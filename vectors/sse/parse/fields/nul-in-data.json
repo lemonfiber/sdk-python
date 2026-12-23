@@ -1,0 +1,20 @@
+{
+  "component": "sse",
+  "case": "parse/fields/nul-in-data",
+  "input": {
+    "stream": "data: a\u0000b\n\n"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "a\u0000b",
+          "id": null
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

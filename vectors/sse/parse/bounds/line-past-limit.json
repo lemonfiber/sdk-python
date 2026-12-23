@@ -1,0 +1,15 @@
+{
+  "component": "sse",
+  "case": "parse/bounds/line-past-limit",
+  "input": {
+    "stream": "data: 12345\n\n",
+    "limits": {
+      "line": 10,
+      "event": 100,
+      "held": 100
+    }
+  },
+  "expect": {
+    "error": "line_too_long"
+  }
+}

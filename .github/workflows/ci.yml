@@ -99,6 +99,8 @@ jobs:
         run: uv run --locked --no-build just types
       - name: The generated contract is what the generator writes
         run: uv run --locked --no-build just contract-check
+      - name: The vendored event-stream cases are Lunarlight's at the commit they record
+        run: uv run --locked --no-build just vectors-check
 
   tests:
     name: tests and coverage

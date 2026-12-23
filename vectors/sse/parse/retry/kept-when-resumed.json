@@ -1,0 +1,21 @@
+{
+  "component": "sse",
+  "case": "parse/retry/kept-when-resumed",
+  "input": {
+    "stream": "data: a\n\n",
+    "retry": 250
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "a",
+          "id": null
+        }
+      ],
+      "last_event_id": null,
+      "retry": 250
+    }
+  }
+}

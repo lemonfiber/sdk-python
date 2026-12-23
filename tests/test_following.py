@@ -6,7 +6,19 @@ from http import HTTPMethod
 
 import pytest
 
-from lemonfiber import Break, Credential, Gap, Live, Stale, StreamLostError, Unrecognised, read_envelope
+from lemonfiber import (
+    Break,
+    Credential,
+    Gap,
+    IdUnsendableError,
+    LineTooLongError,
+    Live,
+    Stale,
+    StreamLimits,
+    StreamLostError,
+    Unrecognised,
+    read_envelope,
+)
 from lemonfiber._protocol.calls import Call
 from lemonfiber.stream import LONGEST_WAIT, SILENCE_ALLOWED, Following
 
@@ -146,3 +158,67 @@ def test_anything_heard_starts_the_count_of_failures_again() -> None:
 def test_a_follower_says_how_long_silence_may_last() -> None:
     assert follower(Clock(), silence=4.5).silence == 4.5
     assert Following(Credential("abc")).silence == SILENCE_ALLOWED
+
+
+def test_an_id_no_header_carries_is_not_sent_back_and_the_last_one_that_is_stays() -> None:
+    following = follower(Clock())
+    following.heard(frame("status", {"a": 1}, "41") + frame("news", {"b": 2}, "été"))
+    assert following.last_event_id == "41"
+    assert following.call().headers["Last-Event-ID"] == "41"
+
+
+def test_an_id_set_to_nothing_resumes_from_none() -> None:
+    following = follower(Clock())
+    following.heard(frame("status", {"a": 1}, "41") + b"id\n\n")
+    assert following.last_event_id is None
+    assert "Last-Event-ID" not in following.call().headers
+
+
+def test_a_kept_id_is_resumed_from_and_one_no_header_carries_is_refused() -> None:
+    following = follower(Clock())
+    following.resume("9")
+    assert following.call().headers["Last-Event-ID"] == "9"
+    with pytest.raises(IdUnsendableError):
+        following.resume("7 ")
+    assert following.last_event_id == "9"
+
+
+def test_a_fresh_opening_keeps_the_id_and_the_reconnection_time_the_last_one_left() -> None:
+    following = follower(Clock())
+    assert following.reconnection_time is None
+    following.heard(b"retry: 2500\nid: 5\n\ndata: cut off")
+    following.opened()
+    assert following.last_event_id == "5"
+    assert following.reconnection_time == 2.5
+    assert following.heard(b"\n\n") == []
+
+
+def test_the_wait_is_the_reconnection_time_asked_for_or_the_followers_own_where_that_is_longer() -> None:
+    following = follower(Clock(), reconnects=4, first_wait=1.0)
+    following.heard(b"retry: 2500\n\n")
+    assert [following.retry() for _ in range(4)] == [2.5, 2.5, 4.0, 8.0]
+
+
+def test_every_opening_is_read_within_the_limits_given() -> None:
+    following = follower(Clock())
+    following.resume(None, StreamLimits(line=4))
+    with pytest.raises(LineTooLongError):
+        following.heard(b"data: x\n\n")
+    following.opened()
+    with pytest.raises(LineTooLongError):
+        following.heard(b"data: x\n\n")
+
+
+def test_the_longest_reconnection_time_a_stream_may_ask_for_waits_the_longest_wait() -> None:
+    following = follower(Clock())
+    following.heard(b"retry: 9007199254740991\n\n")
+    assert following.reconnection_time == 9007199254740.991
+    assert following.retry() == LONGEST_WAIT == 30.0
+
+
+def test_the_longest_wait_the_caller_sets_bounds_the_asked_wait_and_the_followers_own() -> None:
+    following = follower(Clock(), reconnects=3, first_wait=4.0)
+    following.resume(None, StreamLimits(longest_wait=5.0))
+    assert [following.retry() for _ in range(3)] == [4.0, 5.0, 5.0]
+    following.heard(b"retry: 9007199254740991\n\n")
+    assert following.retry() == 5.0

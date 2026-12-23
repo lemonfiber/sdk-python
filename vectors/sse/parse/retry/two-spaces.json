@@ -1,0 +1,14 @@
+{
+  "component": "sse",
+  "case": "parse/retry/two-spaces",
+  "input": {
+    "stream": "retry:  1\n"
+  },
+  "expect": {
+    "ok": {
+      "events": [],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

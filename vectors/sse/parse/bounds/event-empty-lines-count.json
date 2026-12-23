@@ -1,0 +1,15 @@
+{
+  "component": "sse",
+  "case": "parse/bounds/event-empty-lines-count",
+  "input": {
+    "stream": "data\ndata\ndata\n\n",
+    "limits": {
+      "line": 100,
+      "event": 1,
+      "held": 100
+    }
+  },
+  "expect": {
+    "error": "event_too_large"
+  }
+}

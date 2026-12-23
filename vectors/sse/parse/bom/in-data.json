@@ -1,0 +1,20 @@
+{
+  "component": "sse",
+  "case": "parse/bom/in-data",
+  "input": {
+    "stream_base64": "ZGF0YTog77u/eAoK"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "﻿x",
+          "id": null
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

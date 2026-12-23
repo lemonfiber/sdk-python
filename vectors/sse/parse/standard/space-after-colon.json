@@ -1,0 +1,25 @@
+{
+  "component": "sse",
+  "case": "parse/standard/space-after-colon",
+  "input": {
+    "stream": "data:test\n\ndata: test\n\n"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "test",
+          "id": null
+        },
+        {
+          "name": "message",
+          "data": "test",
+          "id": null
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

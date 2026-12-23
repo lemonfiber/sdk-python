@@ -81,8 +81,9 @@ exclude_also = ['if __name__ == "__main__":']
 source_paths = ["src/"]
 do_not_mutate = ["src/lemonfiber/_generated/*"]
 # The generator's tests run the generator, which formats what it writes as
-# `ruff.toml` configures the formatter.
-also_copy = ["contract/", "scripts/", "ruff.toml"]
+# `ruff.toml` configures the formatter. The event-stream cases are read from
+# `vectors/`.
+also_copy = ["contract/", "scripts/", "ruff.toml", "vectors/"]
 # The architecture tests read the tree as files, and under mutation the tree is
 # mutmut's rewrite of it; they kill no mutant and are run by `ci` instead.
 pytest_add_cli_args_test_selection = ["tests/", "--ignore=tests/test_architecture.py"]

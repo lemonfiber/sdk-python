@@ -18,10 +18,13 @@ from lemonfiber import (
     ConfigurationError,
     Credential,
     Gap,
+    IdUnsendableError,
+    LineTooLongError,
     Live,
     MissingError,
     NotAdmittedError,
     Stale,
+    StreamLimits,
     StreamLostError,
     SyncClient,
     Unrecognised,
@@ -303,3 +306,38 @@ def test_the_stream_is_never_followed_through_a_callers_proxy(stack: Stack) -> N
     with pytest.raises(ConfigurationError):
         asyncio.run(following)
     assert stack.arrived == []
+
+
+def test_a_kept_id_is_sent_with_the_first_opening(client: Driver, stack: Stack) -> None:
+    stack.reply("GET", "/api/events", Streamed([(0, event("status", STATUS["data"]))], hold=1))
+    stream = client.events(silence=QUICK, reconnects=3, first_wait=0.01, last_event_id="9")
+    assert stream.resumes() == ("9", None)
+    assert stream.take(1) == [Live(STATUS)]
+    stream.close()
+    assert stack.arrived[0].headers["Last-Event-ID"] == "9"
+
+
+def test_a_kept_id_no_header_carries_is_refused_and_nothing_is_sent(client: Driver, stack: Stack) -> None:
+    with pytest.raises(IdUnsendableError):
+        client.events(silence=QUICK, reconnects=3, first_wait=0.01, last_event_id="été")
+    assert stack.arrived == []
+
+
+def test_the_reconnection_time_the_stream_asks_for_is_read(client: Driver, stack: Stack) -> None:
+    stack.reply(
+        "GET",
+        "/api/events",
+        Streamed([(0, b"retry: 10\n" + event("status", STATUS["data"], "2"))], hold=1),
+    )
+    stream = follow(client)
+    assert stream.take(1) == [Live(STATUS)]
+    assert stream.resumes() == ("2", 0.01)
+    stream.close()
+
+
+def test_a_stream_past_a_limit_is_refused_naming_it(client: Driver, stack: Stack) -> None:
+    stack.reply("GET", "/api/events", Streamed([(0, event("status", STATUS["data"]))], hold=1))
+    stream = client.events(silence=QUICK, reconnects=3, first_wait=0.01, limits=StreamLimits(line=8))
+    with pytest.raises(LineTooLongError) as refused:
+        stream.take(1)
+    assert refused.value.limit == 8

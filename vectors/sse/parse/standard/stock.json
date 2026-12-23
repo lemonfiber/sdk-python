@@ -1,0 +1,20 @@
+{
+  "component": "sse",
+  "case": "parse/standard/stock",
+  "input": {
+    "stream": "data: YHOO\ndata: +2\ndata: 10\n\n"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "YHOO\n+2\n10",
+          "id": null
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

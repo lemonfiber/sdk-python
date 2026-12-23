@@ -1,0 +1,20 @@
+{
+  "component": "sse",
+  "case": "parse/fields/unknown",
+  "input": {
+    "stream": "foo: bar\nfoo\ndata: z\n\n"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "z",
+          "id": null
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

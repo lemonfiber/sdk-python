@@ -1,0 +1,26 @@
+{
+  "component": "sse",
+  "case": "parse/bounds/resumed-id-not-held",
+  "input": {
+    "stream": "data: x\n\n",
+    "limits": {
+      "line": 10,
+      "event": 10,
+      "held": 10
+    },
+    "last_event_id": "a long id the caller kept"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "x",
+          "id": "a long id the caller kept"
+        }
+      ],
+      "last_event_id": "a long id the caller kept",
+      "retry": null
+    }
+  }
+}

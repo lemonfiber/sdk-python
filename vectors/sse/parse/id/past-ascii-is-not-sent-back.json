@@ -1,0 +1,20 @@
+{
+  "component": "sse",
+  "case": "parse/id/past-ascii-is-not-sent-back",
+  "input": {
+    "stream": "id: 7\n\nid: café\ndata: x\n\n"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "x",
+          "id": "café"
+        }
+      ],
+      "last_event_id": "7",
+      "retry": null
+    }
+  }
+}

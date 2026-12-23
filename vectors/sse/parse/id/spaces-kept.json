@@ -1,0 +1,20 @@
+{
+  "component": "sse",
+  "case": "parse/id/spaces-kept",
+  "input": {
+    "stream": "id:  x \ndata: a\n\n"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "a",
+          "id": " x "
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

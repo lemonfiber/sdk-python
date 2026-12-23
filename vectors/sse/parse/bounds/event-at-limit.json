@@ -1,0 +1,25 @@
+{
+  "component": "sse",
+  "case": "parse/bounds/event-at-limit",
+  "input": {
+    "stream": "data: 12345\ndata: 1234\n\n",
+    "limits": {
+      "line": 100,
+      "event": 10,
+      "held": 100
+    }
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "12345\n1234",
+          "id": null
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "component": "sse",
+  "case": "parse/utf8/cut-before-cr",
+  "input": {
+    "stream_base64": "ZGF0YTogYeKCDWRhdGE6IGIKCg=="
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "a�\nb",
+          "id": null
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

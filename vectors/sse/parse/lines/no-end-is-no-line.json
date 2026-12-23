@@ -1,0 +1,20 @@
+{
+  "component": "sse",
+  "case": "parse/lines/no-end-is-no-line",
+  "input": {
+    "stream": "data: a\n\ndata: b"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "a",
+          "id": null
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

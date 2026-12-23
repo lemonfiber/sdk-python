@@ -5,8 +5,15 @@ import time
 
 import pytest
 
-from lemonfiber import UnreadableResponseError
-from lemonfiber._sse import LARGEST, Event, Parser
+from lemonfiber import (
+    EventTooLargeError,
+    HeldTooMuchError,
+    IdUnsendableError,
+    LineTooLongError,
+    StreamLimits,
+    UnreadableResponseError,
+)
+from lemonfiber._sse import MOST_RETRY, SIXTEEN_MIB, Event, Parser
 
 
 def test_an_event_is_its_id_name_and_data() -> None:
@@ -48,32 +55,6 @@ def test_a_character_split_across_chunks_arrives_whole() -> None:
     assert parser.push(encoded[10:]) == [Event(None, "message", "café")]
 
 
-def test_a_line_longer_than_an_event_may_be_is_refused_before_it_is_held() -> None:
-    parser = Parser(largest=10)
-    assert parser.push(b"data: 1234") == []
-    with pytest.raises(UnreadableResponseError) as refused:
-        parser.push(b"5")
-    assert refused.value.what == "the stream carried a line longer than the 10 characters an event may be"
-
-
-def test_an_event_larger_than_an_event_may_be_is_refused_before_it_completes() -> None:
-    parser = Parser(largest=10)
-    assert parser.push(b"data: 12345\ndata: 1234\n") == []
-    with pytest.raises(UnreadableResponseError) as refused:
-        parser.push(b"data: 6\n")
-    assert refused.value.what == "the stream carried an event larger than the 10 characters an event may be"
-
-
-def test_an_event_as_large_as_an_event_may_be_arrives() -> None:
-    parser = Parser(largest=10)
-    assert parser.push(b"data: 12345\ndata: 1234\n\n") == [Event(None, "message", "12345\n1234")]
-
-
-def test_an_event_may_be_megabytes() -> None:
-    assert LARGEST == 16 * 1024 * 1024
-    assert Parser().push(b"data: " + b"x" * (4 * 1024 * 1024) + b"\n\n")[0].data == "x" * (4 * 1024 * 1024)
-
-
 def test_a_long_line_arriving_in_small_chunks_is_read_in_time_proportional_to_it() -> None:
     parser = Parser()
     started = time.monotonic()
@@ -89,12 +70,6 @@ def test_a_sequence_that_is_not_utf8_arrives_as_the_replacement_character() -> N
     assert Parser().push(b"data: a\xffb\n\n") == [Event(None, "message", "a�b")]
 
 
-def test_a_carriage_return_at_the_end_of_a_chunk_ends_its_line_once_more_arrives() -> None:
-    parser = Parser()
-    assert parser.push(b"data: a\n\r") == []
-    assert parser.push(b"x") == [Event(None, "message", "a")]
-
-
 def test_a_line_ended_by_a_carriage_return_alone_is_read_at_once() -> None:
     assert Parser().push(b"data: a\r\rx") == [Event(None, "message", "a")]
 
@@ -106,13 +81,99 @@ def test_a_carriage_return_and_line_feed_split_across_chunks_end_one_line() -> N
     assert parser.push(b"data: b\n\n") == [Event(None, "message", "a\nb")]
 
 
-def test_a_carriage_return_held_counts_toward_the_longest_line() -> None:
-    parser = Parser(largest=9)
-    with pytest.raises(UnreadableResponseError):
-        parser.push(b"data: 123\r")
+def test_the_limits_are_sixteen_mib_a_line_and_an_event_and_thirty_two_held() -> None:
+    assert SIXTEEN_MIB == 16 * 1024 * 1024
+    assert StreamLimits() == StreamLimits(
+        line=SIXTEEN_MIB,
+        event=SIXTEEN_MIB,
+        held=2 * SIXTEEN_MIB,
+        longest_wait=30.0,
+    )
 
 
-def test_data_one_character_past_what_an_event_may_be_is_refused() -> None:
-    parser = Parser(largest=10)
-    with pytest.raises(UnreadableResponseError):
-        parser.push(b"data: 12345\ndata: 12345\n")
+def test_an_event_may_be_megabytes() -> None:
+    assert Parser().push(b"data: " + b"x" * (4 * 1024 * 1024) + b"\n\n")[0].data == "x" * (4 * 1024 * 1024)
+
+
+def test_a_carriage_return_ending_a_chunk_ends_its_line_at_once() -> None:
+    assert Parser().push(b"data: a\n\r") == [Event(None, "message", "a")]
+
+
+@pytest.mark.parametrize(
+    ("limits", "stream", "refusal", "said"),
+    [
+        (
+            StreamLimits(line=10),
+            b"data: 12345",
+            LineTooLongError,
+            "the stream has a line longer than 10 bytes",
+        ),
+        (StreamLimits(line=1), b"da", LineTooLongError, "the stream has a line longer than 1 byte"),
+        (
+            StreamLimits(event=10),
+            b"data: 12345\ndata: 12345\n",
+            EventTooLargeError,
+            "the stream has an event larger than 10 bytes",
+        ),
+        (
+            StreamLimits(event=1),
+            b"data: 12\n",
+            EventTooLargeError,
+            "the stream has an event larger than 1 byte",
+        ),
+        (
+            StreamLimits(held=20),
+            b"data: 1234567890\ndata: 1234",
+            HeldTooMuchError,
+            "the stream asks to hold more than 20 bytes",
+        ),
+        (StreamLimits(held=1), b"da", HeldTooMuchError, "the stream asks to hold more than 1 byte"),
+    ],
+)
+def test_a_stream_past_a_limit_is_refused_naming_it_and_refused_again_after(
+    limits: StreamLimits,
+    stream: bytes,
+    refusal: type[UnreadableResponseError],
+    said: str,
+) -> None:
+    parser = Parser(limits=limits)
+    with pytest.raises(refusal) as refused:
+        parser.push(stream)
+    assert refused.value.what == said
+    assert str(refused.value) == f"That answer did not come from lemonfiber: {said}."
+    with pytest.raises(refusal) as again:
+        parser.push(b"\n\n")
+    assert again.value is refused.value
+
+
+def test_each_refusal_carries_its_kind_and_its_limit() -> None:
+    assert (LineTooLongError(3).kind, LineTooLongError(3).limit) == ("line_too_long", 3)
+    assert (EventTooLargeError(4).kind, EventTooLargeError(4).limit) == ("event_too_large", 4)
+    assert (HeldTooMuchError(5).kind, HeldTooMuchError(5).limit) == ("held_too_much", 5)
+    assert IdUnsendableError().kind == "id_unsendable"
+
+
+@pytest.mark.parametrize("kept", ["a\nb", "a\rb", "a\0b", "\t7", "7\t", "a\x7fb", "été"])
+def test_an_id_no_header_carries_is_refused_to_resume_from(kept: str) -> None:
+    with pytest.raises(IdUnsendableError) as refused:
+        Parser(last_event_id=kept)
+    assert str(refused.value) == (
+        "The id to resume the live stream from cannot be sent back in a Last-Event-ID header: it holds a "
+        "control character, a space or tab at either end, or a character past ASCII."
+    )
+
+
+def test_an_id_with_a_tab_or_space_inside_is_resumed_from() -> None:
+    assert Parser(last_event_id="a\tb c").last_event_id == "a\tb c"
+
+
+def test_a_retry_of_many_leading_zeros_is_read_as_its_value() -> None:
+    parser = Parser()
+    parser.push(b"retry: " + b"0" * 5000 + b"12\n")
+    assert parser.retry == 12
+
+
+def test_a_retry_of_more_digits_than_the_longest_is_ignored() -> None:
+    parser = Parser()
+    parser.push(b"retry: " + b"9" * 5000 + b"\nretry: " + str(MOST_RETRY).encode() + b"0\n")
+    assert parser.retry is None

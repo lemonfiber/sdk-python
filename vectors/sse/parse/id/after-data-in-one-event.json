@@ -1,0 +1,20 @@
+{
+  "component": "sse",
+  "case": "parse/id/after-data-in-one-event",
+  "input": {
+    "stream": "data: a\nid: 7\n\n"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "a",
+          "id": "7"
+        }
+      ],
+      "last_event_id": "7",
+      "retry": null
+    }
+  }
+}

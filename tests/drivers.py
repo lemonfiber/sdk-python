@@ -48,7 +48,7 @@ if TYPE_CHECKING:
     )
     from lemonfiber.device_keys import Registering
     from lemonfiber.push_endpoints import PushEndpointRegistering
-    from lemonfiber.stream import Arrival, Live, Stale
+    from lemonfiber.stream import Arrival, Live, Stale, StreamLimits
 
 SETTLE = 0.25
 """Seconds a loop is given, before it is closed, to finish the closing exchange of its encrypted connections."""
@@ -66,6 +66,10 @@ class Following(Protocol):
 
     def held(self) -> dict[str, Live | Stale]:
         """Return what the stream holds."""
+        ...
+
+    def resumes(self) -> tuple[str | None, float | None]:
+        """Return the id the next opening resumes from and the reconnection time the stream asked for."""
         ...
 
     def close(self) -> None:
@@ -88,6 +92,10 @@ class SyncFollowing:
         """Return what the stream holds."""
         return self.stream.held()
 
+    def resumes(self) -> tuple[str | None, float | None]:
+        """Return the id the next opening resumes from and the reconnection time the stream asked for."""
+        return self.stream.last_event_id, self.stream.reconnection_time
+
     def close(self) -> None:
         """Stop following."""
         self.stream.close()
@@ -109,6 +117,10 @@ class AsyncFollowing:
         """Return what the stream holds."""
         return self.stream.held()
 
+    def resumes(self) -> tuple[str | None, float | None]:
+        """Return the id the next opening resumes from and the reconnection time the stream asked for."""
+        return self.stream.last_event_id, self.stream.reconnection_time
+
     def close(self) -> None:
         """Stop following."""
         self.driver.run(self.stream.aclose())
@@ -117,7 +129,15 @@ class AsyncFollowing:
 class Driver(Protocol):
     """What a test asks of a client, whichever one it is."""
 
-    def events(self, *, silence: float, reconnects: int, first_wait: float) -> Following:
+    def events(
+        self,
+        *,
+        silence: float,
+        reconnects: int,
+        first_wait: float,
+        limits: StreamLimits | None = None,
+        last_event_id: str | None = None,
+    ) -> Following:
         """Follow the stream."""
         ...
 
@@ -245,10 +265,24 @@ class SyncDriver:
         """Hold the client."""
         self.client = client
 
-    def events(self, *, silence: float, reconnects: int, first_wait: float) -> Following:
+    def events(
+        self,
+        *,
+        silence: float,
+        reconnects: int,
+        first_wait: float,
+        limits: StreamLimits | None = None,
+        last_event_id: str | None = None,
+    ) -> Following:
         """Follow the stream."""
         return SyncFollowing(
-            self.client.events(silence=silence, reconnects=reconnects, first_wait=first_wait),
+            self.client.events(
+                silence=silence,
+                reconnects=reconnects,
+                first_wait=first_wait,
+                limits=limits,
+                last_event_id=last_event_id,
+            ),
         )
 
     def read(self, read: Read, query: Query | None = None) -> Envelope:
@@ -389,9 +423,23 @@ class AsyncDriver:
         """Run one call to completion."""
         return self.runner.run(call)
 
-    def events(self, *, silence: float, reconnects: int, first_wait: float) -> Following:
+    def events(
+        self,
+        *,
+        silence: float,
+        reconnects: int,
+        first_wait: float,
+        limits: StreamLimits | None = None,
+        last_event_id: str | None = None,
+    ) -> Following:
         """Follow the stream."""
-        stream = self.client.events(silence=silence, reconnects=reconnects, first_wait=first_wait)
+        stream = self.client.events(
+            silence=silence,
+            reconnects=reconnects,
+            first_wait=first_wait,
+            limits=limits,
+            last_event_id=last_event_id,
+        )
         return AsyncFollowing(self, stream)
 
     def read(self, read: Read, query: Query | None = None) -> Envelope:

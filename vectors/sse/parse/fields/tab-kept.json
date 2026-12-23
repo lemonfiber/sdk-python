@@ -1,0 +1,20 @@
+{
+  "component": "sse",
+  "case": "parse/fields/tab-kept",
+  "input": {
+    "stream": "data:\tx\n\n"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "\tx",
+          "id": null
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

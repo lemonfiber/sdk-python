@@ -1,0 +1,20 @@
+{
+  "component": "sse",
+  "case": "parse/utf8/whole-character",
+  "input": {
+    "stream": "data: café ☕ 𝄞\n\n"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "café ☕ 𝄞",
+          "id": null
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}

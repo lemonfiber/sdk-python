@@ -1,0 +1,20 @@
+{
+  "component": "sse",
+  "case": "parse/id/a-control-character-is-not-sent-back",
+  "input": {
+    "stream": "id: a\u0001b\ndata: x\n\n"
+  },
+  "expect": {
+    "ok": {
+      "events": [
+        {
+          "name": "message",
+          "data": "x",
+          "id": "a\u0001b"
+        }
+      ],
+      "last_event_id": null,
+      "retry": null
+    }
+  }
+}
