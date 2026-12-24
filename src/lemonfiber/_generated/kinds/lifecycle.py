@@ -16,6 +16,7 @@ from ..shared.service import Service
 from ..shared.stack_edit import StackEdit
 from ..shared.stack_move_taken import StackMoveTaken
 from ..shared.unvetted import Unvetted
+from ..shared.waiting import Waiting
 
 
 class LifecycleEnvelope(typing.TypedDict):
@@ -167,6 +168,11 @@ class LifecycleReport(typing.TypedDict):
     unvetted: typing.NotRequired[Unvetted | None]
     """The operator's overlay and every service it changes, where there is one: merged
     over the project this run starts, and held to nothing lemonfiber vets.
+    """
+    waiting: typing.NotRequired[list[Waiting]]
+    """Each service a start holds back until the operator gives what it needs to start, and
+    each held back with one, with everything it waits for and never a value: neither
+    started nor waited on, and not among the services. Empty for every other action.
     """
     watched: typing.NotRequired[str | None]
     """What holding the outside watcher to the stack's monitors came to, where it was

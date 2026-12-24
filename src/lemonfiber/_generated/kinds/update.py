@@ -85,6 +85,11 @@ class StackUpdateReport(typing.TypedDict):
     because it is — but the stack came down for the capture and something has to
     say that it is still down.
     """
+    held: typing.NotRequired[list[str]]
+    """Each service a change moves that the stack holds back, so the run moved none of
+    them: each stays a change the next update offers, and its first start runs it on
+    the release it is pinned to.
+    """
     in_flight: list[str]
     """What the download clients are still working on, named so an operator can
     tell whether the thing they have been waiting for is among them.

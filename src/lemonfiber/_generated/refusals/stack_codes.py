@@ -40,6 +40,11 @@ STACK: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = {
     "STACK-2": ListedRefusal(
         "STACK_UNUSABLE", 500, "Raised when a manifest is readable and this build cannot use it."
     ),
+    "STACK-21": ListedRefusal(
+        "SERVICE_WAITING",
+        409,
+        "Raised where a start or a restart names a service held back until the operator gives what it needs to start.",
+    ),
     "STACK-4": ListedRefusal(
         "STACK_NOT_SET_UP", 500, "Raised when lemonfiber has nowhere to write the stack."
     ),
