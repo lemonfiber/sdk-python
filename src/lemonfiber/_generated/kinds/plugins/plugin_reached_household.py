@@ -282,59 +282,6 @@ class ServiceEgressOpens(typing.TypedDict):
     """The settings of the plugin's own, open where every one is `on`."""
 
 
-class ServiceFields(typing.TypedDict):
-    """The container fields an install record keeps for a service, beyond those every
-    record already holds.
-    """
-
-    args: typing.NotRequired[list[str]]
-    """The arguments its image's own entrypoint is handed, in order."""
-    certificate: typing.NotRequired[ServiceCertificate | None]
-    """The certificate lemonfiber makes for it, where it declares one."""
-    checked: typing.NotRequired[ServiceChecked | None]
-    """The command the engine runs inside it to say it is up, where its health is one."""
-    config_ro: typing.NotRequired[bool]
-    """Whether its configuration directory is read-only."""
-    container_hostname: typing.NotRequired[str | None]
-    """The name its container knows itself by, where it declares one."""
-    data_ro: typing.NotRequired[bool]
-    """Whether its data mount is read-only."""
-    egress: typing.NotRequired[ServiceEgress | None]
-    """The hosts outside the machine it reaches through the egress lemonfiber writes beside
-    it, where it declares them.
-    """
-    env: typing.NotRequired[dict[str, ServiceValue]]
-    """Its environment."""
-    joins: typing.NotRequired[list[str]]
-    """The other services of its plugin it shares the plugin's one network with."""
-    mem_limit_mib: typing.NotRequired[int | None]
-    """Its memory ceiling."""
-    metrics: typing.NotRequired[ServiceMetrics | None]
-    """The exporter it is scraped through, where it declares one."""
-    mount: typing.NotRequired[list[ServiceMount]]
-    """Its further mounts."""
-    network: typing.NotRequired[ServiceNetwork | None]
-    """The network it runs inside."""
-    posture: typing.NotRequired[ServicePosture]
-    """How tightly it is held."""
-    publish: typing.NotRequired[list[ServicePublish]]
-    """Its further published ports."""
-    rebuilt: typing.NotRequired[list[str]]
-    """The paths beneath its configuration directory it rebuilds when they are missing."""
-    rehearsal: typing.NotRequired[ServiceRehearsal | None]
-    """The sibling it configures as its upstream's rehearsal instance, and where that
-    sibling's configuration directory lands in it.
-    """
-    schedule: typing.NotRequired[Schedule | None]
-    """When it runs, where it runs to completion on a schedule rather than for good."""
-    shares_config: typing.NotRequired[str | None]
-    """Where the whole configuration directory of the service it fronts lands in it."""
-    tmpfs: typing.NotRequired[list[str]]
-    """Its scratch paths in memory."""
-    user_mode: typing.NotRequired[ServiceUserModeWritten | None]
-    """Who it runs as, where declared."""
-
-
 class ServiceIdVariables(typing.TypedDict):
     """The two variables an image reads the operator's uid and gid from."""
 
@@ -500,6 +447,38 @@ ServiceMount = typing.TypedDict(
     },
 )
 """A further path mounted from the service's own mount tree."""
+
+
+ServiceFields = typing.TypedDict(
+    "ServiceFields",
+    {
+        "args": typing.NotRequired[list[str]],
+        "certificate": typing.NotRequired[ServiceCertificate | None],
+        "checked": typing.NotRequired[ServiceChecked | None],
+        "config_ro": typing.NotRequired[bool],
+        "container_hostname": typing.NotRequired[str | None],
+        "data_ro": typing.NotRequired[bool],
+        "egress": typing.NotRequired[ServiceEgress | None],
+        "env": typing.NotRequired[dict[str, ServiceValue]],
+        "joins": typing.NotRequired[list[str]],
+        "mem_limit_mib": typing.NotRequired[int | None],
+        "metrics": typing.NotRequired[ServiceMetrics | None],
+        "mount": typing.NotRequired[list[ServiceMount]],
+        "network": typing.NotRequired[ServiceNetwork | None],
+        "posture": typing.NotRequired[ServicePosture],
+        "publish": typing.NotRequired[list[ServicePublish]],
+        "rebuilt": typing.NotRequired[list[str]],
+        "rehearsal": typing.NotRequired[ServiceRehearsal | None],
+        "schedule": typing.NotRequired[Schedule | None],
+        "shares_config": typing.NotRequired[str | None],
+        "tmpfs": typing.NotRequired[list[str]],
+        "user_mode": typing.NotRequired[ServiceUserModeWritten | None],
+        "with": typing.NotRequired[str | None],
+    },
+)
+"""The container fields an install record keeps for a service, beyond those every
+record already holds.
+"""
 
 
 __all__ = [

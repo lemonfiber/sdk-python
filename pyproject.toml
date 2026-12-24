@@ -115,6 +115,7 @@ accepted = [
   { symbol = "lemonfiber._generated.bodies.actions_device_approve.DeviceApproveAction.code", kind = "attribute-changed-value", reason = "The contract at 01a79a1b no longer holds it as it was." },
   { symbol = "lemonfiber._generated.bodies.actions_play.PlayAction.pass_", kind = "attribute-changed-value", reason = "The contract at 01a79a1b no longer holds it as it was." },
   { symbol = "lemonfiber._generated.bodies.actions_settings_secret.SettingsSecretAction.value", kind = "attribute-changed-value", reason = "The contract at 01a79a1b no longer holds it as it was." },
+  { symbol = "lemonfiber._generated.kinds.plugins.plugin_reached_household.ServiceFields", kind = "object-changed-kind", reason = "The contract at 86dfe78f no longer holds it as it was." },
 ]
 
 [tool.lemonfiber.line-cap]
