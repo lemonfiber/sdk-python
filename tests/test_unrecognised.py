@@ -62,3 +62,9 @@ def test_it_is_a_value_held_by_its_word() -> None:
     assert UnrecognisedWord("x") != UnrecognisedWord("y")
     assert len({UnrecognisedWord("x"), UnrecognisedWord("x")}) == 1
     assert repr(UnrecognisedWord("x")) == "UnrecognisedWord(word='x')"
+
+
+@pytest.mark.parametrize("value", ["rationed", "Available", "", 1, None])
+def test_a_value_that_is_not_a_listed_state_or_scope_is_neither(value: object) -> None:
+    assert not is_state(value)
+    assert not is_scope(value)
