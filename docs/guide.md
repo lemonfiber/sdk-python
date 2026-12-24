@@ -240,6 +240,24 @@ permitted. `stack` is the stack's own identifier, the one pairing material
 carries, or `None` where the stack has nowhere to keep one: two credentials
 with the same `stack` reach the same stack.
 
+A stack newer than this package may answer with a state or a scope it has no
+word for. That word arrives as an `UnrecognisedWord`, whose `word` is the word
+exactly as it came, beside every other capability the answer names. It is never
+equal to a listed word, `is_state` and `is_scope` never accept it, and `str()`
+gives the word back, so a `match` over the listed words needs a `case _`:
+
+```python
+from lemonfiber import UnrecognisedWord
+
+match said.of_action("restart"):
+    case "available":
+        offer_restart()
+    case "unconfigured" | "unpermitted" | None:
+        explain_why_not()
+    case UnrecognisedWord(word):
+        say_this_app_has_to_be_updated(word)
+```
+
 ## Acting
 
 `act` sends an action once and never retries it, because a second sending would
