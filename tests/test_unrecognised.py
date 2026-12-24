@@ -58,7 +58,7 @@ def test_no_narrower_accepts_one_holding_a_listed_scope(word: str) -> None:
 
 
 def test_it_is_a_value_held_by_its_word() -> None:
-    assert UnrecognisedWord("x") == UnrecognisedWord("x")
+    assert UnrecognisedWord.among(LISTED, "x") == UnrecognisedWord("x")
     assert UnrecognisedWord("x") != UnrecognisedWord("y")
     assert len({UnrecognisedWord("x"), UnrecognisedWord("x")}) == 1
     assert repr(UnrecognisedWord("x")) == "UnrecognisedWord(word='x')"
