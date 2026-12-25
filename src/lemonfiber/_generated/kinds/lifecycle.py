@@ -13,11 +13,11 @@ from ..shared.dropped import Plan, UpInstallOffered
 from ..shared.forwarded import Forwarded
 from ..shared.move_offered import MoveOffered, Unclaimed
 from ..shared.plugin_proving import PluginProving
-from ..shared.seed_severity import Wiring
+from ..shared.seed_severity import Unstopped, Wiring
 from ..shared.service import Service
 from ..shared.stack_edit import StackEdit
 from ..shared.stack_move_taken import StackMoveTaken
-from ..shared.unchecked import Unchecked, Unstopped
+from ..shared.unchecked import Unchecked
 from ..shared.unvetted import Unvetted
 from ..shared.waiting import Waiting
 

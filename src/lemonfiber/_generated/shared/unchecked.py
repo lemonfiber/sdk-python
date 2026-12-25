@@ -22,18 +22,6 @@ class Unchecked(typing.TypedDict):
     """Why who holds it could not be checked."""
 
 
-class Unstopped(typing.TypedDict):
-    """A service an act started that a proof owed it did not hold for, left running because it
-    could not be stopped again.
-    """
-
-    because: str
-    """Why it could not be stopped."""
-    service: str
-    """The service."""
-
-
 __all__ = [
     "Unchecked",
-    "Unstopped",
 ]

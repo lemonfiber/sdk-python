@@ -11,10 +11,10 @@ from ..shared.changelog_state import Notes
 from ..shared.freshness import Volume
 from ..shared.move_offered import MoveOffered, Unclaimed
 from ..shared.plugin_proving import PluginProving
-from ..shared.seed_severity import Wiring
+from ..shared.seed_severity import Unstopped, Wiring
 from ..shared.stack_edit import StackEdit
 from ..shared.stack_move_taken import StackMoveTaken
-from ..shared.unchecked import Unchecked, Unstopped
+from ..shared.unchecked import Unchecked
 from ..shared.unvetted import Unvetted
 
 
