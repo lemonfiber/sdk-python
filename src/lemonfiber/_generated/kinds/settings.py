@@ -9,7 +9,9 @@ import typing
 
 from ..shared.choosable import Choosable
 from ..shared.plugin_proving import PluginProving
+from ..shared.seed_severity import Wiring
 from ..shared.stack_move_taken import StackMoveTaken
+from ..shared.unchecked import Unchecked, Unstopped
 from ..shared.unvetted import Unvetted
 from ..shared.waiting import Waiting
 
@@ -67,6 +69,11 @@ class ReaderDefault(typing.TypedDict):
 class SecretEntered(typing.TypedDict):
     """A secret the operator entered for a service waiting for it, never with its value."""
 
+    claimed: typing.NotRequired[list[Wiring]]
+    """Each claim the first start of a service it starts asked, as a seed reports one: a
+    part somebody else holds reads as refused and was left running. On a rehearsal, each
+    claim it would ask.
+    """
     deferred: typing.NotRequired[list[str]]
     """Every service held back that it releases while no running form holds it, which the
     next start of a form holding it starts.
@@ -89,6 +96,10 @@ class SecretEntered(typing.TypedDict):
     """Why the proofs owed the services it started could not be asked, or what they came to
     could not be kept, where it could not.
     """
+    unchecked: typing.NotRequired[list[Unchecked]]
+    """Each part lemonfiber's record says it holds that its start left running, since who
+    holds it could not be checked, with the adapter asked and why.
+    """
     unrestarted: typing.NotRequired[str | None]
     """Why the services it restarts or starts were not, where they were not."""
     unstopped: list[Unstopped]
@@ -110,6 +121,11 @@ class SettingChange(typing.TypedDict):
     """What this reading names itself, part by part."""
     applied: bool
     """Whether it was written."""
+    claimed: typing.NotRequired[list[Wiring]]
+    """Each claim the first start of a service it starts asked, as a seed reports one: a
+    part somebody else holds reads as refused and was left running. On a rehearsal, each
+    claim it would ask.
+    """
     deferred: typing.NotRequired[list[str]]
     """Every service held back that the change releases while no running form holds it,
     which the next start of a form holding it starts.
@@ -133,6 +149,10 @@ class SettingChange(typing.TypedDict):
     unasked: typing.NotRequired[str | None]
     """Why the proofs owed the services it started could not be asked, or what they came to
     could not be kept, where it could not.
+    """
+    unchecked: typing.NotRequired[list[Unchecked]]
+    """Each part lemonfiber's record says it holds that its start left running, since who
+    holds it could not be checked, with the adapter asked and why.
     """
     unrestarted: typing.NotRequired[str | None]
     """Why the services it restarts were not restarted, where they were not."""
@@ -262,17 +282,6 @@ class SettingsReport(typing.TypedDict):
     """
 
 
-class Unstopped(typing.TypedDict):
-    """A service an act started that a proof owed it did not hold for, left running because it
-    could not be stopped again.
-    """
-
-    because: str
-    """Why it could not be stopped."""
-    service: str
-    """The service."""
-
-
 SecretRead = typing.TypedDict(
     "SecretRead",
     {
@@ -305,5 +314,4 @@ __all__ = [
     "SettingRead",
     "SettingsEnvelope",
     "SettingsReport",
-    "Unstopped",
 ]

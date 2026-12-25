@@ -9,9 +9,12 @@ import typing
 
 from ..shared.changelog_state import Notes
 from ..shared.freshness import Volume
-from ..shared.move_offered import MoveOffered
+from ..shared.move_offered import MoveOffered, Unclaimed
+from ..shared.plugin_proving import PluginProving
+from ..shared.seed_severity import Wiring
 from ..shared.stack_edit import StackEdit
 from ..shared.stack_move_taken import StackMoveTaken
+from ..shared.unchecked import Unchecked, Unstopped
 from ..shared.unvetted import Unvetted
 
 
@@ -68,6 +71,10 @@ class StackUpdateReport(typing.TypedDict):
     """
     changes: list[UpdateChange]
     """What would move, and what taking each step means."""
+    claimed: typing.NotRequired[list[Wiring]]
+    """Each claim it asked, as a seed reports one: a part somebody else holds reads as
+    refused and was left running. On a rehearsal, each claim it would ask.
+    """
     confirmed: bool
     """Whether the steps were agreed to, or only shown."""
     guards: typing.NotRequired[list[StackMoveTaken]]
@@ -105,6 +112,10 @@ class StackUpdateReport(typing.TypedDict):
     the one it would move to, named so that an update carrying it back takes those
     steps or is refused.
     """
+    proved: typing.NotRequired[list[PluginProving]]
+    """Each proof owed a service it started, with what asking it came to; on a rehearsal,
+    each it would ask, with nothing.
+    """
     pulled_into: typing.NotRequired[Room | None]
     """Where the container engine keeps what the run pulled, as read before the pull:
     nothing for a run that pulled nothing.
@@ -121,6 +132,24 @@ class StackUpdateReport(typing.TypedDict):
     """
     state: UpdateState
     """The one word the run comes to."""
+    stopped: typing.NotRequired[list[str]]
+    """Every service it started that was stopped again because a proof owed it did not
+    hold.
+    """
+    unasked: typing.NotRequired[str | None]
+    """Why the proofs owed the services it started could not be asked, or what they came
+    to could not be kept, where it could not.
+    """
+    unchecked: typing.NotRequired[list[Unchecked]]
+    """Each part lemonfiber's record says it holds whose holder it could not check, left
+    running.
+    """
+    unclaimed: typing.NotRequired[list[Unclaimed]]
+    """Each part it could not claim, stopped again unless `unstopped` names it."""
+    unstopped: typing.NotRequired[list[Unstopped]]
+    """Every service it started that a claim or a proof did not hold for and that could
+    not be stopped again, each with why.
+    """
     unvetted: typing.NotRequired[Unvetted | None]
     """The operator's overlay and every service it changes, where there is one: merged
     over the project this run would start, and held to nothing lemonfiber vets.

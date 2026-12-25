@@ -1,5 +1,5 @@
 # Copyright (c) 2026 NightWorksIO
-"""The shapes `plugin-claims`, `plugins`, `settings` and `status` all carry.
+"""The shapes `lifecycle`, `plugin-claims`, `plugins`, `settings`, `status` and `update` all carry.
 
 Generated from the contract vendored in `contract/`. Do not edit: `just generate` rewrites it,
 and CI fails on any difference.

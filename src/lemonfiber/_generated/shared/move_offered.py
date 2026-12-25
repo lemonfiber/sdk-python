@@ -36,6 +36,24 @@ class MoveOffered(typing.TypedDict):
     """
 
 
+class Unclaimed(typing.TypedDict):
+    """A part a first start could not claim, stopped again unless `unstopped` names it still
+    running.
+    """
+
+    adapter: typing.NotRequired[str | None]
+    """The service speaking `owner.claim` in front of it, which was asked to claim it; none
+    where what is installed or what is held back could not be read to find it.
+    """
+    service: str
+    """The service nobody it trusts holds."""
+    why: str
+    """Why it is not lemonfiber's: open still, a claim that failed, an adapter that did not
+    answer, or what would say so could not be read.
+    """
+
+
 __all__ = [
     "MoveOffered",
+    "Unclaimed",
 ]

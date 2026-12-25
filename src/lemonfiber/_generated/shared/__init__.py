@@ -66,6 +66,7 @@ from . import remedy as _remedy
 from . import run_health as _run_health
 from . import scheduled_run as _scheduled_run
 from . import scope as _scope
+from . import seed_severity as _seed_severity
 from . import service as _service
 from . import set_up as _set_up
 from . import setting_report as _setting_report
@@ -78,6 +79,7 @@ from . import term as _term
 from . import title_kind as _title_kind
 from . import tree as _tree
 from . import triggered as _triggered
+from . import unchecked as _unchecked
 from . import unfilled as _unfilled
 from . import unrated as _unrated
 from . import unsupported_report as _unsupported_report
@@ -147,6 +149,7 @@ from .remedy import *
 from .run_health import *
 from .scheduled_run import *
 from .scope import *
+from .seed_severity import *
 from .service import *
 from .set_up import *
 from .setting_report import *
@@ -159,6 +162,7 @@ from .term import *
 from .title_kind import *
 from .tree import *
 from .triggered import *
+from .unchecked import *
 from .unfilled import *
 from .unrated import *
 from .unsupported_report import *
@@ -229,6 +233,7 @@ __all__ += _remedy.__all__
 __all__ += _run_health.__all__
 __all__ += _scheduled_run.__all__
 __all__ += _scope.__all__
+__all__ += _seed_severity.__all__
 __all__ += _service.__all__
 __all__ += _set_up.__all__
 __all__ += _setting_report.__all__
@@ -241,6 +246,7 @@ __all__ += _term.__all__
 __all__ += _title_kind.__all__
 __all__ += _tree.__all__
 __all__ += _triggered.__all__
+__all__ += _unchecked.__all__
 __all__ += _unfilled.__all__
 __all__ += _unrated.__all__
 __all__ += _unsupported_report.__all__
