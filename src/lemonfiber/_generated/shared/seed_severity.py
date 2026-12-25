@@ -1,5 +1,5 @@
 # Copyright (c) 2026 NightWorksIO
-"""The shapes `lifecycle`, `seed`, `settings` and `update` all carry.
+"""The shapes `lifecycle`, `reset`, `seed`, `settings` and `update` all carry.
 
 Generated from the contract vendored in `contract/`. Do not edit: `just generate` rewrites it,
 and CI fails on any difference.
@@ -173,6 +173,10 @@ class SeedStateRestarted(typing.TypedDict):
     answered.
     """
 
+    left: typing.NotRequired[str | None]
+    """A service started with it that the one gate holds back, left as it was, and
+    why; absent where none was left.
+    """
     service: str
     """The service started again."""
     state: typing.Literal["restarted"]
@@ -287,6 +291,17 @@ class SeedStateWouldWire(typing.TypedDict):
     """
 
 
+class Unstopped(typing.TypedDict):
+    """A service an act started that a proof owed it did not hold for, left running because it
+    could not be stopped again.
+    """
+
+    because: str
+    """Why it could not be stopped."""
+    service: str
+    """The service."""
+
+
 class Wiring(typing.TypedDict):
     """One connection, and how it turned out."""
 
@@ -324,5 +339,6 @@ __all__ = [
     "SeedStateWouldAdopt",
     "SeedStateWouldTakeBack",
     "SeedStateWouldWire",
+    "Unstopped",
     "Wiring",
 ]

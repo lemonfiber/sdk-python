@@ -7,6 +7,7 @@ and CI fails on any difference.
 
 import typing
 
+from ..shared.seed_severity import Unstopped, Wiring
 from ..shared.stack_edit import StackEdit
 from ..shared.stack_move_taken import StackMoveTaken
 
@@ -33,6 +34,12 @@ class ResetReport(typing.TypedDict):
     change, or on a reading would move, for good and with no yes of its own; one it
     could not move stays on offer and says why.
     """
+    not_put_back: typing.NotRequired[list[Wiring]]
+    """Each connection the reset could not put back, and how it stands: a part it could not
+    claim back, which a confirmed reset stops again with each service started with it, a
+    part whose adapter does not offer to say who holds it, and a service a claim started
+    again beside which a sibling the one gate holds was left as it is.
+    """
     offer: str
     """The name of this reading, which the reset takes as its yes."""
     rehearsed: bool
@@ -48,6 +55,10 @@ class ResetReport(typing.TypedDict):
     reverted_connections: list[str]
     """The service connections whose drifted value was reverted to lemonfiber's — or,
     unconfirmed, would be — each named as it reads in a seed report.
+    """
+    unstopped: typing.NotRequired[list[Unstopped]]
+    """Each service a stop of a part the reset could not claim back left running, with why;
+    none where every such part was stopped.
     """
 
 

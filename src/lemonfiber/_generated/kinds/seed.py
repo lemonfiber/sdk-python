@@ -7,7 +7,7 @@ and CI fails on any difference.
 
 import typing
 
-from ..shared.seed_severity import Wiring
+from ..shared.seed_severity import Unstopped, Wiring
 
 
 type Assessment = typing.Literal["assessed", "unassessable"]
@@ -39,6 +39,10 @@ class SeedReport(typing.TypedDict):
     lemonfiber would write is what it would write. What changes is that two of the
     states are reachable only here, and that the last line of the report is an
     instruction to run it for real rather than to run it again.
+    """
+    unstopped: typing.NotRequired[list[Unstopped]]
+    """Each service a stop of a part the seed could not claim left running, with why;
+    none where every such part was stopped.
     """
     wirings: list[Wiring]
     """Every connection attempted, and how each turned out."""
