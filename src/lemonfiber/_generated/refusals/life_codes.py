@@ -46,6 +46,16 @@ LIFE: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = {
         409,
         "Raised when a start finds a directory of the stack's own on the way to a service's mount source that is another user's.",
     ),
+    "LIFE-18": ListedRefusal(
+        "UNCLAIMED_STOPPED",
+        409,
+        "Raised when the first start of a service the stack held back could not claim the part in front of it, and stopped it again.",
+    ),
+    "LIFE-19": ListedRefusal(
+        "UNCLAIMED_RUNNING",
+        500,
+        "Raised when a part lemonfiber could not claim is still running because stopping it again failed too.",
+    ),
     "LIFE-3": ListedRefusal("ALREADY_WORKING", 409, "Another run is already working on this stack."),
     "LIFE-4": ListedRefusal(
         "REGISTRY_REFUSED", 400, "Fetching images is switched off, so there was nothing to fetch with."
