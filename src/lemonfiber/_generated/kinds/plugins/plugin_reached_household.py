@@ -452,6 +452,7 @@ ServiceMount = typing.TypedDict(
 ServiceFields = typing.TypedDict(
     "ServiceFields",
     {
+        "accounts_in": typing.NotRequired[list[str]],
         "args": typing.NotRequired[list[str]],
         "certificate": typing.NotRequired[ServiceCertificate | None],
         "checked": typing.NotRequired[ServiceChecked | None],
