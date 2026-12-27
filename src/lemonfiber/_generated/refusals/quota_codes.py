@@ -23,7 +23,9 @@ QUOTA: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = {
         "NOBODY", 404, "Raised where nobody in the household goes by the name that was given."
     ),
     "QUOTA-7": ListedRefusal(
-        "NEVER_HERE", 404, "Raised where the request service holds no account for somebody who has one here."
+        "NEVER_HERE",
+        404,
+        "Raised where the request service holds no account for somebody who has one here, and made none when it was asked to.",
     ),
 }
 """What the contract says of each `QUOTA` code."""
