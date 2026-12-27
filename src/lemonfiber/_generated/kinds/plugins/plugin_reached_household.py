@@ -466,6 +466,7 @@ ServiceFields = typing.TypedDict(
         "metrics": typing.NotRequired[ServiceMetrics | None],
         "mount": typing.NotRequired[list[ServiceMount]],
         "network": typing.NotRequired[ServiceNetwork | None],
+        "pictures": typing.NotRequired[str | None],
         "posture": typing.NotRequired[ServicePosture],
         "publish": typing.NotRequired[list[ServicePublish]],
         "rebuilt": typing.NotRequired[list[str]],
