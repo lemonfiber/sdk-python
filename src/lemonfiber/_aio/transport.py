@@ -2,6 +2,7 @@
 """Sending one call to a stack over aiohttp: each route in turn, its pin or verifying context, no proxy, no redirect."""
 
 import asyncio
+import itertools
 import ssl
 from http import HTTPMethod
 from typing import TYPE_CHECKING, Final
@@ -64,16 +65,14 @@ def once() -> aiohttp.ClientMiddlewareType:
     aiohttp sends a removal again by itself where its connection closed before
     the answer, and the stack may have carried the first one out.
     """
-    sent = False
+    sent_before = itertools.count()
 
     async def sent_once(
         request: aiohttp.ClientRequest,
         handler: aiohttp.ClientHandlerType,
     ) -> aiohttp.ClientResponse:
-        nonlocal sent
-        if sent:
+        if next(sent_before):
             raise aiohttp.ClientConnectionError
-        sent = True
         return await handler(request)
 
     return sent_once
