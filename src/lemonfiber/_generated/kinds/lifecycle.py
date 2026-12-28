@@ -43,11 +43,16 @@ class LifecycleReport(typing.TypedDict):
     """
     command: list[str]
     """The exact command, so what happened is never a matter of trust."""
+    compose_said: typing.NotRequired[str | None]
+    """The last lines Compose wrote where the command it ran did not succeed, each value the
+    secret store holds withheld. Absent where it succeeded, said nothing or did not run.
+    """
     condition: typing.NotRequired[Condition | None]
     """What those services amount to, as one word."""
     fencing: typing.NotRequired[str | None]
     """Why the addresses of the engine's host were not asked or not kept for a fence, where
-    a service is fenced and they were not. Absent for every other action.
+    a service is fenced and they were not; on a rehearsal, that a start asks the engine
+    first. Absent for every other action.
     """
     forwarded: typing.NotRequired[Forwarded | None]
     """The VPN's forwarded port before the start and after it, and whether every client

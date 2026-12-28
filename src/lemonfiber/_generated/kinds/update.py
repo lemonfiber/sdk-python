@@ -14,6 +14,7 @@ from ..shared.plugin_proving import PluginProving
 from ..shared.seed_severity import Unstopped, Wiring
 from ..shared.stack_edit import StackEdit
 from ..shared.stack_move_taken import StackMoveTaken
+from ..shared.substitution_unran import SubstitutionUnran
 from ..shared.unchecked import Unchecked
 from ..shared.unvetted import Unvetted
 
@@ -132,6 +133,11 @@ class StackUpdateReport(typing.TypedDict):
     """
     state: UpdateState
     """The one word the run comes to."""
+    stayed_down: typing.NotRequired[list[SubstitutionUnran]]
+    """Each service the run stopped for the backup that its last start did not bring back,
+    since the stack holds it back, with why: what it waits for, a proof owed it that did
+    not hold, or that no fence or no egress can be written for it.
+    """
     stopped: typing.NotRequired[list[str]]
     """Every service it started that was stopped again because a proof owed it did not
     hold.

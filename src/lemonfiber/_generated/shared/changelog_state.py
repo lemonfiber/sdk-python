@@ -59,6 +59,10 @@ class Release(typing.TypedDict):
     """What it set out to deliver, in the words the version was staged under."""
     groups: list[Group]
     """The changes, gathered by what kind of change each is."""
+    notices: typing.NotRequired[list[str]]
+    """What somebody has to do or avoid because of it, a paragraph each, in the order its
+    commits were made.
+    """
     patches: typing.NotRequired[str | None]
     """The version this one patched, where it is a patch."""
     released_on: typing.NotRequired[str | None]

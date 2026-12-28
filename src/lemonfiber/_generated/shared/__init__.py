@@ -75,6 +75,7 @@ from . import stack_edit as _stack_edit
 from . import stack_move_taken as _stack_move_taken
 from . import stage as _stage
 from . import stance as _stance
+from . import substitution_unran as _substitution_unran
 from . import term as _term
 from . import title_kind as _title_kind
 from . import tree as _tree
@@ -158,6 +159,7 @@ from .stack_edit import *
 from .stack_move_taken import *
 from .stage import *
 from .stance import *
+from .substitution_unran import *
 from .term import *
 from .title_kind import *
 from .tree import *
@@ -242,6 +244,7 @@ __all__ += _stack_edit.__all__
 __all__ += _stack_move_taken.__all__
 __all__ += _stage.__all__
 __all__ += _stance.__all__
+__all__ += _substitution_unran.__all__
 __all__ += _term.__all__
 __all__ += _title_kind.__all__
 __all__ += _tree.__all__

@@ -45,6 +45,16 @@ STACK: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = {
         409,
         "Raised where a start or a restart names a service held back until the operator gives what it needs to start.",
     ),
+    "STACK-22": ListedRefusal(
+        "FENCE_UNHELD",
+        409,
+        "Raised where a start would run services behind a fence and the engine was not shown to hold its rules.",
+    ),
+    "STACK-23": ListedRefusal(
+        "PROJECT_UNREADABLE",
+        500,
+        "Raised where the project lemonfiber would write for Docker is none Compose reads.",
+    ),
     "STACK-4": ListedRefusal(
         "STACK_NOT_SET_UP", 500, "Raised when lemonfiber has nowhere to write the stack."
     ),

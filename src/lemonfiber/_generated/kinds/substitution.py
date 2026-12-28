@@ -9,6 +9,7 @@ import typing
 
 from ..shared.credential_grant_ended import CredentialGrantEnded
 from ..shared.stack_move_taken import StackMoveTaken
+from ..shared.substitution_unran import SubstitutionUnran
 from ..shared.unfilled import Unfilled
 from ..shared.unvetted import Unvetted
 
@@ -121,19 +122,9 @@ class SubstitutionReport(typing.TypedDict):
     """
 
 
-class SubstitutionUnran(typing.TypedDict):
-    """A part a substitution was to stop or start and could not."""
-
-    because: str
-    """Why it was not."""
-    service: str
-    """The part's service."""
-
-
 __all__ = [
     "LeftBehind",
     "Substitution",
     "SubstitutionEnvelope",
     "SubstitutionReport",
-    "SubstitutionUnran",
 ]

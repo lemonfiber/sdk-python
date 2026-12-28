@@ -209,8 +209,8 @@ class ActionReseed(typing.TypedDict):
     """Write the value the secret store holds of a plugin's minted secret back into a
     starting file, where the shipped file puts the placeholder.
 
-    Only where it still holds what was written. One written since is somebody else's
-    work now, and is left exactly as it is.
+    Only where the line it stands on still holds the value that was written, or a hash of
+    it. The rest of the file is the service's to write, and is kept as it is.
     """
 
     does: typing.Literal["reseed"]
@@ -221,7 +221,7 @@ class ActionReseed(typing.TypedDict):
     secret: str
     """The secret, by its id."""
     written: int
-    """The checksum of what lemonfiber wrote, which has to still be what is there."""
+    """The checksum of the file as lemonfiber wrote it."""
 
 
 class ActionResettle(typing.TypedDict):
