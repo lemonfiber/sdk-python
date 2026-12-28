@@ -47,16 +47,20 @@ def test_work_that_ended_before_it_finished_is_ended(client: Driver, stack: Stac
     assert stack.arrived[0].method == "DELETE"
 
 
+NOWHERE = "it is a {!r} document at status {}, which says nothing of where work stands"
+UNEXPLAINED = "it says the work ended and not why, in a word"
+
+
 @pytest.mark.parametrize(
-    ("status", "answered"),
+    ("status", "answered", "said"),
     [
-        (200, STARTED),
-        (202, ENDED),
-        (202, envelope("repair", {"done": True})),
-        (200, envelope("status", {"services": []})),
-        (200, envelope("ended", {"job": "j-1", "action": "repair"})),
-        (200, envelope("ended", {"job": "j-1", "action": "repair", "ended": 1})),
-        (200, envelope("ended", "released")),
+        (200, STARTED, NOWHERE.format("job", 200)),
+        (202, ENDED, NOWHERE.format("ended", 202)),
+        (202, envelope("repair", {"done": True}), NOWHERE.format("repair", 202)),
+        (200, envelope("status", {"services": []}), NOWHERE.format("status", 200)),
+        (200, envelope("ended", {"job": "j-1", "action": "repair"}), UNEXPLAINED),
+        (200, envelope("ended", {"job": "j-1", "action": "repair", "ended": 1}), UNEXPLAINED),
+        (200, envelope("ended", "released"), UNEXPLAINED),
     ],
     ids=[
         "going, at the status of what is over",
@@ -73,10 +77,12 @@ def test_an_answer_no_work_is_told_with_is_refused(
     stack: Stack,
     status: int,
     answered: dict[str, object],
+    said: str,
 ) -> None:
     stack.reply("GET", "/api/jobs/j-1", Reply(status, answered))
-    with pytest.raises(UnreadableResponseError):
+    with pytest.raises(UnreadableResponseError) as refused:
         client.job("j-1")
+    assert refused.value.what == said
 
 
 def test_a_forgotten_name_answers_where_the_work_stood(client: Driver, stack: Stack) -> None:
