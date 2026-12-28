@@ -54,6 +54,28 @@ def test_an_object_is_a_typed_dict_with_its_required_and_optional_keys(tmp_path:
     assert module.Problem.__annotations__["severity"] == typing.Literal["advisory", "error"]
 
 
+def test_a_field_that_goes_away_says_so_after_its_description(tmp_path: pathlib.Path) -> None:
+    offer = {
+        "type": "object",
+        "properties": {
+            "bare": {"type": "string", "deprecated": True},
+            "decline": {"type": "string", "deprecated": True, "description": "Replaced by `link`."},
+            "link": {"type": "string", "deprecated": False, "description": "The personal link."},
+            "linked": {"$ref": "#/$defs/Code", "deprecated": True},
+        },
+    }
+    generated(tmp_path, artefact({"offer": kind({"$ref": "#/$defs/Offer"}, {"Offer": offer, "Code": CODE})}))
+    written = source(tmp_path, "kinds", "offer.py")
+    going = "Deprecated: this field is going away."
+    assert f'    bare: typing.NotRequired[str]\n    """{going}"""\n' in written
+    assert (
+        f'    decline: typing.NotRequired[str]\n    """Replaced by `link`.\n\n    {going}\n    """\n'
+        in written
+    )
+    assert '    link: typing.NotRequired[str]\n    """The personal link."""\n' in written
+    assert f'    linked: typing.NotRequired[Code]\n    """{going}"""\n' in written
+
+
 def test_each_kind_has_an_envelope_naming_it(tmp_path: pathlib.Path) -> None:
     module = generated(
         tmp_path,

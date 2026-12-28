@@ -25,7 +25,10 @@ DIALECT = "$schema"
 INLINE = "#/$defs/"
 """How the artefact spells a reference to a definition beside it, before the definition's name."""
 
-ANNOTATIONS = frozenset({"description", "title", "default", "examples", "$comment"})
+DEPRECATED = "deprecated"
+"""The keyword marking a field that goes away, which its docstring says."""
+
+ANNOTATIONS = frozenset({"description", "title", "default", "examples", "$comment", DEPRECATED})
 """Keywords that describe a schema without constraining what it matches."""
 
 MARK = "x-lemonfiber-secret"

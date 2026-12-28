@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, cast
 from scripts.contract_generator.actions import DRY_RUN, NAMED, REQUEST, ROUTE
 from scripts.contract_generator.artefact import (
     ANNOTATIONS,
+    DEPRECATED,
     DIALECT,
     INLINE,
     MARK,
@@ -64,6 +65,9 @@ REFERENCE = re.compile(rf"^{re.escape(INLINE)}([^/]+)$")
 
 PRIMITIVES = {"string": "str", "integer": "int", "number": "float", "boolean": "bool", "null": "None"}
 """The Python type of each JSON type that holds no other value."""
+
+GOING_AWAY = "Deprecated: this field is going away."
+"""What the docstring of a field the contract marks as going away ends with."""
 
 REHEARSING = "Whether to rehearse: write nothing, and answer with what the action would do."
 """What `dry_run` is, on every action that can be rehearsed."""
@@ -151,6 +155,15 @@ def joined(node: dict[str, object], origin: str) -> dict[str, object]:
             },
         )
     return {**rest, combinator: branches}
+
+
+def documented(prop: Mapping[str, object]) -> str | None:
+    """Return what a field's docstring says: its description, and that it goes away where the contract marks it so."""
+    said = prop.get("description")
+    parts = [said] if isinstance(said, str) else []
+    if prop.get(DEPRECATED) is True:
+        parts.append(GOING_AWAY)
+    return "\n\n".join(parts) or None
 
 
 @dataclass
@@ -279,13 +292,12 @@ class Writer:
             if secret:
                 self.conceal(key, where)
             prop = self.node(schema, where)
-            said = prop.get("description")
             fields.append(
                 Field(
                     key,
                     self.annotation(prop, name + pascal(key), where),
                     needed=key in required,
-                    description=said if isinstance(said, str) else None,
+                    description=documented(prop),
                 ),
             )
         return fields
