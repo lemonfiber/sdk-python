@@ -70,6 +70,11 @@ class Streamed:
     """Headers sent beside, or in place of, the event stream's own. The body is sent chunked, so no length."""
 
 
+@dataclass(frozen=True)
+class Unanswered:
+    """A request the stand-in reads and leaves unanswered, closing its connection."""
+
+
 def event(kind: str, data: object, event_id: str | None = None, version: int = API_VERSION) -> bytes:
     """Return one server-sent event carrying an envelope, as lemonfiber writes one."""
     lines = [] if event_id is None else [f"id: {event_id}"]
@@ -101,10 +106,11 @@ class Arrived:
 class Stack:
     """A loopback server answering each method and path with the replies it was given, in order."""
 
-    def __init__(self, *, tls: bool = False) -> None:
-        """Prepare the server, with a certificate of its own where it serves TLS."""
+    def __init__(self, *, tls: bool = False, idle: float = 75.0) -> None:
+        """Prepare the server, with a certificate of its own where it serves TLS, closing a connection idle this long."""
+        self._idle = idle
         self.arrived: list[Arrived] = []
-        self._replies: dict[tuple[str, str], list[Reply | Streamed]] = {}
+        self._replies: dict[tuple[str, str], list[Reply | Streamed | Unanswered]] = {}
         self._loop = asyncio.new_event_loop()
         self._thread = threading.Thread(target=self._loop.run_forever, daemon=True)
         self._runner: web.AppRunner | None = None
@@ -122,7 +128,7 @@ class Stack:
             self.pin = hashlib.sha256(der).hexdigest()
         self.port = 0
 
-    def reply(self, method: str, path: str, *replies: Reply | Streamed) -> None:
+    def reply(self, method: str, path: str, *replies: Reply | Streamed | Unanswered) -> None:
         """Answer a method and path with these replies in turn, the last one from then on."""
         self._replies[method, path] = list(replies)
 
@@ -150,6 +156,10 @@ class Stack:
         reply = queued.pop(0) if len(queued) > 1 else queued[0]
         if isinstance(reply, Streamed):
             return await self._stream(request, reply)
+        if isinstance(reply, Unanswered):
+            if request.transport is not None:
+                request.transport.abort()
+            return web.Response()
         if reply.delay:
             await asyncio.sleep(reply.delay)
         content, content_type = reply.encoded()
@@ -170,7 +180,12 @@ class Stack:
     async def _start(self) -> None:
         application = web.Application()
         application.router.add_route("*", "/{tail:.*}", self._handle)
-        self._runner = web.AppRunner(application, access_log=None, shutdown_timeout=0.1)
+        self._runner = web.AppRunner(
+            application,
+            access_log=None,
+            shutdown_timeout=0.1,
+            keepalive_timeout=self._idle,
+        )
         await self._runner.setup()
         site = web.TCPSite(self._runner, "127.0.0.1", 0, ssl_context=self._context)
         await site.start()

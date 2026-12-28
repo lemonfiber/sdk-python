@@ -3,6 +3,7 @@
 
 import asyncio
 import ssl
+from http import HTTPMethod
 from typing import TYPE_CHECKING, Final
 
 import aiohttp
@@ -49,6 +50,44 @@ async def unproxied(
 STRAIGHT: Final = (unproxied,)
 """The middlewares every request is sent through: this one, in place of any the session holds."""
 
+IDLE_AT_MOST: Final = 5.0
+"""How many seconds a session of this package's own keeps a connection nothing goes over.
+
+The web surface closes one after ten. An application whose loop is blocked does
+not notice that, and what it sent next on the closed connection would be lost.
+"""
+
+
+def once() -> aiohttp.ClientMiddlewareType:
+    """Return a middleware that lets one request through a single time.
+
+    aiohttp sends a removal again by itself where its connection closed before
+    the answer, and the stack may have carried the first one out.
+    """
+    sent = False
+
+    async def sent_once(
+        request: aiohttp.ClientRequest,
+        handler: aiohttp.ClientHandlerType,
+    ) -> aiohttp.ClientResponse:
+        nonlocal sent
+        if sent:
+            raise aiohttp.ClientConnectionError
+        sent = True
+        return await handler(request)
+
+    return sent_once
+
+
+def middlewares_for(call: Call) -> tuple[aiohttp.ClientMiddlewareType, ...]:
+    """Return what a call is sent through: straight, and once where it changes something."""
+    return STRAIGHT if call.method is HTTPMethod.GET else (*STRAIGHT, once())
+
+
+def own_session() -> aiohttp.ClientSession:
+    """Open a session of this package's own, which lets an idle connection go before the stack closes it."""
+    return aiohttp.ClientSession(connector=aiohttp.TCPConnector(keepalive_timeout=IDLE_AT_MOST))
+
 
 def tls_for(address: Address) -> TlsSetting:
     """Return what every request to an address is checked with: its pin, a verifying context, or nothing."""
@@ -90,7 +129,7 @@ async def attempt(
             headers={**call.headers, **route.headers()},
             ssl=tls,
             server_hostname=route.named,
-            middlewares=STRAIGHT,
+            middlewares=middlewares_for(call),
             allow_redirects=False,
             raise_for_status=False,
             timeout=limit,

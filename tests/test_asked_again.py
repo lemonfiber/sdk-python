@@ -2,6 +2,7 @@
 """A read is asked again after a passing failure, within its wait; nothing else is."""
 
 import socket
+import time
 from typing import TYPE_CHECKING
 
 import pytest
@@ -11,13 +12,12 @@ from lemonfiber._protocol import retry
 from lemonfiber._protocol.calls import Answer
 from tests.conftest import DECLARED_PAUSE, PRINTED, QUICK_PAUSE
 from tests.drivers import connect
-from tests.stack import Reply, envelope
+from tests.stack import Reply, Stack, Unanswered, envelope
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
     from tests.drivers import Driver, Flavour
-    from tests.stack import Stack
 
 STATUS = envelope("status", {})
 PASSING = Reply(503)
@@ -144,3 +144,44 @@ def test_a_read_nothing_answers_is_asked_again_and_then_unreachable(flavour: Fla
     with pytest.raises(UnreachableError, match="not answering"):
         driver.read(Read.STATUS)
     driver.close()
+
+
+@pytest.mark.parametrize(("method", "path", "call"), ASKED_ONCE, ids=[path for _, path, _ in ASKED_ONCE])
+def test_what_changes_something_and_is_left_unanswered_is_not_sent_again(
+    client: Driver,
+    stack: Stack,
+    method: str,
+    path: str,
+    call: Callable[[Driver], object],
+) -> None:
+    stack.reply(method, path, Unanswered())
+    with pytest.raises(UnreachableError):
+        call(client)
+    assert len(stack.arrived) == 1
+
+
+def test_a_removal_left_unanswered_is_not_sent_again_through_a_session_of_the_callers(stack: Stack) -> None:
+    stack.reply("DELETE", "/api/jobs/j", Unanswered())
+    client = connect("async", Address(stack.url), Credential(PRINTED), session=True)
+    with pytest.raises(UnreachableError):
+        client.release("j")
+    client.close()
+    assert len(stack.arrived) == 1
+
+
+BLOCKED = 6.0
+"""How many seconds an application holds its loop, past what an idle connection is kept for."""
+
+
+def test_what_follows_a_blocked_loop_does_not_go_out_on_a_connection_the_stack_closed(
+    flavour: Flavour,
+) -> None:
+    with Stack(idle=1.0) as stack:
+        stack.reply("GET", "/api/status", Reply(body=STATUS))
+        stack.reply("POST", "/api/actions/restart", Reply(body=envelope("lifecycle", {})))
+        client = connect(flavour, Address(stack.url), Credential(PRINTED))
+        client.read(Read.STATUS)
+        time.sleep(BLOCKED)
+        client.act("restart")
+        client.close()
+    assert [one.method for one in stack.arrived] == ["GET", "POST"]

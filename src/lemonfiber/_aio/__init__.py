@@ -15,7 +15,7 @@ from typing import TYPE_CHECKING, Self, overload
 
 import aiohttp
 
-from lemonfiber._aio.transport import STRAIGHT, TlsSetting, asked, checked, exchange, tls_for
+from lemonfiber._aio.transport import STRAIGHT, TlsSetting, asked, checked, exchange, own_session, tls_for
 from lemonfiber._protocol import operation
 from lemonfiber._protocol.calls import DEFAULT_TIMEOUT, REFERENCE, TITLE, Call, received, with_credential
 from lemonfiber._protocol.following import DEFAULT_EVERY, job_name, next_wait
@@ -95,7 +95,7 @@ class AsyncClient:
         if self._given is not None:
             return self._given
         if self._owned is None:
-            self._owned = aiohttp.ClientSession()
+            self._owned = own_session()
         return self._owned
 
     async def _run[T](self, operated: operation.Operation[T]) -> T:
@@ -422,7 +422,7 @@ async def admit_async(
     limit = aiohttp.ClientTimeout(total=DEFAULT_TIMEOUT)
     if session is not None:
         return offered.read(await exchange(checked(session), address, tls, offered.call, limit))
-    async with aiohttp.ClientSession() as opened:
+    async with own_session() as opened:
         return offered.read(await exchange(opened, address, tls, offered.call, limit))
 
 
@@ -438,5 +438,5 @@ async def collect_async(link: KeyLink, *, session: aiohttp.ClientSession | None 
     limit = aiohttp.ClientTimeout(total=DEFAULT_TIMEOUT)
     if session is not None:
         return collecting.read(await exchange(checked(session), link.address, tls, collecting.call, limit))
-    async with aiohttp.ClientSession() as opened:
+    async with own_session() as opened:
         return collecting.read(await exchange(opened, link.address, tls, collecting.call, limit))
