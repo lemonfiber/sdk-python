@@ -12,6 +12,7 @@ from .admit_codes import ADMIT
 from .announce_codes import ANNOUNCE
 from .ask_codes import ASK
 from .automation_codes import AUTOMATION
+from .backup_codes import BACKUP
 from .bundle_codes import BUNDLE
 from .cleanup_codes import CLEANUP
 from .cred_codes import CRED
@@ -55,6 +56,7 @@ REFUSAL_CODES: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = types.
         **ANNOUNCE,
         **ASK,
         **AUTOMATION,
+        **BACKUP,
         **BUNDLE,
         **CLEANUP,
         **CRED,

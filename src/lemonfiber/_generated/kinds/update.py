@@ -9,7 +9,7 @@ import typing
 
 from ..shared.changelog_state import Notes
 from ..shared.freshness import Volume
-from ..shared.move_offered import MoveOffered, Unclaimed
+from ..shared.jump import MoveOffered, Unclaimed, UpdateChange
 from ..shared.plugin_proving import PluginProving
 from ..shared.seed_severity import Unstopped, Wiring
 from ..shared.stack_edit import StackEdit
@@ -21,16 +21,6 @@ from ..shared.unvetted import Unvetted
 
 type Ending = typing.Literal["updated", "not-fetched", "not-started", "not-reached"]
 """How one service's update ended."""
-
-
-type Jump = typing.Literal["major", "minor", "patch", "untellable"]
-"""How large a step from one version to another is.
-
-Named after the part of the version that moved rather than after a size, because
-that is the fact an operator weighs: a first-number change is where a project puts
-the work that breaks configurations, and the two behind it are where it puts the
-work that does not.
-"""
 
 
 type Room = RoomMeasured | RoomUnverified
@@ -79,8 +69,8 @@ class StackUpdateReport(typing.TypedDict):
     confirmed: bool
     """Whether the steps were agreed to, or only shown."""
     guards: typing.NotRequired[list[StackMoveTaken]]
-    """Each of lemonfiber's own guards this run moved onto its plugin, or would move once
-    confirmed, for good and with no yes of its own; one it could not move stays on
+    """Each of lemonfiber's own guards this run moved onto its plugin or brought to this
+    release's copy of it, or would once confirmed, for good and with no yes of its own; one it could not move stays on
     offer and says why.
     """
     halted: typing.NotRequired[str | None]
@@ -102,11 +92,17 @@ class StackUpdateReport(typing.TypedDict):
     """What the download clients are still working on, named so an operator can
     tell whether the thing they have been waiting for is among them.
     """
+    left_stopped: typing.NotRequired[list[str]]
+    """Each service the run had to start and stopped again, since it did not run before."""
     moved: typing.NotRequired[list[StackMoveTaken]]
-    """Each move in place this run took, or tried to take and could not, with why."""
+    """Each move in place and each update of a plugin this run took, or tried to take and
+    could not, with why.
+    """
     moves: typing.NotRequired[list[MoveOffered]]
     """Each part this release installs as a plugin that the stack still runs as its own
-    service after this run: a move in place on offer, which a confirmed update takes.
+    service after this run, a move in place on offer, and each plugin still installed at
+    another copy than this release's, an update of it on offer: a confirmed update takes
+    both.
     """
     offer: str
     """The offer this answers: every step, from the release each service stands on to
@@ -162,25 +158,6 @@ class StackUpdateReport(typing.TypedDict):
     """
 
 
-class UpdateChange(typing.TypedDict):
-    """What updating one service would change."""
-
-    because: str
-    """What the step means, in the words an operator decides on."""
-    current: str
-    """The version it is standing on now."""
-    irreversible: bool
-    """Whether taking it is a step nothing walks back."""
-    jump: Jump
-    """How large the step between them is."""
-    refused: bool
-    """Whether lemonfiber refuses to take it at all."""
-    service: str
-    """The service, by its manifest id, which is also its Compose service name."""
-    target: str
-    """The version this build pins for it."""
-
-
 class UpdateEnvelope(typing.TypedDict):
     """The envelope carrying `update`."""
 
@@ -226,13 +203,11 @@ UpdateApplied = typing.TypedDict(
 
 __all__ = [
     "Ending",
-    "Jump",
     "Room",
     "RoomMeasured",
     "RoomUnverified",
     "StackUpdateReport",
     "UpdateApplied",
-    "UpdateChange",
     "UpdateEnvelope",
     "UpdateReversal",
     "UpdateState",

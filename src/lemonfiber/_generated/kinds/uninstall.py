@@ -186,6 +186,10 @@ class UninstallRemovalComplete(typing.TypedDict):
     """The credentials this destroyed, said rather than left to be inferred."""
     gone: list[str]
     """What went, by the name the manifest gave it."""
+    not_backed_up: bool
+    """Whether no backup was made of the configuration this destroyed, because no file
+    of it was there to copy.
+    """
     state: typing.Literal["complete"]
 
 
@@ -208,6 +212,10 @@ class UninstallRemovalPartial(typing.TypedDict):
     """What went, by the name the manifest gave it."""
     left: list[UninstallLeft]
     """What is still there, and how to remove it."""
+    not_backed_up: bool
+    """Whether no backup was made of the configuration this destroyed, because no file
+    of it was there to copy.
+    """
     state: typing.Literal["partial"]
 
 

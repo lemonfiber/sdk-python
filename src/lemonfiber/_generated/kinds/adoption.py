@@ -25,6 +25,10 @@ class AdoptReport(typing.TypedDict):
     mounted nothing worth capturing. Present on an adoption that went through,
     because an operator told a backup was taken is owed the path to it.
     """
+    not_backed_up: list[str]
+    """The host paths of those the capture does not hold, because no file was there to
+    copy.
+    """
     project: typing.NotRequired[str | None]
     """The project lemonfiber would manage, where exactly one could be adopted."""
     refusal: typing.NotRequired[str | None]
