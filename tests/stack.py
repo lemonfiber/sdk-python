@@ -4,6 +4,7 @@
 import asyncio
 import hashlib
 import json
+import pathlib
 import ssl
 import threading
 from dataclasses import dataclass, field
@@ -17,11 +18,17 @@ if TYPE_CHECKING:
     from types import TracebackType
 
 API_VERSION = 1
+EXAMPLES = pathlib.Path(__file__).parent.parent / "contract" / "web-api" / "examples" / "kinds"
 
 
 def envelope(kind: str, data: object, version: int = API_VERSION) -> dict[str, object]:
     """Return an envelope as lemonfiber writes one."""
     return {"api_version": version, "kind": kind, "data": data}
+
+
+def example(kind: str) -> dict[str, object]:
+    """Return the contract's example envelope of `kind`."""
+    return json.loads((EXAMPLES / f"{kind}.json").read_text(encoding="utf-8"))
 
 
 def problem(code: str, summary: str, **more: object) -> dict[str, object]:
