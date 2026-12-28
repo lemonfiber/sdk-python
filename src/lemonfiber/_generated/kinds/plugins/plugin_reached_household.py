@@ -55,6 +55,8 @@ class PluginPlaced(typing.TypedDict):
     """The media it files, in the stack manifest's vocabulary, which decides what it
     comes to in each service that asks for what it provides; none in an older record.
     """
+    memory_mib: typing.NotRequired[int | None]
+    """The memory it expects to need, in MiB, where its manifest declares it."""
     name: typing.NotRequired[str]
     """What it is called, for a reader, which is what its dashboard entry is listed as;
     a record written before this was kept lists it by its id.

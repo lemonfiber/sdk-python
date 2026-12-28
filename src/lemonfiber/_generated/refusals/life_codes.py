@@ -56,6 +56,11 @@ LIFE: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = {
         500,
         "Raised when a part lemonfiber could not claim is still running because stopping it again failed too.",
     ),
+    "LIFE-20": ListedRefusal(
+        "RESTART_UNMET",
+        409,
+        "Raised when a restart reaches a service waiting for one whose container was never created.",
+    ),
     "LIFE-3": ListedRefusal("ALREADY_WORKING", 409, "Another run is already working on this stack."),
     "LIFE-4": ListedRefusal(
         "REGISTRY_REFUSED", 400, "Fetching images is switched off, so there was nothing to fetch with."
