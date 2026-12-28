@@ -23,6 +23,11 @@ class BackupEnvelope(typing.TypedDict):
 class BackupReport(typing.TypedDict):
     """What a capture produced."""
 
+    missing: list[str]
+    """What the backup does not hold because no file of it was there to copy, each part as
+    a listing names it. For a setup taken over, each is the host path it was looked for
+    at.
+    """
     pace: Pace
     """What the capture moved, against what a capture is meant to stay inside.
 

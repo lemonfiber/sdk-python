@@ -8,17 +8,17 @@ and CI fails on any difference.
 import typing
 
 
-class StackMoveTaken(typing.TypedDict):
-    """A move in place this run took, or tried to take and could not."""
-
-    plugin: str
-    """The plugin the bundle installs."""
-    service: str
-    """The stack's own service it took, or would have taken, the place of."""
-    taken: bool
-    """Whether the plugin now runs in the service's place."""
-    why: typing.NotRequired[str | None]
-    """Why it was not taken, where it was not."""
+StackMoveTaken = typing.TypedDict(
+    "StackMoveTaken",
+    {
+        "from": typing.NotRequired[str | None],
+        "plugin": str,
+        "service": str,
+        "taken": bool,
+        "why": typing.NotRequired[str | None],
+    },
+)
+"""A move in place this run took, or tried to take and could not."""
 
 
 __all__ = [

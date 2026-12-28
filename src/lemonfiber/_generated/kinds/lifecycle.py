@@ -11,7 +11,7 @@ from ..shared.condition import Condition
 from ..shared.conflict_report import ConflictReport
 from ..shared.dropped import Plan, UpInstallOffered
 from ..shared.forwarded import Forwarded
-from ..shared.move_offered import MoveOffered, Unclaimed
+from ..shared.jump import MoveOffered, Unclaimed
 from ..shared.plugin_proving import PluginProving
 from ..shared.seed_severity import Unstopped, Wiring
 from ..shared.service import Service
@@ -20,6 +20,21 @@ from ..shared.stack_move_taken import StackMoveTaken
 from ..shared.unchecked import Unchecked
 from ..shared.unvetted import Unvetted
 from ..shared.waiting import Waiting
+
+
+class LeftOver(typing.TypedDict):
+    """A container the engine holds for the project of a service neither the project nor the
+    operator's overlay declares.
+    """
+
+    cut_off: typing.NotRequired[bool]
+    """Whether a start takes away the network it runs on, because a network of the project
+    needs its addresses.
+    """
+    remove: str
+    """The command that removes it."""
+    service: str
+    """The service the engine reports it under."""
 
 
 class LifecycleEnvelope(typing.TypedDict):
@@ -65,8 +80,8 @@ class LifecycleReport(typing.TypedDict):
     moved, or could not be.
     """
     guards: typing.NotRequired[list[StackMoveTaken]]
-    """Each of lemonfiber's own guards this act moved onto its plugin, or on a rehearsal
-    would move, for good and with no yes of its own; one it could not move stays on
+    """Each of lemonfiber's own guards this act moved onto its plugin or brought to this
+    release's copy of it, or on a rehearsal would, for good and with no yes of its own; one it could not move stays on
     offer and says why.
     """
     held: typing.NotRequired[str | None]
@@ -86,9 +101,14 @@ class LifecycleReport(typing.TypedDict):
     offered as an install from the build, offline, before anything of the forms is
     written or started; answered by [`Self::offer`].
     """
+    left_over: typing.NotRequired[list[LeftOver]]
+    """Each container of the project whose service neither the project nor the operator's
+    overlay declares, which lemonfiber leaves alone. Empty for every action but a start.
+    """
     moves: typing.NotRequired[list[MoveOffered]]
     """Each part this release installs as a plugin that the stack still runs as its own
-    service: a move in place on offer, named by every start and taken by none.
+    service, a move in place on offer, and each plugin installed at another copy than
+    this release's, an update of it on offer: named by every start and taken by none.
     """
     networks_created: typing.NotRequired[list[str]]
     """Every network of the project the engine held none of, by the engine's name: created
@@ -104,6 +124,11 @@ class LifecycleReport(typing.TypedDict):
     """The offer a restart answers: the services it would restart, named so that a
     restart carrying it back is carried out against those services or refused.
     Absent for every other action.
+    """
+    outside_fence: typing.NotRequired[list[str]]
+    """Each running service the project places behind a fence that this act left running
+    outside it, since it does not reach the service or holds it back. Empty for every
+    action but a start and a restart, and on a rehearsal.
     """
     passing: typing.NotRequired[str | None]
     """Why the pass service is left out of the project a start writes, where the stream
@@ -203,6 +228,11 @@ class LifecycleReport(typing.TypedDict):
     """The operator's overlay and every service it changes, where there is one: merged
     over the project this run starts, and held to nothing lemonfiber vets.
     """
+    unwatched: typing.NotRequired[str | None]
+    """What it means for the household that this start takes the pass service's container
+    away, or on a rehearsal would, because the project no longer runs one: in words, with
+    why. Absent for every other action.
+    """
     waiting: typing.NotRequired[list[Waiting]]
     """Each service a start holds back until the operator gives what it needs to start, and
     each held back with one, with everything it waits for and never a value: neither
@@ -242,6 +272,7 @@ class Switched(typing.TypedDict):
 
 
 __all__ = [
+    "LeftOver",
     "LifecycleEnvelope",
     "LifecycleReport",
     "Switched",

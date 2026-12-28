@@ -43,6 +43,7 @@ type RefusalCode = typing.Literal[
     "ASK-9",
     "AUTOMATION-1",
     "AUTOMATION-2",
+    "BACKUP-8",
     "BUNDLE-8",
     "CLEANUP-1",
     "CLEANUP-2",
