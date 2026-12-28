@@ -6,6 +6,7 @@ import types
 from http import HTTPStatus
 from typing import TYPE_CHECKING, Final, cast
 
+from lemonfiber._generated.routes import ROUTES
 from lemonfiber._protocol.calls import declared_over
 from lemonfiber._protocol.refusals import code_in, problem_in, refusal_of, sentence_in
 from lemonfiber.capabilities import SCOPES, STATES, CapabilitySet
@@ -22,7 +23,7 @@ from lemonfiber.problems import (
 from lemonfiber.unrecognised import UnrecognisedWord
 
 if TYPE_CHECKING:
-    from lemonfiber._generated import CapabilityState, Envelope, LogEnvelope, MintedKey
+    from lemonfiber._generated import CapabilityState, EndedEnvelope, Envelope, LogEnvelope, MintedKey
     from lemonfiber._generated.refusals.listed import RefusalCode
     from lemonfiber._protocol.calls import Answer
 
@@ -38,6 +39,12 @@ CLAIM_REFUSED: Final = (
 
 NO_SUCH_JOB: Final[RefusalCode] = "ASK-7"
 """The code the refusal of a job's name itself carries."""
+
+
+FINISHED_KINDS: Final = frozenset(
+    kind for route in ROUTES if route.path == "/api/jobs/{job}" for kind in route.kinds
+) - {"job", "ended"}
+"""Every kind the contract lists finished work as answering with."""
 
 
 def succeeded(answer: Answer) -> bool:
@@ -91,17 +98,33 @@ def standing_of(job: str, answer: Answer) -> JobStanding:
     """Read where work stands from the status and the kind together.
 
     A `404` that is the refusal of the name itself, by its code or said in prose, is no such job:
-    a name nobody minted, one forgotten, and one another credential started alike.
+    a name nobody minted, one forgotten, and one another credential started alike. An answer
+    that is none of the three places work can stand is refused.
     """
     if answer.status == HTTPStatus.NOT_FOUND and (
         problem_in(answer.body) is None or code_in(answer.body) == NO_SUCH_JOB
     ):
         raise NoSuchJobError(job)
     envelope = envelope_of(answer)
-    if envelope["kind"] != "job":
+    kind = envelope["kind"]
+    if (answer.status, kind) == (HTTPStatus.ACCEPTED, "job"):
+        return Running(job, expect(envelope, "job"))
+    if (answer.status, kind) == (HTTPStatus.OK, "ended"):
+        return Ended(job, with_why(expect(envelope, "ended")))
+    if answer.status == HTTPStatus.OK and kind in FINISHED_KINDS:
         return Finished(job, envelope)
-    started = expect(envelope, "job")
-    return Running(job, started) if answer.status == HTTPStatus.ACCEPTED else Ended(job, started)
+    msg = f"it is a {kind!r} document at status {answer.status}, which says nothing of where work stands"
+    raise UnreadableResponseError(msg)
+
+
+def with_why(ended: EndedEnvelope) -> EndedEnvelope:
+    """Return the answer of work that ended, refusing one that does not say why in a word."""
+    data = cast("object", ended["data"])
+    why = cast("dict[str, object]", data).get("ended") if isinstance(data, dict) else None
+    if not isinstance(why, str):
+        msg = "it says the work ended and not why, in a word"
+        raise UnreadableResponseError(msg)
+    return ended
 
 
 def capabilities_of(answer: Answer) -> CapabilitySet:

@@ -2,7 +2,6 @@
 """The phones that asked to be woken, kept through their own doors."""
 
 import json
-import pathlib
 from http import HTTPMethod, HTTPStatus
 from typing import TYPE_CHECKING
 
@@ -10,20 +9,14 @@ import pytest
 
 from lemonfiber import MisaskedError, PushEndpointRegistering, UnexpectedKindError
 from lemonfiber._protocol import calls, operation
-from tests.stack import Reply
+from tests.stack import Reply, example
 
 if TYPE_CHECKING:
     from tests.drivers import Driver
     from tests.stack import Stack
 
 ANSWERED = {"Accept": "application/json"}
-EXAMPLES = pathlib.Path(__file__).parent.parent / "contract" / "web-api" / "examples" / "kinds"
 ADDRESS = "https://push.example/send/a-phone"
-
-
-def example(kind: str) -> dict[str, object]:
-    """Return the contract's example envelope of `kind`."""
-    return json.loads((EXAMPLES / f"{kind}.json").read_text(encoding="utf-8"))
 
 
 def test_a_push_endpoint_is_registered_with_its_key_and_secret_in_base64url(
