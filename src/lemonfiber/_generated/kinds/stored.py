@@ -7,6 +7,8 @@ and CI fails on any difference.
 
 import typing
 
+from ..shared.uninstall_backups import UninstallBackups
+
 
 class Kept(typing.TypedDict):
     """One thing lemonfiber keeps on this machine."""
@@ -35,10 +37,18 @@ class Root(typing.TypedDict):
 class Stored(typing.TypedDict):
     """Everything lemonfiber keeps on this machine, and what became of it."""
 
+    backup: str
+    """That a removal makes no backup, and how to keep what it takes."""
     beside: list[StoredBeside]
     """What is on this machine that is not lemonfiber's to keep or remove."""
+    jobs: typing.NotRequired[list[StoredJob] | None]
+    """Each job this machine keeps running for lemonfiber, which a removal takes off it but
+    for another installation's. Nothing where they could not be read.
+    """
     kept: list[Kept]
     """Each thing kept, configuration first and then what can be made again."""
+    only_backups: typing.NotRequired[UninstallBackups | None]
+    """The backups, where they are all that is left of what lemonfiber keeps here."""
     rehearsed: bool
     """Whether this was a rehearsal: what would have happened, with none of it done.
 
@@ -49,6 +59,12 @@ class Stored(typing.TypedDict):
     """Whether this run removed any of it."""
     roots: list[Root]
     """The two directories all of it lives under."""
+    running: typing.NotRequired[list[str] | None]
+    """Each service still running, by its id, which a removal is refused for. Nothing where
+    the container engine did not say.
+    """
+    services: list[StoredService]
+    """Each service whose own files lie in those directories, and so go with them."""
 
 
 class StoredBeside(typing.TypedDict):
@@ -68,6 +84,17 @@ class StoredEnvelope(typing.TypedDict):
     host: typing.NotRequired[str | None]
     job: typing.NotRequired[str | None]
     kind: typing.Literal["stored"]
+
+
+class StoredJob(typing.TypedDict):
+    """A job this machine keeps running for lemonfiber."""
+
+    kept: typing.NotRequired[str | None]
+    """Why a removal leaves it, where it is another installation's."""
+    name: str
+    """The name it is installed under."""
+    what: str
+    """What it does."""
 
 
 class StoredLeft(typing.TypedDict):
@@ -105,15 +132,28 @@ class StoredRemovalUnconfirmed(typing.TypedDict):
     state: typing.Literal["unconfirmed"]
 
 
+class StoredService(typing.TypedDict):
+    """A service's own files among what is kept: what it wrote itself, which nothing can make
+    again.
+    """
+
+    at: list[str]
+    """Each directory of its own there is."""
+    service: str
+    """The service, by its id."""
+
+
 __all__ = [
     "Kept",
     "Root",
     "Stored",
     "StoredBeside",
     "StoredEnvelope",
+    "StoredJob",
     "StoredLeft",
     "StoredRemoval",
     "StoredRemovalDone",
     "StoredRemovalNotAsked",
     "StoredRemovalUnconfirmed",
+    "StoredService",
 ]

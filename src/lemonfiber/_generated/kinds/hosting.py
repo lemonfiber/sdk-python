@@ -7,10 +7,18 @@ and CI fails on any difference.
 
 import typing
 
+from ..shared.instant import Instant
+
 
 class Changed(typing.TypedDict):
     """What one run of this command did to the machine."""
 
+    forms: typing.NotRequired[list[str] | None]
+    """The forms the guard on the data location guards from now on; none for every other
+    command, and where it was taken back.
+    """
+    forms_before: typing.NotRequired[list[str] | None]
+    """The forms it guarded before, where it was installed already."""
     installed: bool
     """Whether it installed it, rather than took it back."""
     name: str
@@ -30,6 +38,10 @@ class HostedCommand(typing.TypedDict):
     """How it is typed in a terminal, which is what hosting installs."""
     definition: typing.NotRequired[str | None]
     """The service definition installed for it, where there is one."""
+    forms: typing.NotRequired[list[str] | None]
+    """The forms the installed guard on the data location guards; none for every other
+    command, and where the guard is not installed.
+    """
     guarantees: str
     """What it does for as long as it runs, in one sentence."""
     missing: typing.NotRequired[str | None]
@@ -42,6 +54,31 @@ class HostedCommand(typing.TypedDict):
     """The whole command line that definition runs."""
     standing: Hosting
     """What stands between it and the machine."""
+    takes_forms: bool
+    """Whether it is installed with the forms it is to watch over, whether or not it is
+    installed now.
+    """
+    wakes: typing.NotRequired[HostedWakes | None]
+    """How it wakes, for an installed command that wakes on a rhythm."""
+
+
+class HostedWakes(typing.TypedDict):
+    """How an installed command that wakes on a rhythm has been waking."""
+
+    every_s: int
+    """The seconds between its wakes."""
+    grace_s: int
+    """The seconds past them this machine is awake before it is late."""
+    last_completed: typing.NotRequired[Instant | None]
+    """When it last completed a wake, in seconds since the Unix epoch and to within five
+    minutes, where it ever has.
+    """
+    missed: typing.NotRequired[MissedWake | None]
+    """Its last wake that came to nothing, where none completed since."""
+    started: typing.NotRequired[Instant | None]
+    """When the run going on now began, in seconds since the Unix epoch, where it kept that."""
+    state: WakesState
+    """Whether it wakes on time."""
 
 
 type Hosting = typing.Literal[
@@ -100,11 +137,27 @@ claim a platform it never asked.
 """
 
 
+class MissedWake(typing.TypedDict):
+    """A wake that came to nothing."""
+
+    at: Instant
+    """When it did, in seconds since the Unix epoch."""
+    why: str
+    """Why, in the stack's words."""
+
+
+type WakesState = typing.Literal["on-time", "late", "unknown"]
+"""Whether a hosted command wakes on time."""
+
+
 __all__ = [
     "Changed",
     "HostedCommand",
+    "HostedWakes",
     "Hosting",
     "HostingEnvelope",
     "HostingReport",
     "Manager",
+    "MissedWake",
+    "WakesState",
 ]

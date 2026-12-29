@@ -208,7 +208,9 @@ ACTIONS: typing.Final[typing.Mapping[ActionName, ActionDescribed]] = types.Mappi
         "uninstall": ActionDescribed(("wait", "offer", "confirm", "tier"), ("offer", "confirm"), True),
         "up": ActionDescribed(("forms", "services", "offer", "approved"), ("offer", "approved"), True),
         "update": ActionDescribed(
-            ("wait", "service", "offer", "confirm", "approved"), ("offer", "confirm", "approved"), True
+            ("wait", "interrupt", "service", "offer", "confirm", "approved"),
+            ("offer", "confirm", "approved"),
+            True,
         ),
         "walkthrough": ActionDescribed(("item",), (), False),
         "watch": ActionDescribed(("forms",), (), True),

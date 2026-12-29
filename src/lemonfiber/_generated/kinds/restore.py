@@ -36,6 +36,15 @@ class BackupManifest(typing.TypedDict):
     """Whether it carries credentials, and so must be handled as sensitive."""
 
 
+class DataLocation(typing.TypedDict):
+    """The data location restored settings name."""
+
+    path: str
+    """Where it is."""
+    there: bool
+    """Whether it is there on this machine now."""
+
+
 class Member(typing.TypedDict):
     """One entry in an archive's contents listing."""
 
@@ -84,6 +93,10 @@ class Restoration(typing.TypedDict):
     answer that overwrote nothing is one whose `done` is absent.
     """
 
+    data_location: typing.NotRequired[DataLocation | None]
+    """The data location the restored settings name, and whether it is there. Absent where
+    the archive holds no settings or names none.
+    """
     done: typing.NotRequired[RestoreReport | None]
     """What was put back, or nothing where nothing was."""
     rehearsed: bool
@@ -121,6 +134,7 @@ class RestoreReport(typing.TypedDict):
 
 __all__ = [
     "BackupManifest",
+    "DataLocation",
     "Member",
     "Preview",
     "Relocation",

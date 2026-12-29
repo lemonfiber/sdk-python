@@ -12,6 +12,7 @@ from ..shared.plugin_proving import PluginProving
 from ..shared.seed_severity import Unstopped, Wiring
 from ..shared.stack_move_taken import StackMoveTaken
 from ..shared.unchecked import Unchecked
+from ..shared.unsettled import Unsettled
 from ..shared.unvetted import Unvetted
 from ..shared.waiting import Waiting
 
@@ -101,7 +102,9 @@ class SecretEntered(typing.TypedDict):
     holds it could not be checked, with the adapter asked and why.
     """
     unrestarted: typing.NotRequired[str | None]
-    """Why the services it restarts or starts were not, where they were not."""
+    """Why the services it restarts or starts were not, or could not be on a reading that
+    writes nothing, where that is so.
+    """
     unstopped: list[Unstopped]
     """Every service it started that a proof owed it did not hold for and that could not
     be stopped again, each with why.
@@ -155,7 +158,9 @@ class SettingChange(typing.TypedDict):
     holds it could not be checked, with the adapter asked and why.
     """
     unrestarted: typing.NotRequired[str | None]
-    """Why the services it restarts were not restarted, where they were not."""
+    """Why the services it restarts were not restarted, or could not be on a reading that
+    writes nothing, where that is so.
+    """
     unstopped: list[Unstopped]
     """Every service it started that a proof owed it did not hold for and that could not
     be stopped again, each with why.
@@ -234,6 +239,10 @@ class SettingRead(typing.TypedDict):
     """The environment file's key it is held under, where it is held there."""
     name: str
     """Its name."""
+    note: typing.NotRequired[str | None]
+    """What the value recorded has its readers do, where that is worth saying: answer at any
+    address, or leave out an entry they cannot read.
+    """
     readers: list[Reader]
     """Each service that reads it."""
     value: typing.NotRequired[str | None]
@@ -272,6 +281,11 @@ class SettingsReport(typing.TypedDict):
     """Every secret a service's environment names, in name order, never with its value."""
     settings: list[SettingRead]
     """Every setting, in name order."""
+    unsettled: typing.NotRequired[list[Unsettled]]
+    """Each step after the act that did not come through, with why and what to do about it. The
+    act held and is not undone for it. Absent where every such step came through, where the
+    act owed none, and on a rehearsal.
+    """
     unvetted: typing.NotRequired[Unvetted | None]
     """The operator's overlay and every service it changes, where there is one: merged
     over the project this run would start, and held to nothing lemonfiber vets.

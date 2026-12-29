@@ -8,6 +8,7 @@ and CI fails on any difference.
 import typing
 
 from ..shared.forwarded import Forwarded
+from ..shared.unsettled import Unsettled
 
 
 class BootEnvelope(typing.TypedDict):
@@ -86,6 +87,11 @@ class BootVerification(typing.TypedDict):
     """The sentence the run raised, where it raised one."""
     tunnel: BootTunnel
     """Whether the tunnel came back with the stack."""
+    unsettled: typing.NotRequired[list[Unsettled]]
+    """Each step after the start that did not come through, with why and what to do about it.
+    The start held all the same. Absent where every such step came through and where the
+    start owed none.
+    """
 
 
 __all__ = [

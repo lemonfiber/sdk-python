@@ -18,6 +18,8 @@ class UpdateAction(ActionRequest):
 
     wait: bool = False
     """Whether anything still downloading is let finish before the stop."""
+    interrupt: bool = False
+    """Whether anything still downloading is interrupted, which an update asks to be told."""
     service: str | None = None
     """The one service to act on instead of the whole stack."""
     offer: str | None = None

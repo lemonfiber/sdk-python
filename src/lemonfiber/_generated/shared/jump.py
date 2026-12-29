@@ -63,6 +63,7 @@ MoveOffered = typing.TypedDict(
         "changes": typing.NotRequired[list[UpdateChange]],
         "configured_by": typing.NotRequired[str | None],
         "from": typing.NotRequired[str | None],
+        "interrupts": typing.NotRequired[list[str]],
         "plugin": str,
         "service": str,
         "shipped_in": typing.NotRequired[str | None],

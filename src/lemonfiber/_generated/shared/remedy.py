@@ -1,5 +1,5 @@
 # Copyright (c) 2026 NightWorksIO
-"""The shapes `doctor`, `error`, `plugins` and `repair` all carry.
+"""The shapes `boot`, `doctor`, `error`, `lifecycle`, `plugins`, `repair`, `reset`, `settings`, `substitution` and `update` all carry.
 
 Generated from the contract vendored in `contract/`. Do not edit: `just generate` rewrites it,
 and CI fails on any difference.

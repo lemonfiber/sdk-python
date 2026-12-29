@@ -17,7 +17,9 @@ from ..shared.seed_severity import Unstopped, Wiring
 from ..shared.service import Service
 from ..shared.stack_edit import StackEdit
 from ..shared.stack_move_taken import StackMoveTaken
+from ..shared.still_going import StillGoing
 from ..shared.unchecked import Unchecked
+from ..shared.unsettled import Unsettled
 from ..shared.unvetted import Unvetted
 from ..shared.waiting import Waiting
 
@@ -162,6 +164,11 @@ class LifecycleReport(typing.TypedDict):
     """Why the group owning the render devices of the engine's host was not asked or not
     kept, where a service takes `render` and it was not. Absent for every other action.
     """
+    restarts: list[str]
+    """Each running service of another part that a start taking every install in
+    [`Self::installing`] stops and starts again, by its id: counted in [`Self::offer`].
+    Empty where nothing is offered, and on a first start, where nothing runs yet.
+    """
     secured: typing.NotRequired[str | None]
     """What asking the egress guard to hold its control server to the credential its
     adapter was handed came to, where it was more than held at once: the guard
@@ -184,6 +191,11 @@ class LifecycleReport(typing.TypedDict):
     """
     status: typing.NotRequired[int | None]
     """The exit status, absent for a rehearsal or a signalled process."""
+    still_going: typing.NotRequired[list[StillGoing]]
+    """Each run of a service on its schedule that went on after this stopped what it reaches:
+    it ends by itself, so it is no failure of the stop, and not everything is stopped
+    until it does. Empty for an action that stops nothing, and on a rehearsal.
+    """
     stopped: typing.NotRequired[list[str]]
     """Every service it started that was stopped again because a proof owed it did not
     hold.
@@ -219,6 +231,11 @@ class LifecycleReport(typing.TypedDict):
     unrendered: typing.NotRequired[list[str]]
     """Each service taking `render` a start writes without the host's render devices, in
     words naming it. Empty for every other action.
+    """
+    unsettled: typing.NotRequired[list[Unsettled]]
+    """Each step after the act that did not come through, with why and what to do about it. The
+    act held and is not undone for it. Absent where every such step came through, where the
+    act owed none, and on a rehearsal.
     """
     unstopped: typing.NotRequired[list[Unstopped]]
     """Every service it started that a claim or a proof did not hold for and that could

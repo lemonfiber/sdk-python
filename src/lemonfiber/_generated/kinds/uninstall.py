@@ -7,6 +7,9 @@ and CI fails on any difference.
 
 import typing
 
+from ..shared.still_going import StillGoing
+from ..shared.uninstall_backups import UninstallBackups
+
 
 class Coming(typing.TypedDict):
     """One download still coming down when the removal was asked for."""
@@ -72,7 +75,7 @@ class Outside(typing.TypedDict):
     """Why it is not lemonfiber's to take away."""
 
 
-type Sort = typing.Literal["container", "network", "image", "path"]
+type Sort = typing.Literal["container", "network", "image", "path", "job"]
 """What sort of thing one line of a manifest is."""
 
 
@@ -93,6 +96,10 @@ class Uninstall(typing.TypedDict):
     """
     removal: UninstallRemoval
     """Whether anything was removed on this run."""
+    still_going: typing.NotRequired[list[StillGoing]]
+    """Each run of a service on its schedule that went on after the services were stopped: it
+    ends by itself, so it is nothing the removal could not take.
+    """
 
 
 class UninstallConfidence(typing.TypedDict):
@@ -136,6 +143,10 @@ class UninstallManifest(typing.TypedDict):
     """What this reading names itself, so an answer says which reading it answered."""
     backup: typing.NotRequired[str | None]
     """Whether a backup was offered before configuration is destroyed, and how."""
+    backups: typing.NotRequired[UninstallBackups | None]
+    """The backups that stay on this machine, where this removal would otherwise take the
+    directory they lie in.
+    """
     bytes: int
     """What the lines that are going occupy, where that is knowable."""
     coming: list[Coming]
@@ -182,6 +193,8 @@ pretending to be a value.
 class UninstallRemovalComplete(typing.TypedDict):
     """Everything the manifest named as going is gone."""
 
+    backups: typing.NotRequired[UninstallBackups | None]
+    """The backups left on this machine, the one just made among them."""
     credentials: list[str]
     """The credentials this destroyed, said rather than left to be inferred."""
     gone: list[str]
@@ -206,6 +219,8 @@ class UninstallRemovalPartial(typing.TypedDict):
     finish it by hand.
     """
 
+    backups: typing.NotRequired[UninstallBackups | None]
+    """The backups left on this machine, the one just made among them."""
     credentials: list[str]
     """The credentials this destroyed."""
     gone: list[str]
