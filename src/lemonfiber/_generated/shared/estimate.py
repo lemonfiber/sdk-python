@@ -47,12 +47,11 @@ class HouseholdMember(typing.TypedDict):
     """
     claimed: bool
     """Whether somebody has set a password on the account. False is an invitation
-    nobody has taken up rather than a member who is not here.
+    nobody has taken up, or an account lemonfiber did not offer, told apart by
+    `standing`.
     """
     last_seen: typing.NotRequired[Instant | None]
-    """When the media server last saw them. Absent where nobody has ever signed in,
-    which is exactly the unclaimed invitations.
-    """
+    """When the media server last saw them. Absent where nobody has ever signed in."""
     name: str
     """The member, by the name their account is held under."""
     requests: list[MemberRequest]

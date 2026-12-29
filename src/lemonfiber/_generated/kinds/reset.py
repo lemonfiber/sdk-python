@@ -10,6 +10,7 @@ import typing
 from ..shared.seed_severity import Unstopped, Wiring
 from ..shared.stack_edit import StackEdit
 from ..shared.stack_move_taken import StackMoveTaken
+from ..shared.unsettled import Unsettled
 
 
 class ResetEnvelope(typing.TypedDict):
@@ -55,6 +56,11 @@ class ResetReport(typing.TypedDict):
     reverted_connections: list[str]
     """The service connections whose drifted value was reverted to lemonfiber's — or,
     unconfirmed, would be — each named as it reads in a seed report.
+    """
+    unsettled: typing.NotRequired[list[Unsettled]]
+    """Each step after the act that did not come through, with why and what to do about it. The
+    act held and is not undone for it. Absent where every such step came through, where the
+    act owed none, and on a rehearsal.
     """
     unstopped: typing.NotRequired[list[Unstopped]]
     """Each service a stop of a part the reset could not claim back left running, with why;

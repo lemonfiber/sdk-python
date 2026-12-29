@@ -498,6 +498,18 @@
       },
       {
         "category": "services",
+        "check": "services.addresses",
+        "origin": {
+          "origin": "bundled"
+        },
+        "title": "The addresses services answer at",
+        "verdict": {
+          "note": null,
+          "outcome": "pass"
+        }
+      },
+      {
+        "category": "services",
         "check": "services.fence",
         "origin": {
           "origin": "bundled"
@@ -522,6 +534,18 @@
       },
       {
         "category": "services",
+        "check": "services.left-behind",
+        "origin": {
+          "origin": "bundled"
+        },
+        "title": "Services in a network that is gone",
+        "verdict": {
+          "outcome": "skipped",
+          "reason": "no service runs in the network of another"
+        }
+      },
+      {
+        "category": "services",
         "check": "services.left-over",
         "origin": {
           "origin": "bundled"
@@ -530,6 +554,42 @@
         "verdict": {
           "note": null,
           "outcome": "pass"
+        }
+      },
+      {
+        "category": "services",
+        "check": "services.core-reached",
+        "origin": {
+          "origin": "bundled"
+        },
+        "title": "Whether the stack's services reach lemonfiber",
+        "verdict": {
+          "outcome": "skipped",
+          "reason": "no service tells lemonfiber what happened or draws its metrics"
+        }
+      },
+      {
+        "category": "services",
+        "check": "services.alerts-waiting",
+        "origin": {
+          "origin": "bundled"
+        },
+        "title": "Alerts waiting to be sent",
+        "verdict": {
+          "note": null,
+          "outcome": "pass"
+        }
+      },
+      {
+        "category": "storage",
+        "check": "storage.service-files",
+        "origin": {
+          "origin": "bundled"
+        },
+        "title": "The services' own files",
+        "verdict": {
+          "outcome": "skipped",
+          "reason": "Docker maps file ownership on this platform, so the host's permissions do not gate the services"
         }
       }
     ],

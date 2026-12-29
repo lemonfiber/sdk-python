@@ -10,6 +10,16 @@ import typing
 from .listed import ListedRefusal, RefusalCode
 
 UPDATE: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = {
+    "UPDATE-2": ListedRefusal(
+        "NO_SUCH_SERVICE",
+        404,
+        "Raised when the service an update was narrowed to is not one the stack declares.",
+    ),
+    "UPDATE-3": ListedRefusal(
+        "STILL_TRANSFERRING",
+        409,
+        "Raised when transfers are still in flight and the run was told neither to wait nor to interrupt them.",
+    ),
     "UPDATE-5": ListedRefusal(
         "UPDATE_MOVED",
         400,

@@ -61,6 +61,11 @@ LIFE: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = {
         409,
         "Raised when a restart reaches a service waiting for one whose container was never created.",
     ),
+    "LIFE-22": ListedRefusal(
+        "RUN_STILL_GOING",
+        409,
+        "Raised when a service that runs on a schedule was still running once an operation that stops the stack for its files had waited for it.",
+    ),
     "LIFE-3": ListedRefusal("ALREADY_WORKING", 409, "Another run is already working on this stack."),
     "LIFE-4": ListedRefusal(
         "REGISTRY_REFUSED", 400, "Fetching images is switched off, so there was nothing to fetch with."

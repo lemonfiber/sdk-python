@@ -20,6 +20,7 @@ from .device_codes import DEVICE
 from .form_codes import FORM
 from .gone_codes import GONE
 from .host_codes import HOST
+from .kept_codes import KEPT
 from .key_codes import KEY
 from .life_codes import LIFE
 from .listed import ListedRefusal, RefusalCode
@@ -64,6 +65,7 @@ REFUSAL_CODES: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = types.
         **FORM,
         **GONE,
         **HOST,
+        **KEPT,
         **KEY,
         **LIFE,
         **METRICS,

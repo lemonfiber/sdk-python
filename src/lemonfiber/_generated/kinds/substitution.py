@@ -11,6 +11,7 @@ from ..shared.credential_grant_ended import CredentialGrantEnded
 from ..shared.stack_move_taken import StackMoveTaken
 from ..shared.substitution_unran import SubstitutionUnran
 from ..shared.unfilled import Unfilled
+from ..shared.unsettled import Unsettled
 from ..shared.unvetted import Unvetted
 
 
@@ -115,6 +116,11 @@ class SubstitutionReport(typing.TypedDict):
     unran: typing.NotRequired[list[SubstitutionUnran]]
     """Each part the change was to stop or start and could not, and each service it
     brought up that did not become healthy or answer, with why.
+    """
+    unsettled: typing.NotRequired[list[Unsettled]]
+    """Each step after the act that did not come through, with why and what to do about it. The
+    act held and is not undone for it. Absent where every such step came through, where the
+    act owed none, and on a rehearsal.
     """
     unvetted: typing.NotRequired[Unvetted | None]
     """The operator's overlay and every service it changes, where there is one: merged

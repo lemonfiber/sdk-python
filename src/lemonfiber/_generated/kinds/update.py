@@ -16,6 +16,7 @@ from ..shared.stack_edit import StackEdit
 from ..shared.stack_move_taken import StackMoveTaken
 from ..shared.substitution_unran import SubstitutionUnran
 from ..shared.unchecked import Unchecked
+from ..shared.unsettled import Unsettled
 from ..shared.unvetted import Unvetted
 
 
@@ -50,6 +51,10 @@ class StackUpdateReport(typing.TypedDict):
 
     applied: list[UpdateApplied]
     """What became of each service the run reached, in the order it reached them."""
+    backs_up: bool
+    """Whether the update makes a backup before anything moves, or would once confirmed:
+    everything running stops for as long as that takes.
+    """
     backup: typing.NotRequired[str | None]
     """Where the backup taken before anything moved was written."""
     changelog: Notes
@@ -92,6 +97,15 @@ class StackUpdateReport(typing.TypedDict):
     """What the download clients are still working on, named so an operator can
     tell whether the thing they have been waiting for is among them.
     """
+    interrupted: typing.NotRequired[list[str]]
+    """Each download the run interrupted, as it was asked to, named as `in_flight` names
+    one.
+    """
+    interrupts: typing.NotRequired[list[str]]
+    """Each running service the update stops and starts again, counted in [`Self::offer`]: every
+    one while its backup is made, the updated ones among them, and where it makes none each a
+    move in place takes the place of.
+    """
     left_stopped: typing.NotRequired[list[str]]
     """Each service the run had to start and stopped again, since it did not run before."""
     moved: typing.NotRequired[list[StackMoveTaken]]
@@ -106,12 +120,16 @@ class StackUpdateReport(typing.TypedDict):
     """
     offer: str
     """The offer this answers: every step, from the release each service stands on to
-    the one it would move to, named so that an update carrying it back takes those
-    steps or is refused.
+    the one it would move to, and each service the update stops, named so that an update
+    carrying it back takes those steps and stops those services or is refused.
     """
     proved: typing.NotRequired[list[PluginProving]]
     """Each proof owed a service it started, with what asking it came to; on a rehearsal,
     each it would ask, with nothing.
+    """
+    proxy: typing.NotRequired[str | None]
+    """The one of [`Self::interrupts`] that answers at the household's names, where one does:
+    none of them answers while it is stopped.
     """
     pulled_into: typing.NotRequired[Room | None]
     """Where the container engine keeps what the run pulled, as read before the pull:
@@ -148,6 +166,11 @@ class StackUpdateReport(typing.TypedDict):
     """
     unclaimed: typing.NotRequired[list[Unclaimed]]
     """Each part it could not claim, stopped again unless `unstopped` names it."""
+    unsettled: typing.NotRequired[list[Unsettled]]
+    """Each step after the act that did not come through, with why and what to do about it. The
+    act held and is not undone for it. Absent where every such step came through, where the
+    act owed none, and on a rehearsal.
+    """
     unstopped: typing.NotRequired[list[Unstopped]]
     """Every service it started that a claim or a proof did not hold for and that could
     not be stopped again, each with why.
