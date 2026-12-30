@@ -8,8 +8,8 @@ and CI fails on any difference.
 import typing
 
 from ...shared.address import FrontDoorReport
+from ...shared.chosen_at import HouseholdReport
 from ...shared.dashboard_protocol import DashboardProtocol
-from ...shared.estimate import HouseholdReport
 from ...shared.instant import Instant
 from ...shared.problem_severity import ProblemSeverity
 from ...shared.remedy import Remedy

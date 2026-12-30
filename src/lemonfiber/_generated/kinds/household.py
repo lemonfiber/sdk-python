@@ -7,7 +7,7 @@ and CI fails on any difference.
 
 import typing
 
-from ..shared.estimate import HouseholdReport
+from ..shared.chosen_at import HouseholdReport
 
 
 class HouseholdEnvelope(typing.TypedDict):

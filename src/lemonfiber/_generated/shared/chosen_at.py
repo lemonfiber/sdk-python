@@ -15,6 +15,10 @@ from .title_kind import TitleKind, TitleUnit
 from .unrated import Unrated
 
 
+type ChosenAt = typing.Literal["page", "app", "media-server"]
+"""Where somebody chose their password."""
+
+
 class Estimate(typing.TypedDict):
     """About how much room one request will want.
 
@@ -45,13 +49,23 @@ class HouseholdMember(typing.TypedDict):
     not be asked — an unread answer is not an unlimited member, and reporting one as
     the other would tell an operator their quota was never applied.
     """
+    chosen: typing.NotRequired[PasswordChosen | None]
+    """When and where they chose their password, where that is recorded."""
     claimed: bool
     """Whether somebody has set a password on the account. False is an invitation
     nobody has taken up, or an account lemonfiber did not offer, told apart by
     `standing`.
     """
+    code_used: typing.NotRequired[Instant | None]
+    """When somebody signed in with their one-time code, where one was used."""
+    invited_at: typing.NotRequired[Instant | None]
+    """When they were invited or reset, while that stands open."""
     last_seen: typing.NotRequired[Instant | None]
     """When the media server last saw them. Absent where nobody has ever signed in."""
+    link_until: typing.NotRequired[Instant | None]
+    """Until when their link is good, or was."""
+    locked: typing.NotRequired[MemberLocked | None]
+    """The lock on their account, where it is locked or was left off."""
     name: str
     """The member, by the name their account is held under."""
     requests: list[MemberRequest]
@@ -72,6 +86,10 @@ class HouseholdMember(typing.TypedDict):
     Empty where there is nothing to tell them — a member the request service holds
     no account for has no standing to report and nothing waiting.
     """
+    way_in: typing.NotRequired[WayIn | None]
+    """How they get in. Absent in a member's own reading."""
+    way_said: typing.NotRequired[str | None]
+    """The same in words every surface can show."""
 
 
 class HouseholdReport(typing.TypedDict):
@@ -123,6 +141,10 @@ class HouseholdReport(typing.TypedDict):
     """
 
 
+type LockedHow = typing.Literal["held", "left-off", "not-told"]
+"""How the lock on somebody's account stands."""
+
+
 class MemberAccess(typing.TypedDict):
     """What one member may watch, in the household's own words.
 
@@ -158,6 +180,19 @@ class MemberAccess(typing.TypedDict):
     restricted member missing half the library is either this setting or a defect,
     and an operator cannot tell which from silence.
     """
+
+
+class MemberLocked(typing.TypedDict):
+    """A lock the media server put on somebody's account for wrong passwords."""
+
+    at: Instant
+    """When it was locked."""
+    said: str
+    """The same in words every surface can show."""
+    standing: LockedHow
+    """How the lock stands."""
+    until: Instant
+    """Until when no password opens it."""
 
 
 class MemberRequest(typing.TypedDict):
@@ -262,6 +297,15 @@ class Passed(typing.TypedDict):
     """
 
 
+class PasswordChosen(typing.TypedDict):
+    """When and where somebody chose their password."""
+
+    at: Instant
+    """When."""
+    by: ChosenAt
+    """Where."""
+
+
 class Rated(typing.TypedDict):
     """What one age limit comes to, in the certificates named for it.
 
@@ -360,17 +404,26 @@ class SignsInItself(typing.TypedDict):
     """
 
 
+type WayIn = typing.Literal["invited", "password", "code", "open", "not-known"]
+"""How somebody gets in to their account."""
+
+
 __all__ = [
+    "ChosenAt",
     "Estimate",
     "HouseholdMember",
     "HouseholdReport",
+    "LockedHow",
     "MemberAccess",
+    "MemberLocked",
     "MemberRequest",
     "MemberStanding",
     "Passed",
+    "PasswordChosen",
     "Rated",
     "Refused",
     "RequestState",
     "Restriction",
     "SignsInItself",
+    "WayIn",
 ]
