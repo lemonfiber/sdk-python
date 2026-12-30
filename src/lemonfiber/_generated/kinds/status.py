@@ -9,7 +9,7 @@ import typing
 
 from ..shared.condition import Condition
 from ..shared.filtered import Filtered
-from ..shared.plugin_mark import PluginMark
+from ..shared.plugin_mark import PluginMark, PluginNonconforming
 from ..shared.run_health import ScheduledService
 from ..shared.service import Service, ServiceState
 from ..shared.waiting import Waiting
@@ -108,6 +108,10 @@ class StatusReport(typing.TypedDict):
 
     Beside the services, as what waits is, because a service stopped again may have no
     container to be listed by.
+    """
+    nonconforming: typing.NotRequired[list[PluginNonconforming]]
+    """Each capability a plugin is asked nothing of, since it answered outside that contract,
+    until a proof it passes clears it.
     """
     scheduled: list[ScheduledService]
     """Each run-and-exit service, with how its last run ended.

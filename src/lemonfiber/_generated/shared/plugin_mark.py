@@ -7,6 +7,7 @@ and CI fails on any difference.
 
 import typing
 
+from .instant import Instant
 from .plugin_constraint import PluginVerdict
 
 
@@ -42,6 +43,21 @@ class PluginMarkedProof(typing.TypedDict):
     """The proof's id."""
 
 
+class PluginNonconforming(typing.TypedDict):
+    """One answer a plugin's adapter gave outside a contract it speaks."""
+
+    at: Instant
+    """When it answered so."""
+    capability: str
+    """The capability it was asked as."""
+    operation: str
+    """The operation it was asked."""
+    plugin: str
+    """The plugin whose adapter answered."""
+    why: str
+    """What was outside the contract."""
+
+
 PluginMarkStandsRunning = typing.TypedDict(
     "PluginMarkStandsRunning",
     {
@@ -67,4 +83,5 @@ __all__ = [
     "PluginMarkStandsRunning",
     "PluginMarkStandsStopped",
     "PluginMarkedProof",
+    "PluginNonconforming",
 ]
