@@ -7,7 +7,8 @@ and CI fails on any difference.
 
 import typing
 
-from ..shared.seed_severity import Unstopped, Wiring
+from ..shared.seed_severity import Wiring
+from ..shared.unstopped import Unstopped
 
 
 type Assessment = typing.Literal["assessed", "unassessable"]

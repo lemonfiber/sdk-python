@@ -17,6 +17,8 @@ class LogsExported(typing.TypedDict):
     """
     rehearsed: bool
     """Whether it only said where it would have written."""
+    unreplaced: str
+    """What can still be in it, as every surface says it."""
 
 
 class LogsExportedEnvelope(typing.TypedDict):

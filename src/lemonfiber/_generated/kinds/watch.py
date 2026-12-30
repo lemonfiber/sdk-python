@@ -7,12 +7,16 @@ and CI fails on any difference.
 
 import typing
 
+from ..shared.unstopped import Unstopped
+
 
 class SupervisionReport(typing.TypedDict):
     """What a watch saw, once the data root it was guarding was lost."""
 
     forms: list[str]
     """The forms that were being watched, and are now stopped."""
+    outside: list[Unguarded]
+    """Each service outside the forms that still mounts the lost data location, left running."""
     reason: str
     """Why the watch ended: the data root vanished, or a different volume took
     its place — or, on a run that only said what a watch would do, that nothing
@@ -24,8 +28,12 @@ class SupervisionReport(typing.TypedDict):
     Said in a field of its own so that a rehearsal is never told from the real run by
     its wording alone.
     """
+    services: list[str]
+    """Each service that ran and that the watch stopped."""
     stopped: bool
     """Whether stopping the services succeeded."""
+    unstopped: list[Unstopped]
+    """Each service the watch could not stop, with why."""
     would: typing.NotRequired[Vigil | None]
     """The watch this run would have kept, where it only said what it would do.
 
@@ -34,6 +42,17 @@ class SupervisionReport(typing.TypedDict):
     with is this instead, and the fields above then describe a watch that never began:
     nothing ended, and nothing was stopped. Absent on every watch that actually ran.
     """
+
+
+class Unguarded(typing.TypedDict):
+    """A service a watch does not guard that still mounts the data location that was lost, so
+    what it writes there lands where the drive was.
+    """
+
+    command: list[str]
+    """The command that stops it."""
+    service: str
+    """The service."""
 
 
 class Vigil(typing.TypedDict):
@@ -64,6 +83,7 @@ class WatchEnvelope(typing.TypedDict):
 
 __all__ = [
     "SupervisionReport",
+    "Unguarded",
     "Vigil",
     "WatchEnvelope",
 ]

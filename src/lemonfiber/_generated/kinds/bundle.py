@@ -132,6 +132,10 @@ class Terms(typing.TypedDict):
     """Whether media filenames were shown."""
     revealed: list[str]
     """The settings the operator asked to have shown as they are."""
+    unreplaced: str
+    """What can still be in the bundle, as every surface says it before one is made and once
+    it is.
+    """
     window: str
     """How much of the logs was taken, said as it would be said aloud."""
 

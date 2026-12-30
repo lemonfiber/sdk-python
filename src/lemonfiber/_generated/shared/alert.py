@@ -8,6 +8,7 @@ and CI fails on any difference.
 import typing
 
 from .problem_severity import ProblemSeverity
+from .remedy import Remedy
 
 
 class Alert(typing.TypedDict):
@@ -51,7 +52,7 @@ class Alert(typing.TypedDict):
     """Which of the closed list of notification kinds this alert is, so a client can
     offer a switch for it. A problem on an alert recorded before alerts carried one.
     """
-    remedies: list[str]
+    remedies: list[Remedy]
     """What to do about it, most likely first. An alert that says what happened
     and not what to do is a notification, which is a different and worse thing.
     """

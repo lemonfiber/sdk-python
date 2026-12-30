@@ -86,6 +86,7 @@ type RefusalCode = typing.Literal[
     "FORM-3",
     "GONE-2",
     "HOST-7",
+    "INVITE-12",
     "KEPT-2",
     "KEPT-3",
     "KEY-1",
