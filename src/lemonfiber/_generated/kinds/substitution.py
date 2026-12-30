@@ -111,6 +111,10 @@ class SubstitutionReport(typing.TypedDict):
     Said in a field of its own so that a rehearsal is never told from the real run by
     its wording alone.
     """
+    signing_in: typing.NotRequired[str | None]
+    """What the choice means for inviting and for who signs in now, where the household
+    would watch from a media server that holds none of the accounts lemonfiber makes.
+    """
     substitution: Substitution
     """The change itself, and what it would leave with nothing filling it."""
     unran: typing.NotRequired[list[SubstitutionUnran]]

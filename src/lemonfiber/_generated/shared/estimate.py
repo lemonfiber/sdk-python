@@ -117,6 +117,10 @@ class HouseholdReport(typing.TypedDict):
     Said in a field of its own so that a rehearsal is never told from the real run by
     its wording alone.
     """
+    signs_in_itself: typing.NotRequired[SignsInItself | None]
+    """Where people make their account, while the media server chosen signs them in itself
+    and nobody can be invited: on the operator's reading of the whole household alone.
+    """
 
 
 class MemberAccess(typing.TypedDict):
@@ -341,6 +345,21 @@ half of one.
 """
 
 
+class SignsInItself(typing.TypedDict):
+    """Where people make their account, while nobody can be invited: the media server the
+    household watches from holds none of the accounts lemonfiber makes.
+    """
+
+    address: typing.NotRequired[str | None]
+    """The address a person opens, or nothing where this machine has none they could arrive
+    at.
+    """
+    said: str
+    """Which media server it is, that people sign in there with an account made in it, and
+    what becomes of the accounts there already are.
+    """
+
+
 __all__ = [
     "Estimate",
     "HouseholdMember",
@@ -353,4 +372,5 @@ __all__ = [
     "Refused",
     "RequestState",
     "Restriction",
+    "SignsInItself",
 ]

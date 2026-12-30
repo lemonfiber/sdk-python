@@ -38,9 +38,15 @@ class StackStanding(typing.TypedDict):
     capability it fills, until the mark is cleared.
     """
     switched_off: list[str]
-    """Each setting a command is refused without that is off on this machine."""
+    """Each setting that is off on this machine and without which a command is refused or
+    a household member's browser is not woken.
+    """
     told: bool
     """Whether a way to be told is configured."""
+    unready: typing.NotRequired[list[Unready]]
+    """Each action this machine is not set up for, and why: read where the standing is
+    asked for with it, and empty otherwise.
+    """
     waiting: bool
     """Whether a phone's push endpoint is waiting to be woken."""
 
@@ -55,8 +61,23 @@ class StandingEnvelope(typing.TypedDict):
     kind: typing.Literal["standing"]
 
 
+class Unready(typing.TypedDict):
+    """An action this machine is not set up for."""
+
+    action: Unserved
+    """Which it is."""
+    said: str
+    """Why, as the operator is told it."""
+
+
+type Unserved = typing.Literal["play", "invite"]
+"""An action a surface offers only where the machine is set up for it."""
+
+
 __all__ = [
     "PlayOrigin",
     "StackStanding",
     "StandingEnvelope",
+    "Unready",
+    "Unserved",
 ]

@@ -12,6 +12,7 @@ from ...shared.dashboard_protocol import DashboardProtocol
 from ...shared.estimate import HouseholdReport
 from ...shared.instant import Instant
 from ...shared.problem_severity import ProblemSeverity
+from ...shared.remedy import Remedy
 from ...shared.service import Service
 
 
@@ -44,7 +45,7 @@ class Affected(typing.TypedDict):
     The condition's own stamp, kept between runs, so every surface that reports
     the check names the same moment and a restart does not make an old fault new.
     """
-    remedies: list[str]
+    remedies: list[Remedy]
     """What to do about it, most likely first."""
     severity: ProblemSeverity
     """How bad it is."""

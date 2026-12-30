@@ -7,10 +7,11 @@ and CI fails on any difference.
 
 import typing
 
-from ..shared.seed_severity import Unstopped, Wiring
+from ..shared.seed_severity import Wiring
 from ..shared.stack_edit import StackEdit
 from ..shared.stack_move_taken import StackMoveTaken
 from ..shared.unsettled import Unsettled
+from ..shared.unstopped import Unstopped
 
 
 class ResetEnvelope(typing.TypedDict):

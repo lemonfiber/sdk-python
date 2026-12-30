@@ -291,17 +291,6 @@ class SeedStateWouldWire(typing.TypedDict):
     """
 
 
-class Unstopped(typing.TypedDict):
-    """A service an act started that a proof owed it did not hold for, left running because it
-    could not be stopped again.
-    """
-
-    because: str
-    """Why it could not be stopped."""
-    service: str
-    """The service."""
-
-
 class Wiring(typing.TypedDict):
     """One connection, and how it turned out."""
 
@@ -339,6 +328,5 @@ __all__ = [
     "SeedStateWouldAdopt",
     "SeedStateWouldTakeBack",
     "SeedStateWouldWire",
-    "Unstopped",
     "Wiring",
 ]
