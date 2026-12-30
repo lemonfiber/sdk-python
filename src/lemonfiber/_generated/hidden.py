@@ -14,7 +14,7 @@ HIDDEN: typing.Final[typing.Mapping[Kind, frozenset[str]]] = types.MappingProxyT
     {
         "admission": frozenset({"token"}),
         "grant": frozenset({"token"}),
-        "invitation": frozenset({"decline", "join"}),
+        "invitation": frozenset({"code", "decline", "join", "link"}),
         "key-claim": frozenset({"link"}),
         "minted-key": frozenset({"secret"}),
         "play": frozenset({"stream_from"}),

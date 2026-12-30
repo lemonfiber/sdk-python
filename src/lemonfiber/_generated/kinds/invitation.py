@@ -7,6 +7,7 @@ and CI fails on any difference.
 
 import typing
 
+from ..shared.instant import Instant
 from ..shared.policy import Policy
 from ..shared.unrated import Unrated
 
@@ -37,6 +38,8 @@ class Invitation(typing.TypedDict):
     made from it stops working with nothing here having changed. Carried on the
     invitation because that is the copy somebody keeps.
     """
+    code: typing.NotRequired[str | None]
+    """The one-time code, answered only to the act that asked for one."""
     decline: typing.NotRequired[str | None]
     """Where they can decline it instead, where the stack runs the decline service.
 
@@ -45,6 +48,11 @@ class Invitation(typing.TypedDict):
     alone: offering the same person again mints a new one, and the old address stops
     declining anything. Absent on a rehearsal, for somebody already in the household,
     and where the stack runs no decline service.
+    The page behind `link` declines it too, and takes the place of this.
+    """
+    encrypted: typing.NotRequired[bool | None]
+    """Whether what is typed on the link's page is encrypted on its way. Absent where there
+    is no link.
     """
     hours: int
     """How many hours it stands before it is withdrawn.
@@ -60,6 +68,12 @@ class Invitation(typing.TypedDict):
     as, when it lapses in seconds since the Unix epoch, and a claim token where there is
     an account to claim. Absent on a rehearsal, and where `unjoinable` says why.
     """
+    link: typing.NotRequired[str | None]
+    """The personal link: a page where they choose their password or decline. Whoever holds
+    it can. Absent on a rehearsal, and for somebody already in the household.
+    """
+    link_until: typing.NotRequired[Instant | None]
+    """When the link stops being good. Absent where there is none."""
     linked: Linked
     """Whether the request service knows about the household yet.
 
@@ -76,6 +90,8 @@ class Invitation(typing.TypedDict):
     the one asked for, the address is the stack's, and what has run out has just
     been read — so the only thing separating it from the real run is this.
     """
+    signed_out: list[ResetSignedOut]
+    """After a reset, where the person was signed out and where not. Empty otherwise."""
     standing: InvitationStanding
     """What was found where this was going."""
     suspended: list[str]
@@ -91,6 +107,8 @@ class Invitation(typing.TypedDict):
     """Why there is no join link, in words every surface can show. Absent where there is
     one, and on a rehearsal.
     """
+    with_code: bool
+    """Whether a one-time code was asked for."""
     withdrawn: list[str]
     """Invitations nobody claimed in time, removed on the way past.
 
@@ -191,10 +209,32 @@ yet is worth one line rather than a refusal.
 """
 
 
+class ResetSignedOut(typing.TypedDict):
+    """What a reset came to at one place somebody was signed in."""
+
+    how: SignedOutHow
+    """Whether they are signed out there."""
+    place: SignedOutOf
+    """Where."""
+    said: str
+    """The same in words every surface can show."""
+
+
+type SignedOutHow = typing.Literal["signed-out", "still-signed-in", "not-known"]
+"""Whether a reset signed somebody out of one place."""
+
+
+type SignedOutOf = typing.Literal["media-server", "lemonfiber", "request-service"]
+"""A place a reset signs somebody out of."""
+
+
 __all__ = [
     "Invitation",
     "InvitationApplied",
     "InvitationEnvelope",
     "InvitationStanding",
     "Linked",
+    "ResetSignedOut",
+    "SignedOutHow",
+    "SignedOutOf",
 ]

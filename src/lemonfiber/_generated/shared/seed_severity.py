@@ -56,6 +56,7 @@ type SeedState = (
     | SeedStateObserved
     | SeedStateUnmatched
     | SeedStateNotGranted
+    | SeedStateLeftOff
     | SeedStateSkipped
     | SeedStateFailed
     | SeedStateRefused
@@ -121,6 +122,14 @@ class SeedStateKept(typing.TypedDict):
     path: str
     """The edited configuration, as its upstream's configuration directory names it."""
     state: typing.Literal["kept"]
+
+
+class SeedStateLeftOff(typing.TypedDict):
+    """Left off by the service that would follow it."""
+
+    reason: str
+    """Why it stays off, as the service's adapter says it."""
+    state: typing.Literal["left-off"]
 
 
 class SeedStateNotGranted(typing.TypedDict):
@@ -315,6 +324,7 @@ __all__ = [
     "SeedStateDrifted",
     "SeedStateFailed",
     "SeedStateKept",
+    "SeedStateLeftOff",
     "SeedStateNotGranted",
     "SeedStateObserved",
     "SeedStateRefused",
