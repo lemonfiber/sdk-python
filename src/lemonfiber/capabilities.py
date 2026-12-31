@@ -24,6 +24,7 @@ if typing.TYPE_CHECKING:
     import datetime as dt
     from collections.abc import Mapping
 
+    from lemonfiber._generated.kinds.capabilities import StalledAct
     from lemonfiber.reads import Read
     from lemonfiber.unrecognised import UnrecognisedWord
 
@@ -45,6 +46,10 @@ class CapabilitySet:
     """Whose credential asked: the operator, a `read` or `act` key, or a household member."""
     stack: str | None = None
     """The stack's own identifier, or None where the stack has nowhere to keep one."""
+    stalled: tuple[StalledAct, ...] = ()
+    """Each of a household member's own acts not working right now, in the household's words, as it
+    arrived. Empty for every other credential and while none is stalled.
+    """
 
     def of(self, path: str) -> CapabilityState | UnrecognisedWord | None:
         """Return what the capability served at `path` comes to, or None where the stack does not have it."""
