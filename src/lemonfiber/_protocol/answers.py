@@ -24,6 +24,7 @@ from lemonfiber.unrecognised import UnrecognisedWord
 
 if TYPE_CHECKING:
     from lemonfiber._generated import CapabilityState, EndedEnvelope, Envelope, LogEnvelope, MintedKey
+    from lemonfiber._generated.kinds.capabilities import StalledAct
     from lemonfiber._generated.refusals.listed import RefusalCode
     from lemonfiber._protocol.calls import Answer
 
@@ -150,6 +151,14 @@ def capabilities_of(answer: Answer) -> CapabilitySet:
     if stack is not None and not isinstance(stack, str):
         msg = f"the stack is {stack!r}, and it is named by text or not at all"
         raise UnreadableResponseError(msg)
+    stalled = answered.get("stalled")
+    if stalled is None:
+        stalled = []
+    if not isinstance(stalled, list) or not all(
+        isinstance(act, dict) for act in cast("list[object]", stalled)
+    ):
+        msg = f"the stalled acts are {stalled!r}, and they are a list of objects"
+        raise UnreadableResponseError(msg)
     states: dict[str, CapabilityState | UnrecognisedWord] = {}
     for path, state in cast("dict[object, object]", held).items():
         if not isinstance(path, str) or not isinstance(state, str):
@@ -161,6 +170,7 @@ def capabilities_of(answer: Answer) -> CapabilitySet:
         arrived,
         UnrecognisedWord.among(SCOPES, scope),
         stack,
+        tuple(cast("list[StalledAct]", stalled)),
     )
 
 

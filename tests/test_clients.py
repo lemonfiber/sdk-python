@@ -34,6 +34,7 @@ from lemonfiber import (
     expect,
 )
 from lemonfiber._generated.kinds.admission import Admitted
+from lemonfiber._generated.kinds.capabilities import Capabilities
 from lemonfiber.capabilities import is_scope, is_state
 from tests.conftest import PRINTED
 from tests.drivers import admitted, connect
@@ -249,6 +250,20 @@ def test_what_a_stack_can_do_is_read_for_the_credential_that_asked(client: Drive
     assert (said.scope, said.stack) == ("act", "stk_4f2a")
 
 
+def test_a_capability_set_hands_on_every_field_of_the_answer(client: Driver, stack: Stack) -> None:
+    obstacle = {"code": "HOUSE-1", "remedy": "Try again later.", "said": "Asking is not working right now."}
+    stalled = [{"act": "ask", "obstacle": obstacle}]
+    answered = {"capabilities": SCOPED, "scope": "member", "stack": "stk_4f2a", "stalled": stalled}
+    assert set(answered) == set(Capabilities.__annotations__)
+    stack.reply("GET", "/api/capabilities", Reply(body=envelope("capabilities", answered)))
+    said = client.capabilities()
+    assert {field.name for field in dataclasses.fields(said)} == {*answered, "states", "read_at"} - {
+        "capabilities",
+    }
+    assert (dict(said.states), said.scope, said.stack) == (SCOPED, "member", "stk_4f2a")
+    assert said.stalled == tuple(stalled)
+
+
 @pytest.mark.parametrize("scope", ["operator", "read", "act", "member"])
 def test_every_scope_is_read_and_a_stack_with_no_identifier_names_none(
     client: Driver,
@@ -258,7 +273,7 @@ def test_every_scope_is_read_and_a_stack_with_no_identifier_names_none(
     answered: dict[str, object] = {"capabilities": {}, "scope": scope}
     stack.reply("GET", "/api/capabilities", Reply(body=envelope("capabilities", answered)))
     said = client.capabilities()
-    assert (said.scope, said.stack) == (scope, None)
+    assert (said.scope, said.stack, said.stalled) == (scope, None, ())
 
 
 @pytest.mark.parametrize(
@@ -282,6 +297,14 @@ def test_every_scope_is_read_and_a_stack_with_no_identifier_names_none(
         (
             {"capabilities": {}, "scope": "read", "stack": 7},
             "the stack is 7, and it is named by text or not at all",
+        ),
+        (
+            {"capabilities": {}, "scope": "member", "stalled": "ask"},
+            "the stalled acts are 'ask', and they are a list of objects",
+        ),
+        (
+            {"capabilities": {}, "scope": "member", "stalled": ["ask"]},
+            "the stalled acts are ['ask'], and they are a list of objects",
         ),
     ],
 )
