@@ -174,7 +174,7 @@ def session_of(answer: Answer) -> Session:
             problem=problem_in(answer.body),
         )
     data = expect(envelope_of(answer), "admission")["data"]
-    return Session(Credential(data["token"]), instant(data["until"]), data.get("member"))
+    return Session(Credential(data["token"]), instant(data["until"]), data.get("member"), data.get("name"))
 
 
 def collected_of(answer: Answer) -> MintedKey:

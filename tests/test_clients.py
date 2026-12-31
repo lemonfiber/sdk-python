@@ -2,6 +2,7 @@
 """What both clients do, asserted of each: reads, actions, jobs, refusals and the token's placement."""
 
 import asyncio
+import dataclasses
 import datetime as dt
 import socket
 from typing import TYPE_CHECKING
@@ -32,6 +33,7 @@ from lemonfiber import (
     admit,
     expect,
 )
+from lemonfiber._generated.kinds.admission import Admitted
 from lemonfiber.capabilities import is_scope, is_state
 from tests.conftest import PRINTED
 from tests.drivers import admitted, connect
@@ -618,6 +620,17 @@ def test_a_member_names_themself_at_the_door(flavour: Flavour, stack: Stack) -> 
     assert session.member == "ana"
     assert session.until == dt.datetime(2026, 10, 5, 12, 0, 1, tzinfo=dt.UTC)
     assert stack.arrived[0].body == b'{"name": "ana", "password": "pw"}'
+
+
+def test_a_session_hands_on_every_field_of_the_answer(flavour: Flavour, stack: Stack) -> None:
+    said = {"token": "s", "until": 1_791_201_600, "member": "ana", "name": "Ana"}
+    assert set(said) == set(Admitted.__annotations__)
+    stack.reply("POST", "/api/session", Reply(body=envelope("admission", said)))
+    session = admitted(flavour, Address(stack.url), "pw", "ana")
+    held = {field.name: getattr(session, field.name) for field in dataclasses.fields(session)}
+    assert held.pop("credential").header() == {CREDENTIAL_HEADER: "s"}
+    assert held == {"until": dt.datetime(2026, 10, 5, 12, tzinfo=dt.UTC), "member": "ana", "name": "Ana"}
+    assert set(said) == {*held, "token"}
 
 
 def test_a_wrong_password_is_refused_at_the_door(flavour: Flavour, stack: Stack) -> None:

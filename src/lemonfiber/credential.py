@@ -47,9 +47,11 @@ class Credential:
 class Session:
     """A session opened at the door: the credential it is carried by, when it stops being one, and whose it is.
 
-    `member` is the household member the session is for; absent is the operator.
+    `member` is the household member the session is for, and `name` that member's
+    display name as the media server holds it; absent is the operator.
     """
 
     credential: Credential
     until: dt.datetime
     member: str | None
+    name: str | None = None
