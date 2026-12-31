@@ -13,6 +13,11 @@ WIRE: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = {
     "WIRE-1": ListedRefusal(
         "NO_SUCH_FILLER", 404, "A capability was named that no service in this stack provides."
     ),
+    "WIRE-10": ListedRefusal(
+        "MEDIA_UNSERVED",
+        409,
+        "Raised where a media server is chosen that would leave media the one filling media.serve serves with nothing to serve them to the household.",
+    ),
     "WIRE-2": ListedRefusal(
         "CANNOT_FILL", 400, "The service named cannot do the thing it was asked to fill."
     ),

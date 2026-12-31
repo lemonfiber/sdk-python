@@ -18,6 +18,11 @@ class ForgetAction(ActionRequest):
 
     confirm: bool = False
     """Whether a cost the action would incur was agreed to in advance."""
+    unseen: str | None = None
+    """The listing of everything lemonfiber keeps, as it named itself, that is agreed to be
+    removed though Docker does not say whether a service still runs. An answer of its own that
+    no other stands for.
+    """
     dry_run: bool = False
     """Whether to rehearse: write nothing, and answer with what the action would do."""
 

@@ -37,6 +37,11 @@ class Root(typing.TypedDict):
 class Stored(typing.TypedDict):
     """Everything lemonfiber keeps on this machine, and what became of it."""
 
+    agreement: typing.NotRequired[str | None]
+    """What this listing names itself, where a removal was asked for and the container engine did
+    not say whether a service still runs: given back as `unseen`, exactly this goes all the
+    same.
+    """
     backup: str
     """That a removal makes no backup, and how to keep what it takes."""
     beside: list[StoredBeside]

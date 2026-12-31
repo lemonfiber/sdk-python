@@ -168,9 +168,10 @@ class StackUpdateReport(typing.TypedDict):
     unclaimed: typing.NotRequired[list[Unclaimed]]
     """Each part it could not claim, stopped again unless `unstopped` names it."""
     unsettled: typing.NotRequired[list[Unsettled]]
-    """Each step after the act that did not come through, with why and what to do about it. The
-    act held and is not undone for it. Absent where every such step came through, where the
-    act owed none, and on a rehearsal.
+    """Each step after the act that did not come through, with why and what to do about it, a
+    container the stack no longer holds among them that the backup stopped and that does not
+    run again. The act held and is not undone for it. Absent where every such step came
+    through, where the act owed none, and on a rehearsal.
     """
     unstopped: typing.NotRequired[list[Unstopped]]
     """Every service it started that a claim or a proof did not hold for and that could
@@ -179,6 +180,10 @@ class StackUpdateReport(typing.TypedDict):
     unvetted: typing.NotRequired[Unvetted | None]
     """The operator's overlay and every service it changes, where there is one: merged
     over the project this run would start, and held to nothing lemonfiber vets.
+    """
+    watched: typing.NotRequired[str | None]
+    """What is said of each monitor the outside watcher lost to the act, its history with it,
+    or would lose on a reading, or why it kept one back. Absent where it lost none.
     """
 
 

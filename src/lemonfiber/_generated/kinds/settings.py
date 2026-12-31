@@ -295,6 +295,10 @@ class SettingsReport(typing.TypedDict):
     """The services held back until the operator gives what they need to start, each
     with what it waits for, as status names them.
     """
+    watched: typing.NotRequired[str | None]
+    """What is said of each monitor the outside watcher lost to the act, its history with it,
+    or would lose on a reading, or why it kept one back. Absent where it lost none.
+    """
 
 
 SecretRead = typing.TypedDict(

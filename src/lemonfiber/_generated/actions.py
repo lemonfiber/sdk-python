@@ -137,7 +137,7 @@ ACTIONS: typing.Final[typing.Mapping[ActionName, ActionDescribed]] = types.Mappi
         "down": ActionDescribed(("forms", "services", "wait"), (), True),
         "downloads-pause": ActionDescribed(("offer",), ("offer",), True),
         "downloads-resume": ActionDescribed(("offer",), ("offer",), True),
-        "forget": ActionDescribed(("confirm",), ("confirm",), True),
+        "forget": ActionDescribed(("confirm", "unseen"), ("confirm",), True),
         "grant": ActionDescribed(("name", "device"), (), True),
         "hosting-install": ActionDescribed(("forms", "kept"), (), True),
         "hosting-remove": ActionDescribed(("kept",), (), True),
