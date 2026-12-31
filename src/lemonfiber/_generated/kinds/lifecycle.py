@@ -9,6 +9,7 @@ import typing
 
 from ..shared.condition import Condition
 from ..shared.conflict_report import ConflictReport
+from ..shared.created_again import CreatedAgain
 from ..shared.dropped import Plan, UpInstallOffered
 from ..shared.forwarded import Forwarded
 from ..shared.jump import MoveOffered, Unclaimed
@@ -67,6 +68,12 @@ class LifecycleReport(typing.TypedDict):
     """
     condition: typing.NotRequired[Condition | None]
     """What those services amount to, as one word."""
+    created_again: typing.NotRequired[list[CreatedAgain]]
+    """Each stopped service whose container is created again before it starts, because a
+    network of the project it was on is gone or was made anew, or on a rehearsal would be:
+    what it keeps in its volumes stays. With each, every service inside its network, of
+    which one may still run. Empty for an action that starts nothing.
+    """
     fencing: typing.NotRequired[str | None]
     """Why the addresses of the engine's host were not asked or not kept for a fence, where
     a service is fenced and they were not; on a rehearsal, that a start asks the engine
@@ -112,6 +119,11 @@ class LifecycleReport(typing.TypedDict):
     """Each part this release installs as a plugin that the stack still runs as its own
     service, a move in place on offer, and each plugin installed at another copy than
     this release's, an update of it on offer: named by every start and taken by none.
+    """
+    narrowed: typing.NotRequired[str | None]
+    """What a start that names fewer forms than the one before it stops lemonfiber looking
+    after, in words, with the start that keeps it. Absent where it leaves nothing out, and
+    for every other action.
     """
     networks_created: typing.NotRequired[list[str]]
     """Every network of the project the engine held none of, by the engine's name: created

@@ -7,12 +7,24 @@ and CI fails on any difference.
 
 import typing
 
+from ..shared.created_again import CreatedAgain
 from ..shared.credential_grant_ended import CredentialGrantEnded
 from ..shared.stack_move_taken import StackMoveTaken
 from ..shared.substitution_unran import SubstitutionUnran
 from ..shared.unfilled import Unfilled
 from ..shared.unsettled import Unsettled
 from ..shared.unvetted import Unvetted
+
+
+class Along(typing.TypedDict):
+    """A capability the service chosen fills as well, in the same act."""
+
+    called: str
+    """What people call the service that fills it from then on."""
+    capability: str
+    """The capability that goes along with the one chosen for."""
+    was: typing.NotRequired[str | None]
+    """What fills it now, where one service does."""
 
 
 class LeftBehind(typing.TypedDict):
@@ -31,6 +43,8 @@ class LeftBehind(typing.TypedDict):
 class Substitution(typing.TypedDict):
     """One service standing in for another, worked out before anything is written."""
 
+    along: list[Along]
+    """Each capability `now` fills from then on as well, in the same act."""
     asked_by: list[str]
     """Every service that asks for it, so the reach of the change is visible."""
     capability: str
@@ -53,10 +67,14 @@ class Substitution(typing.TypedDict):
     """The setting the change writes."""
     starts: list[str]
     """Each part the change brings back to its form, started again."""
+    starts_called: list[str]
+    """What people call the parts the change starts again, each once whatever it is made of."""
     stops: list[str]
     """Each part the change takes out of its form, stopped with its configuration and
     data kept where they are.
     """
+    stops_called: list[str]
+    """What people call the parts the change stops, each once whatever it is made of."""
     was: typing.NotRequired[str | None]
     """What fills it now, where anything does."""
     why: typing.NotRequired[str | None]
@@ -95,6 +113,11 @@ class SubstitutionReport(typing.TypedDict):
     answer, so the two are told apart here rather than by the caller remembering
     which flags it passed.
     """
+    created_again: typing.NotRequired[list[CreatedAgain]]
+    """Each stopped part the change starts whose container is created again first, because a
+    network of the project it was on is gone or was made anew, or on a reading would be:
+    what it keeps in its volumes stays.
+    """
     ended: typing.NotRequired[list[CredentialGrantEnded]]
     """Every grant to a third-party plugin of the credential of a service the change passes
     over, ended by it or on a reading that it would end; each says the plugin may still
@@ -130,9 +153,14 @@ class SubstitutionReport(typing.TypedDict):
     """The operator's overlay and every service it changes, where there is one: merged
     over the project this choice would write, and held to nothing lemonfiber vets.
     """
+    watched: typing.NotRequired[str | None]
+    """What is said of each monitor the outside watcher lost to the act, its history with it,
+    or would lose on a reading, or why it kept one back. Absent where it lost none.
+    """
 
 
 __all__ = [
+    "Along",
     "LeftBehind",
     "Substitution",
     "SubstitutionEnvelope",

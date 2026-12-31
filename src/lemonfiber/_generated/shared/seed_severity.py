@@ -209,8 +209,9 @@ class SeedStateStale(typing.TypedDict):
 
 
 class SeedStateTakenBack(typing.TypedDict):
-    """A download client lemonfiber created in a curator, taken back out of it because
-    nothing here answers where it points any more.
+    """Something lemonfiber made in a service, taken back out of it because nothing here
+    answers for it any more: a download client in a curator, or a monitor in the outside
+    watcher, whose history went with it.
     """
 
     state: typing.Literal["taken-back"]
@@ -262,7 +263,7 @@ class SeedStateWouldAdopt(typing.TypedDict):
 
 
 class SeedStateWouldTakeBack(typing.TypedDict):
-    """A download client a real run would take back, and this one did not."""
+    """Something a real run would take back, and this one did not."""
 
     state: typing.Literal["would-take-back"]
 

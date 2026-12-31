@@ -18,5 +18,10 @@ KEPT: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = {
         409,
         "Raised when everything kept was to be removed while a job would not come off this machine.",
     ),
+    "KEPT-4": ListedRefusal(
+        "USE_UNKNOWN",
+        409,
+        "Raised when everything kept was to be removed while nothing said whether a service runs.",
+    ),
 }
 """What the contract says of each `KEPT` code."""

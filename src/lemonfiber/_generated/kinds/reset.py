@@ -67,6 +67,10 @@ class ResetReport(typing.TypedDict):
     """Each service a stop of a part the reset could not claim back left running, with why;
     none where every such part was stopped.
     """
+    watched: typing.NotRequired[str | None]
+    """What is said of each monitor the outside watcher lost to the act, its history with it,
+    or would lose on a reading, or why it kept one back. Absent where it lost none.
+    """
 
 
 __all__ = [
