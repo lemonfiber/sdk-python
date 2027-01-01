@@ -130,6 +130,19 @@ class RestoreReport(typing.TypedDict):
     """The data root that was re-pointed, where the restore accepted one."""
     scope: Scope
     """What was restored."""
+    set_aside: list[RestoreSetAside]
+    """What each plugin update that was cut off before a restore of everything kept, moved out
+    of the way.
+    """
+
+
+class RestoreSetAside(typing.TypedDict):
+    """What an update that was cut off kept, moved out of the way by a restore of everything."""
+
+    at: str
+    """The directory it is in now, which nothing reads and nothing takes away."""
+    plugin: str
+    """The plugin whose update it was."""
 
 
 __all__ = [
@@ -141,4 +154,5 @@ __all__ = [
     "Restoration",
     "RestoreEnvelope",
     "RestoreReport",
+    "RestoreSetAside",
 ]

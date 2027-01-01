@@ -12,7 +12,7 @@ from ..shared.conflict_report import ConflictReport
 from ..shared.created_again import CreatedAgain
 from ..shared.dropped import Plan, UpInstallOffered
 from ..shared.forwarded import Forwarded
-from ..shared.jump import MoveOffered, Unclaimed
+from ..shared.move_offered import MoveOffered, Unclaimed
 from ..shared.plugin_proving import PluginProving
 from ..shared.seed_severity import Wiring
 from ..shared.service import Service

@@ -1,5 +1,5 @@
 # Copyright (c) 2026 NightWorksIO
-"""The shapes `boot`, `lifecycle`, `plugins`, `reset`, `settings`, `substitution` and `update` all carry.
+"""The shapes `boot`, `lifecycle`, `plugins`, `reset`, `settings`, `substitution`, `undo` and `update` all carry.
 
 Generated from the contract vendored in `contract/`. Do not edit: `just generate` rewrites it,
 and CI fails on any difference.

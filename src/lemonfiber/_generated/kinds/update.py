@@ -9,7 +9,8 @@ import typing
 
 from ..shared.changelog_state import Notes
 from ..shared.freshness import Volume
-from ..shared.jump import MoveOffered, Unclaimed, UpdateChange
+from ..shared.jump import UpdateChange
+from ..shared.move_offered import MoveOffered, Unclaimed
 from ..shared.plugin_proving import PluginProving
 from ..shared.seed_severity import Wiring
 from ..shared.stack_edit import StackEdit

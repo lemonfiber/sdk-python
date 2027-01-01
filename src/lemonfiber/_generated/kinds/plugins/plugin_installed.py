@@ -22,6 +22,7 @@ from ...shared.action import PluginGrant, UndoReversal
 from ...shared.based import Vouch
 from ...shared.credential_grant_ended import CredentialGrantEnded
 from ...shared.instant import Instant
+from ...shared.jump import UpdateChange
 from ...shared.plugin_evidence import PluginEvidence
 from ...shared.plugin_mark import PluginMark, PluginNonconforming
 from ...shared.plugin_proving import PluginProving
@@ -430,6 +431,7 @@ PluginUpdate = typing.TypedDict(
         "plugin": str,
         "reshipped": list[PluginReshipped],
         "restored": typing.NotRequired[PluginRestored | None],
+        "steps": typing.NotRequired[list[UpdateChange]],
         "stopped": typing.NotRequired[str | None],
         "to": str,
         "went_back": UndoReversal,

@@ -1,5 +1,5 @@
 # Copyright (c) 2026 NightWorksIO
-"""The shapes `alert`, `boot`, `dashboard`, `doctor`, `error`, `lifecycle`, `plugins`, `repair`, `reset`, `settings`, `substitution` and `update` all carry.
+"""The shapes `alert`, `boot`, `dashboard`, `doctor`, `error`, `lifecycle`, `plugins`, `repair`, `reset`, `settings`, `substitution`, `undo` and `update` all carry.
 
 Generated from the contract vendored in `contract/`. Do not edit: `just generate` rewrites it,
 and CI fails on any difference.
