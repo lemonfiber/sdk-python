@@ -32,6 +32,10 @@ class Judged(typing.TypedDict):
     """The contract it is a case of, as `capability@major`."""
     recording: str
     """Where its recording is, beneath the plugin's source."""
+    unshown: typing.NotRequired[str | None]
+    """Why no recording shows its operation answered, where the plugin says that it offers it
+    all the same.
+    """
     verdict: Verdict
     """What it came to."""
 

@@ -32,6 +32,7 @@ ROUTES: typing.Final[tuple[Route, ...]] = (
         "/api/actions/{action}",
         True,
         (
+            "administrator-reset",
             "adoption",
             "announce",
             "approval",
@@ -152,6 +153,7 @@ ROUTES: typing.Final[tuple[Route, ...]] = (
         "/api/jobs/{job}",
         False,
         (
+            "administrator-reset",
             "adoption",
             "announce",
             "approval",
@@ -214,6 +216,7 @@ ROUTES: typing.Final[tuple[Route, ...]] = (
         "/api/jobs/{job}",
         False,
         (
+            "administrator-reset",
             "adoption",
             "announce",
             "approval",
@@ -276,6 +279,7 @@ ROUTES: typing.Final[tuple[Route, ...]] = (
         "/api/jobs/{job}/forget",
         False,
         (
+            "administrator-reset",
             "adoption",
             "announce",
             "approval",

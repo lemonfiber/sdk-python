@@ -41,6 +41,10 @@ class PluginMarkedProof(typing.TypedDict):
     """Which of the plugin's services it asks."""
     proof: str
     """The proof's id."""
+    said: typing.NotRequired[list[str]]
+    """The last lines the service it asks wrote, where asking it established nothing; the
+    operator's alone, and absent to every other credential.
+    """
 
 
 class PluginNonconforming(typing.TypedDict):

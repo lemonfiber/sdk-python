@@ -16,6 +16,7 @@ from ..shared.stack_edit import StackEdit
 from ..shared.stack_move_taken import StackMoveTaken
 from ..shared.substitution_unran import SubstitutionUnran
 from ..shared.unchecked import Unchecked
+from ..shared.unread import Unread
 from ..shared.unsettled import Unsettled
 from ..shared.unstopped import Unstopped
 from ..shared.unvetted import Unvetted
@@ -98,9 +99,17 @@ class StackUpdateReport(typing.TypedDict):
     """What the download clients are still working on, named so an operator can
     tell whether the thing they have been waiting for is among them.
     """
+    in_flight_unread: typing.NotRequired[list[Unread]]
+    """Each download client that did not say what it is downloading, which counts as one still
+    downloading.
+    """
     interrupted: typing.NotRequired[list[str]]
     """Each download the run interrupted, as it was asked to, named as `in_flight` names
     one.
+    """
+    interrupted_unread: typing.NotRequired[list[Unread]]
+    """Each download client the run stopped, as it was asked to, that had not said what it was
+    downloading.
     """
     interrupts: typing.NotRequired[list[str]]
     """Each running service the update stops and starts again, counted in [`Self::offer`]: every

@@ -9,6 +9,7 @@ import typing
 
 from ..shared.still_going import StillGoing
 from ..shared.uninstall_backups import UninstallBackups
+from ..shared.unread import Unread
 
 
 class Coming(typing.TypedDict):
@@ -151,6 +152,10 @@ class UninstallManifest(typing.TypedDict):
     """What the lines that are going occupy, where that is knowable."""
     coming: list[Coming]
     """What is still coming down, which stopping would interrupt."""
+    coming_unread: typing.NotRequired[list[Unread]]
+    """Each download client that did not say what it is downloading, which stopping may
+    interrupt.
+    """
     confidence: UninstallConfidence
     """How much of this was read, and what could not be."""
     foreign: list[Foreign]

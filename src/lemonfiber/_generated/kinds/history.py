@@ -7,6 +7,7 @@ and CI fails on any difference.
 
 import typing
 
+from ..shared.book_unit import UndoDeleting
 from ..shared.instant import Instant
 
 
@@ -30,6 +31,10 @@ class ChangeReport(typing.TypedDict):
     """
     because: typing.NotRequired[str | None]
     """Why it could not go further, where it could not."""
+    deleted: typing.NotRequired[UndoDeleting | None]
+    """The files an undo had a curator delete, and what became of them, where this is that."""
+    deletes_files: bool
+    """Whether putting it back deletes the files a curator holds, which takes a yes of its own."""
     did: str
     """What it did, in the operator's terms."""
     instead: typing.NotRequired[str | None]

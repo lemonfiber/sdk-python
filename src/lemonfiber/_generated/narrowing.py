@@ -9,6 +9,7 @@ import typing
 
 from .envelope import Envelope
 from .kinds import (
+    AdministratorResetEnvelope,
     AdmissionEnvelope,
     AdoptionEnvelope,
     AlertEnvelope,
@@ -151,6 +152,10 @@ from .kinds import (
 class KindNarrowing(typing.Protocol):
     """Narrows an envelope to the one kind it is expected to be."""
 
+    @typing.overload
+    def __call__(
+        self, envelope: Envelope, kind: typing.Literal["administrator-reset"], /
+    ) -> AdministratorResetEnvelope: ...
     @typing.overload
     def __call__(self, envelope: Envelope, kind: typing.Literal["admission"], /) -> AdmissionEnvelope: ...
     @typing.overload

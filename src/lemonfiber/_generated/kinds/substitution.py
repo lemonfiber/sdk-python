@@ -134,6 +134,10 @@ class SubstitutionReport(typing.TypedDict):
     Said in a field of its own so that a rehearsal is never told from the real run by
     its wording alone.
     """
+    restarts: typing.NotRequired[list[str]]
+    """Each other running service the change stops and starts again, or on a reading would: one
+    whose entry or network it moves, and one inside the network of such a service.
+    """
     signing_in: typing.NotRequired[str | None]
     """What the choice means for inviting and for who signs in now, where the household
     would watch from a media server that holds none of the accounts lemonfiber makes.

@@ -20,6 +20,10 @@ class KeyClaim(typing.TypedDict):
     """The key link: `lemonfiber://key` with the address, the certificate fingerprint,
     the stack, when the claim lapses and the claim. Shown once, and drawn as a code.
     """
+    logs: typing.NotRequired[str | None]
+    """What it reads of the services' logs, in one sentence. Absent for a member's key, which
+    reads none.
+    """
     name: str
     """The name it was minted under."""
     purpose: KeyPurpose

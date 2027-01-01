@@ -33,6 +33,10 @@ class InviteAction(ActionRequest):
     word this build does not know is refused by name rather than falling to
     whichever answer the shape happened to default to.
     """
+    with_code: bool = False
+    """Whether a one-time code is given beside the personal link, for a device nobody can
+    type a password on.
+    """
     confirm: bool = False
     """Whether a cost the action would incur was agreed to in advance."""
     dry_run: bool = False

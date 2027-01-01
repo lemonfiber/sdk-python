@@ -15,5 +15,13 @@ UNDO: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = {
         409,
         "Raised when a run moved one of lemonfiber's own guards onto its plugin, which no undo or removal puts back.",
     ),
+    "UNDO-6": ListedRefusal(
+        "DELETES_FILES", 409, "Raised when putting a run back deletes files and nobody said yes to that."
+    ),
+    "UNDO-7": ListedRefusal(
+        "DELETION_MOVED",
+        400,
+        "Raised when the yes to the files an undo deletes was given for what has since changed.",
+    ),
 }
 """What the contract says of each `UNDO` code."""

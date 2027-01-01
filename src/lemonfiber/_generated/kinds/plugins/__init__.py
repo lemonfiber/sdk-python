@@ -6,17 +6,17 @@ and CI fails on any difference.
 """
 
 from . import expected as _expected
-from . import plugin_reached_household as _plugin_reached_household
+from . import plugin_granting as _plugin_granting
 from . import plugin_installed as _plugin_installed
 from . import plugin_installs as _plugin_installs
 
 from .expected import *
-from .plugin_reached_household import *
+from .plugin_granting import *
 from .plugin_installed import *
 from .plugin_installs import *
 
 __all__: list[str] = []
 __all__ += _expected.__all__
-__all__ += _plugin_reached_household.__all__
+__all__ += _plugin_granting.__all__
 __all__ += _plugin_installed.__all__
 __all__ += _plugin_installs.__all__

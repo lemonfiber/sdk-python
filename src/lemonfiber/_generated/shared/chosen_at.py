@@ -11,6 +11,7 @@ from .asking_standing import MemberAsking
 from .instant import Instant
 from .obstacle import Obstacle
 from .policy import Policy
+from .taken_out import TakenOut
 from .title_kind import TitleKind, TitleUnit
 from .unrated import Unrated
 
@@ -40,6 +41,10 @@ class HouseholdMember(typing.TypedDict):
     seen, and everything they have asked for.
     """
 
+    accepted: typing.NotRequired[bool | None]
+    """Whether they accepted what was shared with that account. Absent where the stack's own
+    media server holds it.
+    """
     access: MemberAccess
     """What they may watch."""
     asking: typing.NotRequired[MemberAsking | None]
@@ -68,11 +73,17 @@ class HouseholdMember(typing.TypedDict):
     """The lock on their account, where it is locked or was left off."""
     name: str
     """The member, by the name their account is held under."""
+    own_account: typing.NotRequired[str | None]
+    """The host outside the stack that holds their account, where one does."""
     requests: list[MemberRequest]
     """What they asked for, newest first."""
     standing: MemberStanding
     """Where the account stands: an invitation still out or run out, a member who can
     sign in, or one switched off.
+    """
+    taken_out: typing.NotRequired[TakenOut | None]
+    """What taking them out of the household does to their account where it is held. Absent in
+    a member's own reading.
     """
     to_hand_over: list[str]
     """What this member would be told, in the words they would read it in.
@@ -86,10 +97,14 @@ class HouseholdMember(typing.TypedDict):
     Empty where there is nothing to tell them — a member the request service holds
     no account for has no standing to report and nothing waiting.
     """
+    tried_at: typing.NotRequired[Instant | None]
+    """When the doctor last tried the account, where what is said rests on that try."""
     way_in: typing.NotRequired[WayIn | None]
-    """How they get in. Absent in a member's own reading."""
+    """How they get in. Absent in a member's own reading, and with all that goes with it where
+    their account is held outside the stack.
+    """
     way_said: typing.NotRequired[str | None]
-    """The same in words every surface can show."""
+    """The same in words every surface can show, holding no moment: each is in its own field."""
 
 
 class HouseholdReport(typing.TypedDict):
@@ -188,7 +203,7 @@ class MemberLocked(typing.TypedDict):
     at: Instant
     """When it was locked."""
     said: str
-    """The same in words every surface can show."""
+    """The same in words every surface can show, holding no moment."""
     standing: LockedHow
     """How the lock stands."""
     until: Instant

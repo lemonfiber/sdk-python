@@ -1,5 +1,5 @@
 # Copyright (c) 2026 NightWorksIO
-"""The shapes `dashboard` and `in-flight` both carry.
+"""The shapes `config`, `dashboard`, `in-flight`, `uninstall` and `update` all carry.
 
 Generated from the contract vendored in `contract/`. Do not edit: `just generate` rewrites it,
 and CI fails on any difference.
