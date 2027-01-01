@@ -7,6 +7,8 @@ and CI fails on any difference.
 
 import typing
 
+from .instant import Instant
+
 
 type BookUnit = typing.Literal["book", "author", "series"]
 """What a member asks a curator of books for."""
@@ -65,6 +67,21 @@ class UndoDeleting(typing.TypedDict):
     """What the title is."""
 
 
+class UndoneService(typing.TypedDict):
+    """What undoing an update of a plugin does with what one of its services keeps."""
+
+    accounts: bool
+    """Whether the household's accounts go back with its data: each password, limit and
+    account changed since the update.
+    """
+    goes_back_to: typing.NotRequired[Instant | None]
+    """The moment its data goes back to, just before the update. What it stored since is set
+    aside, and comes back where the undo is undone. Null where its data stays as it is.
+    """
+    service: str
+    """The service."""
+
+
 type Unit = UnitMusic | UnitBooks
 """What one ask is for, within its medium."""
 
@@ -83,6 +100,20 @@ class UnitMusic(typing.TypedDict):
     unit: MusicUnit
 
 
+UndoneUpdate = typing.TypedDict(
+    "UndoneUpdate",
+    {
+        "from": str,
+        "plugin": str,
+        "services": list[UndoneService],
+        "to": str,
+    },
+)
+"""An update of a plugin that can be undone, or was: the versions it goes between, and what
+becomes of the data of each service.
+"""
+
+
 __all__ = [
     "BookUnit",
     "MusicUnit",
@@ -91,6 +122,8 @@ __all__ = [
     "UndoDeletedKept",
     "UndoDeletedUnread",
     "UndoDeleting",
+    "UndoneService",
+    "UndoneUpdate",
     "Unit",
     "UnitBooks",
     "UnitMusic",

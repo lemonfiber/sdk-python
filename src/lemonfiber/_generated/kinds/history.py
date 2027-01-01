@@ -7,7 +7,7 @@ and CI fails on any difference.
 
 import typing
 
-from ..shared.book_unit import UndoDeleting
+from ..shared.book_unit import UndoDeleting, UndoneUpdate
 from ..shared.instant import Instant
 
 
@@ -47,6 +47,8 @@ class ChangeReport(typing.TypedDict):
     """How far it could be put back."""
     target: str
     """What it was made to."""
+    update: typing.NotRequired[UndoneUpdate | None]
+    """What undoing it does, where it is an update of a plugin whose earlier version is kept."""
 
 
 type ChangeReversal = typing.Literal["whole", "partial", "none"]

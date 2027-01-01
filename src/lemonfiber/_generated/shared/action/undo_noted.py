@@ -8,9 +8,10 @@ and CI fails on any difference.
 import typing
 
 from .action_delete import Undo, UndoLeft
-from ..book_unit import UndoDeleting
+from ..book_unit import UndoDeleting, UndoneUpdate
 from ..credential_grant_ended import CredentialGrantEnded
 from ..credential_grant_state import CredentialGranted
+from ..unsettled import Unsettled
 
 
 class UndoNoted(typing.TypedDict):
@@ -80,6 +81,16 @@ class UndoReversal(typing.TypedDict):
     reversed: list[Undo]
     """What was put back, in the order it was — or, on a run that only said what it
     would do, what would go back.
+    """
+    unsettled: typing.NotRequired[list[Unsettled]]
+    """Each step that follows putting these changes back and did not come through."""
+    update: typing.NotRequired[UndoneUpdate | None]
+    """What putting an update of a plugin back does with its versions and its data, where
+    that is what was put back.
+    """
+    watched: typing.NotRequired[str | None]
+    """What is said of each monitor the outside watcher lost to it, its history with it, or
+    would lose on a rehearsal, or why it kept one back. Absent where it lost none.
     """
 
 
