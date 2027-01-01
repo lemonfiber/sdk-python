@@ -7,7 +7,8 @@ and CI fails on any difference.
 
 import typing
 
-from .expected import Expect, PluginAsking, PluginBuiltOn, PluginRequest, ServiceConstant
+from .expected import Expect, OfferedOperations, PluginAsking, PluginBuiltOn, PluginRequest, ServiceConstant
+from ...shared.credential_grant_state import GrantOwner
 from ...shared.plugin_shape import PluginShape
 
 
@@ -67,6 +68,8 @@ class PluginPlaced(typing.TypedDict):
     """Networks an older record named for it. Nothing reads them: each service's place on
     the networks is derived with the project, and a record written now holds none.
     """
+    offers: typing.NotRequired[dict[str, OfferedOperations]]
+    """What it offers of each of them, as its manifest says; empty where it says nothing."""
     provides: typing.NotRequired[list[str]]
     """Every core capability this one service fills, which is what makes it a candidate
     when the stack asks for one.
@@ -444,6 +447,20 @@ class SettingChoiceNeeding(typing.TypedDict):
     """The values."""
 
 
+PluginGranting = typing.TypedDict(
+    "PluginGranting",
+    {
+        "approval": str,
+        "asks": typing.NotRequired[str | None],
+        "credential": str,
+        "for": str,
+        "of": typing.NotRequired[str | None],
+        "owner": GrantOwner,
+    },
+)
+"""One credential that would cross to a plugin, as the reading states it."""
+
+
 ServiceMount = typing.TypedDict(
     "ServiceMount",
     {
@@ -458,6 +475,7 @@ ServiceMount = typing.TypedDict(
 ServiceFields = typing.TypedDict(
     "ServiceFields",
     {
+        "accounts_at": typing.NotRequired[str | None],
         "accounts_in": typing.NotRequired[list[str]],
         "args": typing.NotRequired[list[str]],
         "certificate": typing.NotRequired[ServiceCertificate | None],
@@ -490,6 +508,7 @@ record already holds.
 
 
 __all__ = [
+    "PluginGranting",
     "PluginPlaced",
     "PluginReached",
     "PluginReachedHousehold",

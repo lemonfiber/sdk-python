@@ -12,13 +12,12 @@ from .expected import (
     PluginChange,
     PluginChangedCheck,
     PluginDeclaration,
-    PluginGranting,
     PluginOverriding,
     PluginPlaceholder,
     PluginRecipe,
     PluginRecipeRan,
 )
-from .plugin_reached_household import PluginPlaced, PluginRequestProof, PluginRunProof
+from .plugin_granting import PluginGranting, PluginPlaced, PluginRequestProof, PluginRunProof
 from ...shared.action import PluginGrant, UndoReversal
 from ...shared.based import Vouch
 from ...shared.credential_grant_ended import CredentialGrantEnded

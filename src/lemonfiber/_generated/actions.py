@@ -147,7 +147,7 @@ ACTIONS: typing.Final[typing.Mapping[ActionName, ActionDescribed]] = types.Mappi
         "household-handoff": ActionDescribed(("name",), (), True),
         "internal-certificate-replace": ActionDescribed(("offer",), ("offer",), True),
         "invite": ActionDescribed(
-            ("name", "libraries", "age_limit", "unrated", "confirm"), ("confirm",), True
+            ("name", "libraries", "age_limit", "unrated", "with_code", "confirm"), ("confirm",), True
         ),
         "logs-export": ActionDescribed(("forms", "services", "tail", "severity", "text"), (), True),
         "metrics-prove": ActionDescribed((), (), True),
@@ -181,7 +181,7 @@ ACTIONS: typing.Final[typing.Mapping[ActionName, ActionDescribed]] = types.Mappi
         "quality-set": ActionDescribed(("preset", "media_type", "confirm"), ("confirm",), True),
         "quality-sync": ActionDescribed((), (), True),
         "quality-upgrade": ActionDescribed(("confirm",), ("confirm",), True),
-        "reissue": ActionDescribed(("name",), (), True),
+        "reissue": ActionDescribed(("name", "with_code", "lost", "confirm"), ("confirm",), True),
         "remove": ActionDescribed(("name", "offer"), ("offer",), True),
         "repair": ActionDescribed(
             ("disruptive", "offer", "agreed", "confirm"), ("offer", "agreed", "confirm"), True
@@ -204,7 +204,7 @@ ACTIONS: typing.Final[typing.Mapping[ActionName, ActionDescribed]] = types.Mappi
         "support": ActionDescribed(("write", "logs", "filenames", "reveal", "confirm"), ("confirm",), True),
         "switch": ActionDescribed(("forms", "offer", "approved"), ("offer", "approved"), True),
         "tune": ActionDescribed(("device", "id", "stream", "stop"), (), True),
-        "undo": ActionDescribed(("at",), (), True),
+        "undo": ActionDescribed(("at", "offer"), ("offer",), True),
         "uninstall": ActionDescribed(("wait", "offer", "confirm", "tier"), ("offer", "confirm"), True),
         "up": ActionDescribed(("forms", "services", "offer", "approved"), ("offer", "approved"), True),
         "update": ActionDescribed(

@@ -7,9 +7,50 @@ and CI fails on any difference.
 
 import typing
 
+from ..book_unit import Unit
 from ..credential_grant_state import GrantOwner
 from ..curator_id import CuratorId
 from ..instant import Instant
+
+
+type Action = (
+    ActionRemove
+    | ActionRestore
+    | ActionDelete
+    | ActionWithdraw
+    | ActionRewind
+    | ActionReseed
+    | ActionMoveBack
+    | ActionRenameBack
+    | ActionKeepCopy
+    | ActionRepin
+    | ActionReconfigure
+    | ActionRevoke
+    | ActionReinstate
+    | ActionRevokeDevice
+    | ActionReinstateDevice
+    | ActionPushEndpoint
+    | ActionKeepMetadata
+    | ActionLetIn
+    | ActionLeaveCleaned
+    | ActionResettle
+    | ActionRegrab
+    | ActionUnask
+    | ActionRegrant
+    | ActionRehold
+    | ActionUnreplaced
+    | ActionUnrepinned
+    | ActionUnmoved
+    | ActionRun
+    | ActionUnrouted
+    | ActionUnsynced
+    | ActionLeave
+)
+"""What an undo does.
+
+Tagged by what it does rather than by the field it sits in, so a reader parsing
+one branches on a word rather than on which keys are present.
+"""
 
 
 class ActionDelete(typing.TypedDict):
@@ -398,30 +439,22 @@ class ActionWithdraw(typing.TypedDict):
     """
 
 
-type BookUnit = typing.Literal["book", "author", "series"]
-"""What a member asks a curator of books for."""
+class Undo(typing.TypedDict):
+    """A single reversal, for the surface to carry out."""
+
+    action: Action
+    """What reversing it does."""
+    target: str
+    """The service or file to reverse it against."""
 
 
-type MusicUnit = typing.Literal["album", "artist"]
-"""What a member asks a curator of music for."""
+class UndoLeft(typing.TypedDict):
+    """One change a reversal did not put back, and why it did not."""
 
-
-type Unit = UnitMusic | UnitBooks
-"""What one ask is for, within its medium."""
-
-
-class UnitBooks(typing.TypedDict):
-    """A book, a whole author or a series."""
-
-    medium: typing.Literal["books"]
-    unit: BookUnit
-
-
-class UnitMusic(typing.TypedDict):
-    """An album or a whole artist."""
-
-    medium: typing.Literal["music"]
-    unit: MusicUnit
+    because: str
+    """Why it is still standing, in the operator's terms."""
+    target: str
+    """What the change was against — a service, or lemonfiber's own environment file."""
 
 
 type VideoKind = typing.Literal["tv", "movies"]
@@ -476,6 +509,7 @@ operator's own, named by the setting it is held under and never by its value.
 
 
 __all__ = [
+    "Action",
     "ActionDelete",
     "ActionKeepCopy",
     "ActionKeepMetadata",
@@ -507,11 +541,8 @@ __all__ = [
     "ActionUnrouted",
     "ActionUnsynced",
     "ActionWithdraw",
-    "BookUnit",
-    "MusicUnit",
     "PluginGrant",
-    "Unit",
-    "UnitBooks",
-    "UnitMusic",
+    "Undo",
+    "UndoLeft",
     "VideoKind",
 ]

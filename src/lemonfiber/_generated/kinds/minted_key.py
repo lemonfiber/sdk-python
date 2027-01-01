@@ -25,6 +25,10 @@ class MintedKey(typing.TypedDict):
     """What is worth knowing before handing the key over, where anything is: how to
     serve the stack so another machine can reach it.
     """
+    logs: typing.NotRequired[str | None]
+    """What it reads of the services' logs, in one sentence. Absent for a member's key, which
+    reads none.
+    """
     name: str
     """The name it was minted under."""
     pin: typing.NotRequired[str | None]

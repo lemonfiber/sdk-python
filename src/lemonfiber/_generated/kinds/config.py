@@ -10,6 +10,7 @@ import typing
 from ..shared.credential_reach import Propagation
 from ..shared.setting_report import SettingReport, Validation
 from ..shared.stance import Stance
+from ..shared.unread import Unread
 
 
 class Active(typing.TypedDict):
@@ -165,6 +166,8 @@ class Findings(typing.TypedDict):
 
     active: list[Active]
     """What is still coming down, where a reduction would interrupt it."""
+    active_unread: typing.NotRequired[list[Unread]]
+    """Each download client a reduction would stop that did not say what it is downloading."""
     edited: typing.NotRequired[Edited | None]
     """The hand-edit found in the configuration file, where one was found."""
     keeps: list[str]

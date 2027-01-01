@@ -9,6 +9,7 @@ import typing
 
 from ..shared.instant import Instant
 from ..shared.policy import Policy
+from ..shared.reset_signed_out import ResetSignedOut
 from ..shared.unrated import Unrated
 
 
@@ -40,16 +41,6 @@ class Invitation(typing.TypedDict):
     """
     code: typing.NotRequired[str | None]
     """The one-time code, answered only to the act that asked for one."""
-    decline: typing.NotRequired[str | None]
-    """Where they can decline it instead, where the stack runs the decline service.
-
-    A page on the household's own network that refuses this invitation and nothing
-    else, and switches the account made for it off. Its token is in this address
-    alone: offering the same person again mints a new one, and the old address stops
-    declining anything. Absent on a rehearsal, for somebody already in the household,
-    and where the stack runs no decline service.
-    The page behind `link` declines it too, and takes the place of this.
-    """
     encrypted: typing.NotRequired[bool | None]
     """Whether what is typed on the link's page is encrypted on its way. Absent where there
     is no link.
@@ -59,8 +50,9 @@ class Invitation(typing.TypedDict):
 
     Counted from when it was *offered*, which for an account whose password was
     taken off is the moment of the reset rather than when the account was made.
-    What happens at the end depends on the account: one nobody has been in is
-    removed, and one somebody has is switched off and kept.
+    What happens at the end depends on the account: one lemonfiber made that nobody has
+    been in is removed, where the media server tells that nobody chose a password, and any
+    other is switched off and kept.
     """
     join: typing.NotRequired[str | None]
     """The link the companion app opens this invitation at, `lemonfiber://join` with the
@@ -83,6 +75,11 @@ class Invitation(typing.TypedDict):
     """
     name: str
     """The name they sign in as."""
+    own_account: typing.NotRequired[str | None]
+    """The host outside the stack that holds the household's accounts, where one does: they
+    accept with the account they have there and choose no password here, so there is no link
+    and no code. Absent where the stack's own media server holds them.
+    """
     rehearsed: bool
     """Whether the account was made, or only described.
 
@@ -90,15 +87,20 @@ class Invitation(typing.TypedDict):
     the one asked for, the address is the stack's, and what has run out has just
     been read — so the only thing separating it from the real run is this.
     """
+    shared_before: bool
+    """Whether the media server was shared with them already, not accepted yet and not by
+    lemonfiber. That share is taken back too where they do not accept in time.
+    """
     signed_out: list[ResetSignedOut]
     """After a reset, where the person was signed out and where not. Empty otherwise."""
     standing: InvitationStanding
     """What was found where this was going."""
     suspended: list[str]
-    """Accounts somebody had been in, reset and not claimed again in time, switched off
-    on the way past rather than removed.
+    """Accounts somebody had been in, or that were there before they were offered, not
+    claimed in time and switched off on the way past rather than removed.
 
-    Kept because removing one takes what they watched with it. Switched off because
+    Kept because removing one takes what they watched with it, and because one lemonfiber
+    did not make is not its to remove. Switched off because
     an account with no password that anybody may still claim is the thing a window
     exists to close. Offering it again, or reissuing it, switches it back on. On a
     rehearsal these are the ones that *would* be switched off.
@@ -209,32 +211,10 @@ yet is worth one line rather than a refusal.
 """
 
 
-class ResetSignedOut(typing.TypedDict):
-    """What a reset came to at one place somebody was signed in."""
-
-    how: SignedOutHow
-    """Whether they are signed out there."""
-    place: SignedOutOf
-    """Where."""
-    said: str
-    """The same in words every surface can show."""
-
-
-type SignedOutHow = typing.Literal["signed-out", "still-signed-in", "not-known"]
-"""Whether a reset signed somebody out of one place."""
-
-
-type SignedOutOf = typing.Literal["media-server", "lemonfiber", "request-service"]
-"""A place a reset signs somebody out of."""
-
-
 __all__ = [
     "Invitation",
     "InvitationApplied",
     "InvitationEnvelope",
     "InvitationStanding",
     "Linked",
-    "ResetSignedOut",
-    "SignedOutHow",
-    "SignedOutOf",
 ]

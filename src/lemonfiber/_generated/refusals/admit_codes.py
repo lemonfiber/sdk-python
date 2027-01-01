@@ -55,6 +55,20 @@ ADMIT: typing.Final[typing.Mapping[RefusalCode, ListedRefusal]] = {
         403,
         "Raised when a wake is confirmed by the wake cookie without the surface's own header.",
     ),
+    "ADMIT-21": ListedRefusal(
+        "CLAIMED_ALREADY",
+        401,
+        "Raised when a claim carries the secret of an invitation somebody used before.",
+    ),
+    "ADMIT-22": ListedRefusal("CHOOSE_FIRST", 403, "Raised when somebody signs in with a one-time code."),
+    "ADMIT-23": ListedRefusal(
+        "CLAIM_UNANSWERED",
+        503,
+        "Raised when the service that sets an invited person's password did not answer.",
+    ),
+    "ADMIT-24": ListedRefusal(
+        "RESET_UNFINISHED", 403, "Raised when somebody signs in to an account whose reset was not finished."
+    ),
     "ADMIT-4": ListedRefusal(
         "NOT_ADMITTED", 403, "Raised when a request carried no token, session or key this run admits."
     ),

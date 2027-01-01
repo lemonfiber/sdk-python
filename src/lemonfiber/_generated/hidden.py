@@ -12,9 +12,10 @@ from .envelope import Kind
 
 HIDDEN: typing.Final[typing.Mapping[Kind, frozenset[str]]] = types.MappingProxyType(
     {
+        "administrator-reset": frozenset({"password"}),
         "admission": frozenset({"token"}),
         "grant": frozenset({"token"}),
-        "invitation": frozenset({"code", "decline", "join", "link"}),
+        "invitation": frozenset({"code", "join", "link"}),
         "key-claim": frozenset({"link"}),
         "minted-key": frozenset({"secret"}),
         "play": frozenset({"stream_from"}),

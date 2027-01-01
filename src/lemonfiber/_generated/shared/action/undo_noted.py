@@ -7,99 +7,10 @@ and CI fails on any difference.
 
 import typing
 
-from .action_delete import (
-    ActionDelete,
-    ActionKeepCopy,
-    ActionKeepMetadata,
-    ActionLeave,
-    ActionLeaveCleaned,
-    ActionLetIn,
-    ActionMoveBack,
-    ActionPushEndpoint,
-    ActionReconfigure,
-    ActionRegrab,
-    ActionRegrant,
-    ActionRehold,
-    ActionReinstate,
-    ActionReinstateDevice,
-    ActionRemove,
-    ActionRenameBack,
-    ActionRepin,
-    ActionReseed,
-    ActionResettle,
-    ActionRestore,
-    ActionRevoke,
-    ActionRevokeDevice,
-    ActionRewind,
-    ActionRun,
-    ActionUnask,
-    ActionUnmoved,
-    ActionUnrepinned,
-    ActionUnreplaced,
-    ActionUnrouted,
-    ActionUnsynced,
-    ActionWithdraw,
-)
+from .action_delete import Undo, UndoLeft
+from ..book_unit import UndoDeleting
 from ..credential_grant_ended import CredentialGrantEnded
 from ..credential_grant_state import CredentialGranted
-
-
-type Action = (
-    ActionRemove
-    | ActionRestore
-    | ActionDelete
-    | ActionWithdraw
-    | ActionRewind
-    | ActionReseed
-    | ActionMoveBack
-    | ActionRenameBack
-    | ActionKeepCopy
-    | ActionRepin
-    | ActionReconfigure
-    | ActionRevoke
-    | ActionReinstate
-    | ActionRevokeDevice
-    | ActionReinstateDevice
-    | ActionPushEndpoint
-    | ActionKeepMetadata
-    | ActionLetIn
-    | ActionLeaveCleaned
-    | ActionResettle
-    | ActionRegrab
-    | ActionUnask
-    | ActionRegrant
-    | ActionRehold
-    | ActionUnreplaced
-    | ActionUnrepinned
-    | ActionUnmoved
-    | ActionRun
-    | ActionUnrouted
-    | ActionUnsynced
-    | ActionLeave
-)
-"""What an undo does.
-
-Tagged by what it does rather than by the field it sits in, so a reader parsing
-one branches on a word rather than on which keys are present.
-"""
-
-
-class Undo(typing.TypedDict):
-    """A single reversal, for the surface to carry out."""
-
-    action: Action
-    """What reversing it does."""
-    target: str
-    """The service or file to reverse it against."""
-
-
-class UndoLeft(typing.TypedDict):
-    """One change a reversal did not put back, and why it did not."""
-
-    because: str
-    """Why it is still standing, in the operator's terms."""
-    target: str
-    """What the change was against — a service, or lemonfiber's own environment file."""
 
 
 class UndoNoted(typing.TypedDict):
@@ -119,6 +30,10 @@ class UndoReversal(typing.TypedDict):
     it is not empty: what went back, and what did not with the reason it did not.
     """
 
+    deletes: typing.NotRequired[list[UndoDeleting]]
+    """Every title whose files a curator would be asked to delete, or was, with how many stood
+    before and what became of them.
+    """
     ended: typing.NotRequired[list[CredentialGrantEnded]]
     """Every grant to a third-party plugin putting these changes back ended, or would end;
     each says the plugin may still hold the credential.
@@ -151,6 +66,10 @@ class UndoReversal(typing.TypedDict):
     was left; and reporting only that it went back would send an operator looking
     for their files at an address that no longer names them.
     """
+    offer: typing.NotRequired[str | None]
+    """The name of what this rehearsal said would be deleted, to be carried back with the
+    yes; left out where nothing would be, and where the run is no rehearsal.
+    """
     rehearsed: bool
     """Whether this run only said what it would put back.
 
@@ -165,9 +84,6 @@ class UndoReversal(typing.TypedDict):
 
 
 __all__ = [
-    "Action",
-    "Undo",
-    "UndoLeft",
     "UndoNoted",
     "UndoReversal",
 ]

@@ -35,6 +35,10 @@ class PluginProving(typing.TypedDict):
     """
     proof: str
     """The proof's id, which its verdict is reported against."""
+    said: typing.NotRequired[list[str]]
+    """The last lines the service it asks wrote, where asking it established nothing; the
+    operator's alone, and absent to every other credential.
+    """
     why: str
     """Why it is worth asserting."""
 

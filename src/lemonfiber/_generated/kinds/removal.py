@@ -7,6 +7,8 @@ and CI fails on any difference.
 
 import typing
 
+from ..shared.taken_out import TakenOut
+
 
 class RemovalEnvelope(typing.TypedDict):
     """The envelope carrying `removal`."""
@@ -36,9 +38,11 @@ HouseholdRemoval = typing.TypedDict(
         "findings": list[str],
         "name": str,
         "offer": str,
+        "own-account": typing.NotRequired[str | None],
         "rehearsed": bool,
         "requests": int,
         "revoked": Revoked,
+        "taken-out": TakenOut,
         "watch-history": str,
     },
 )

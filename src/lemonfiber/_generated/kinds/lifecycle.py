@@ -26,6 +26,27 @@ from ..shared.unvetted import Unvetted
 from ..shared.waiting import Waiting
 
 
+class Down(typing.TypedDict):
+    """A service a start brought up that did not stay up."""
+
+    because: typing.NotRequired[str | None]
+    """What the disk it keeps its files on says of it, where that is too full to start on."""
+    how: Fell
+    """How it was seen not to stay up."""
+    name: str
+    """What it is called in front of an operator."""
+    said: typing.NotRequired[list[str]]
+    """The last lines it wrote, each cut to a length and with each value the secret store holds
+    withheld; none to a key or a member, neither of which is handed them.
+    """
+    service: str
+    """The service."""
+
+
+type Fell = typing.Literal["keeps-restarting", "stopped", "undecided"]
+"""How a service was seen not to stay up."""
+
+
 class LeftOver(typing.TypedDict):
     """A container the engine holds for the project of a service neither the project nor the
     operator's overlay declares.
@@ -73,6 +94,10 @@ class LifecycleReport(typing.TypedDict):
     network of the project it was on is gone or was made anew, or on a rehearsal would be:
     what it keeps in its volumes stays. With each, every service inside its network, of
     which one may still run. Empty for an action that starts nothing.
+    """
+    down: typing.NotRequired[list[Down]]
+    """Each service this start brought up that did not stay up. Where one is named, the start
+    did not succeed.
     """
     fencing: typing.NotRequired[str | None]
     """Why the addresses of the engine's host were not asked or not kept for a fence, where
@@ -302,6 +327,8 @@ class Switched(typing.TypedDict):
 
 
 __all__ = [
+    "Down",
+    "Fell",
     "LeftOver",
     "LifecycleEnvelope",
     "LifecycleReport",

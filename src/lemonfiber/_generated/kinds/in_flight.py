@@ -8,6 +8,7 @@ and CI fails on any difference.
 import typing
 
 from ..shared.dashboard_protocol import DashboardProtocol
+from ..shared.unread import Unread
 
 
 class InFlightEnvelope(typing.TypedDict):
@@ -25,6 +26,10 @@ class InFlightReport(typing.TypedDict):
 
     downloads: list[Unfinished]
     """Each download still coming down, with how far it has got."""
+    unread: typing.NotRequired[list[Unread]]
+    """Each client that did not say what it is downloading, where the engine does not say
+    that it is not running.
+    """
 
 
 class Unfinished(typing.TypedDict):

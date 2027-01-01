@@ -5,6 +5,7 @@ Generated from the contract vendored in `contract/`. Do not edit: `just generate
 and CI fails on any difference.
 """
 
+from . import administrator_reset as _administrator_reset
 from . import admission as _admission
 from . import adoption as _adoption
 from . import alert as _alert
@@ -142,6 +143,7 @@ from . import wiring as _wiring
 from . import wizard as _wizard
 from . import word as _word
 
+from .administrator_reset import *
 from .admission import *
 from .adoption import *
 from .alert import *
@@ -280,6 +282,7 @@ from .wizard import *
 from .word import *
 
 __all__: list[str] = []
+__all__ += _administrator_reset.__all__
 __all__ += _admission.__all__
 __all__ += _adoption.__all__
 __all__ += _alert.__all__

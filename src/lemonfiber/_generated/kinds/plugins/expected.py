@@ -8,7 +8,6 @@ and CI fails on any difference.
 import typing
 
 from ...shared.apis import Apis
-from ...shared.credential_grant_state import GrantOwner
 from ...shared.disruptive import DoctorVerdict, Finding
 from ...shared.plugin_constraint import PluginConstraint
 from ...shared.problem import StepCame
@@ -87,6 +86,15 @@ the one name there a generator is certain to want for itself: every envelope thi
 contract describes is keyed by its `kind`, so the union of them is a `Kind` too, and
 two of them in one module is a definition nothing can be compiled against.
 """
+
+
+class OfferedOperations(typing.TypedDict):
+    """What a service offers of one contract."""
+
+    operations: list[str]
+    """Each operation it offers."""
+    unshown: typing.NotRequired[dict[str, str]]
+    """Each of them that every recording of answers as refused, to why."""
 
 
 class PluginAsking(typing.TypedDict):
@@ -462,20 +470,6 @@ it carries nothing outside the union of the rows the published points take.
 """
 
 
-PluginGranting = typing.TypedDict(
-    "PluginGranting",
-    {
-        "approval": str,
-        "asks": typing.NotRequired[str | None],
-        "credential": str,
-        "for": str,
-        "of": typing.NotRequired[str | None],
-        "owner": GrantOwner,
-    },
-)
-"""One credential that would cross to a plugin, as the reading states it."""
-
-
 PluginPair = typing.TypedDict(
     "PluginPair",
     {
@@ -513,6 +507,7 @@ __all__ = [
     "Expect",
     "Expected",
     "ExpectedKind",
+    "OfferedOperations",
     "PluginAsking",
     "PluginBuiltOn",
     "PluginChange",
@@ -521,7 +516,6 @@ __all__ = [
     "PluginDeclaredVerdict",
     "PluginDemand",
     "PluginExpectedFailure",
-    "PluginGranting",
     "PluginOverriding",
     "PluginPair",
     "PluginPlaceholder",

@@ -9,6 +9,7 @@ import typing
 
 from ..shared.condition import Condition
 from ..shared.filtered import Filtered
+from ..shared.freshness import Volume
 from ..shared.plugin_mark import PluginMark, PluginNonconforming
 from ..shared.run_health import ScheduledService
 from ..shared.service import Service, ServiceState
@@ -101,6 +102,10 @@ class StatusReport(typing.TypedDict):
     """
     forms: list[str]
     """The forms asked about; empty means the whole stack was."""
+    low: typing.NotRequired[list[Volume]]
+    """Each disk that is low, fullest first: the films', and the one the services keep their
+    configuration and databases on. One disk holding both is in it once.
+    """
     marked: list[PluginMark]
     """Each mark a proof owed a service that did not hold left on it, those left running
     first: whether the service was stopped again or left running and why, with each

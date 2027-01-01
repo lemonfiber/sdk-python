@@ -8,6 +8,7 @@ and CI fails on any difference.
 import typing
 
 from .kinds import (
+    AdministratorResetEnvelope,
     AdmissionEnvelope,
     AdoptionEnvelope,
     AlertEnvelope,
@@ -150,6 +151,7 @@ CONTRACT_API_VERSION: typing.Final = 1
 """The wire version these shapes were generated for."""
 
 type Kind = typing.Literal[
+    "administrator-reset",
     "admission",
     "adoption",
     "alert",
@@ -293,7 +295,8 @@ KINDS: typing.Final[frozenset[Kind]] = frozenset(typing.get_args(Kind.__value__)
 """Every kind the server may send."""
 
 type Envelope = (
-    AdmissionEnvelope
+    AdministratorResetEnvelope
+    | AdmissionEnvelope
     | AdoptionEnvelope
     | AlertEnvelope
     | AlertsEnvelope
